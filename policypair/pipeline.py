@@ -1,0 +1,136 @@
+"""Pair-aware retrieval and cited answer generation.
+
+1. Vector search over ALL chunks (EN and FR) with the multilingual embedding,
+   so a French question can match English text and vice versa.
+2. Collapse hits by `pair_id`: a provision found in either language counts once.
+3. Swap each provision to the question's language (its paired chunk), then
+   rerank those texts against the question.
+4. Generate with Command A over the top provisions; the model's grounded
+   citations point at chunk ids, which map back to exact sections + URLs.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from .backends import Generation
+from .config import Settings
+from .ingest import Chunk
+
+_FR_HINTS = re.compile(
+    r"\b(le|la|les|des|du|une|est|sont|quels?|quelles?|quand|comment|doit|doivent|pourquoi|"
+    r"selon|aux|ministère|exigences?|décision|lorsqu|qu|où)\b|[àâçéèêëîïôûùüÿœ]", re.I)
+
+
+def detect_lang(text: str) -> str:
+    words = max(len(text.split()), 1)
+    return "fr" if len(_FR_HINTS.findall(text)) / words > 0.12 else "en"
+
+
+@dataclass
+class Hit:
+    pair_id: str
+    chunk: Chunk               # in the question's language
+    other: Chunk | None        # the paired chunk in the other official language
+    vector_score: float
+    rerank_score: float = 0.0
+    matched_lang: str = ""     # language of the chunk that won vector search
+
+
+@dataclass
+class Answer:
+    question: str
+    lang: str
+    text: str
+    hits: list                 # list[Hit] passed to the generator (ranked)
+    cited: list = field(default_factory=list)   # list[Chunk] actually cited, in order
+    spans: list = field(default_factory=list)   # [(start, end, [labels])]
+    cached: bool = False
+
+    def render(self) -> str:
+        """Answer with numbered inline markers and a source list (both languages)."""
+        n = {c.chunk_id: i + 1 for i, c in enumerate(self.cited)}
+        out, last = [], 0
+        for s, e, ids in sorted(self.spans, key=lambda x: x[1]):
+            marks = "".join(f"[{n[i]}]" for i in dict.fromkeys(ids) if i in n)
+            out.append(self.text[last:e] + marks)
+            last = e
+        out.append(self.text[last:])
+        head = "Sources" if self.lang == "en" else "Sources"
+        lines = ["".join(out).strip(), "", head + ":"]
+        by_id = {h.chunk.chunk_id: h for h in self.hits}
+        for c in self.cited:
+            other = by_id[c.chunk_id].other if c.chunk_id in by_id else None
+            alt = f"\n      ({'FR' if self.lang == 'en' else 'EN'}: {other.url})" if other else ""
+            lines.append(f"  [{n[c.chunk_id]}] {c.label} — {c.title}\n      {c.url}{alt}")
+        return "\n".join(lines)
+
+
+class PolicyPair:
+    def __init__(self, chunks: list[Chunk], backend, settings: Settings):
+        self.backend = backend
+        self.s = settings
+        self.chunks = chunks
+        self.by_id = {c.chunk_id: c for c in chunks}
+        self.pairs: dict[str, dict[str, Chunk]] = {}
+        for c in chunks:
+            self.pairs.setdefault(c.pair_id, {})[c.lang] = c
+        self.matrix = backend.embed([c.embed_text for c in chunks], "search_document")
+
+    # ---------------------------------------------------------------- retrieval
+
+    def search(self, question: str, lang: str | None = None, k: int | None = None) -> list[Hit]:
+        """Vector search, collapsed by provision, in the question's language."""
+        lang = lang or detect_lang(question)
+        k = k or self.s.retrieve_k
+        q = self.backend.embed([question], "search_query")[0]
+        sims = self.matrix @ q
+        order = np.argsort(-sims)
+        hits, seen = [], set()
+        for i in order:
+            c = self.chunks[i]
+            if not self.backend.cross_lingual and c.lang != lang:
+                continue   # offline vectors are not cross-lingual: stay in-language
+            if c.pair_id in seen:
+                continue
+            seen.add(c.pair_id)
+            pair = self.pairs[c.pair_id]
+            mine = pair.get(lang, c)
+            other = pair.get("fr" if lang == "en" else "en")
+            hits.append(Hit(c.pair_id, mine, other, float(sims[i]), matched_lang=c.lang))
+            if len(hits) >= k:
+                break
+        return hits
+
+    def retrieve(self, question: str, lang: str | None = None, top_n: int | None = None) -> list[Hit]:
+        lang = lang or detect_lang(question)
+        top_n = top_n or self.s.rerank_k
+        cands = self.search(question, lang)
+        docs = [f"{h.chunk.title} — {' > '.join(h.chunk.heading_path)}\n{h.chunk.text}" for h in cands]
+        ranked = self.backend.rerank(question, docs, top_n)
+        out = []
+        for idx, score in ranked:
+            h = cands[idx]
+            h.rerank_score = score
+            out.append(h)
+        return out
+
+    # ---------------------------------------------------------------- generation
+
+    def answer(self, question: str, lang: str | None = None) -> Answer:
+        lang = lang or detect_lang(question)
+        hits = self.retrieve(question, lang)
+        documents = [{"id": h.chunk.chunk_id,
+                      "title": f"{h.chunk.label} — {h.chunk.title}",
+                      "text": f"{' > '.join(h.chunk.heading_path)}\n{h.chunk.text}"} for h in hits]
+        gen: Generation = self.backend.generate(question, lang, documents)
+        cited, spans = [], []
+        for c in gen.citations:
+            ids = [i for i in c.doc_ids if i in self.by_id]
+            for i in ids:
+                if self.by_id[i] not in cited:
+                    cited.append(self.by_id[i])
+            spans.append((c.start, c.end, ids))
+        return Answer(question, lang, gen.text, hits, cited, spans, gen.cached)

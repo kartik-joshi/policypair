@@ -1,0 +1,3271 @@
+{
+ "summary": {
+  "backend": "offline",
+  "models": {
+   "embed": "hashed char-4gram",
+   "rerank": "bm25-lite",
+   "chat": "extractive"
+  },
+  "k": 6,
+  "pool": 40,
+  "overall": {
+   "hit@1": 0.817,
+   "hit@3": 0.933,
+   "hit@k": 0.95,
+   "recall@pool": 0.983,
+   "mrr": 0.879,
+   "citation_hit": 0.933,
+   "citation_prec": 0.4,
+   "grounded": 1.0,
+   "lang_ok": 0.983,
+   "n": 60
+  },
+  "en": {
+   "hit@1": 0.867,
+   "hit@3": 0.967,
+   "hit@k": 0.967,
+   "recall@pool": 1.0,
+   "mrr": 0.917,
+   "citation_hit": 0.967,
+   "citation_prec": 0.422,
+   "grounded": 1.0,
+   "lang_ok": 1.0,
+   "n": 30
+  },
+  "fr": {
+   "hit@1": 0.767,
+   "hit@3": 0.9,
+   "hit@k": 0.933,
+   "recall@pool": 0.967,
+   "mrr": 0.842,
+   "citation_hit": 0.9,
+   "citation_prec": 0.378,
+   "grounded": 1.0,
+   "lang_ok": 0.967,
+   "n": 30
+  },
+  "agreement": {
+   "same_top1": 0.733,
+   "retrieval_jaccard": 0.387,
+   "citation_jaccard": 0.387,
+   "both_correct": 0.9,
+   "answer_cosine": null
+  },
+  "n_pairs": 30,
+  "seconds": 0.3
+ },
+ "rows": [
+  {
+   "id": "p01-en",
+   "pair": "p01",
+   "lang": "en",
+   "type": "factoid",
+   "retrieved": [
+    "ADM Scope Guide — Ensuring compliance",
+    "DADM 1.1–1.3",
+    "DADM 6.4.1",
+    "DADM 7.1–7.5",
+    "DADM 6.5.1–6.5.2",
+    "DADM 6.3.4–6.3.6"
+   ],
+   "retrieved_pairs": [
+    "adm-scope:s21.p85",
+    "dadm:1.1-1.3",
+    "dadm:6.4.1",
+    "dadm:7.1-7.5",
+    "dadm:6.5.1-6.5.2",
+    "dadm:6.3.4-6.3.6"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 0,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 0.5,
+   "recall@pool": 1,
+   "answer": "They should become aware of the requirements of the directive and take steps to meet them. 1.1 This directive takes effect on April 1, 2019, with compliance required by no later than April 1, 2020. 6.4.1 Informing clients of recourse options to challenge the administrative decision.",
+   "cited": [
+    "ADM Scope Guide — Ensuring compliance",
+    "DADM 1.1–1.3",
+    "DADM 6.4.1"
+   ],
+   "cited_pairs": [
+    "adm-scope:s21.p85",
+    "dadm:1.1-1.3",
+    "dadm:6.4.1"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p01-fr",
+   "pair": "p01",
+   "lang": "fr",
+   "type": "factoid",
+   "retrieved": [
+    "DPDA 1.1–1.3",
+    "Guide portée DPDA — Situations dans lesquelles la directive s’applique aux décisions administratives",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Explication (section 6.2.3))",
+    "DPDA 6.3.7–6.3.9",
+    "Guide portée DPDA — Introduction",
+    "Guide portée DPDA — Approche en matière de sécurité nationale"
+   ],
+   "retrieved_pairs": [
+    "dadm:1.1-1.3",
+    "adm-scope:s13.p46",
+    "dadm:appC.p79",
+    "dadm:6.3.7-6.3.9",
+    "adm-scope:s02.p2",
+    "adm-scope:s24.p110"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "1.1 La présente directive entre en vigueur le 1er avril 2019, et la conformité à celle-ci devient obligatoire le 1er avril 2020. L’automatisation partielle peut être réalisée à n’importe quelle étape du processus de prise de décision, pas seulement lors de la décision finale. le résultat produit par le système décisionnel automatisé et toute information nécessaire pour l’interpréter dans le contexte de la décision administrative;",
+   "cited": [
+    "DPDA 1.1–1.3",
+    "Guide portée DPDA — Situations dans lesquelles la directive s’applique aux décisions administratives",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Explication (section 6.2.3))"
+   ],
+   "cited_pairs": [
+    "dadm:1.1-1.3",
+    "adm-scope:s13.p46",
+    "dadm:appC.p79"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p02-en",
+   "pair": "p02",
+   "lang": "en",
+   "type": "factoid",
+   "retrieved": [
+    "DADM 1.1–1.3",
+    "ADM Scope Guide — Developed after April 1, 2020",
+    "ADM Scope Guide — Ensuring compliance of modified systems",
+    "ADM Scope Guide — Modifications to systems that have already been deployed",
+    "ADM Scope Guide — Introduction",
+    "ADM Scope Guide — Introduction"
+   ],
+   "retrieved_pairs": [
+    "dadm:1.1-1.3",
+    "adm-scope:s08.p20",
+    "adm-scope:s10.p34",
+    "adm-scope:s09.p24",
+    "adm-scope:s02.p2",
+    "adm-scope:s02.p0"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "1.2.1 Existing automated decision systems developed or procured prior to June 24, 2025, will have until June 24, 2026 to comply with the new or updated requirements. to automated decision systems developed or procured after April 1, 2020. For systems developed or procured after April 1, 2020, that undergo significant modifications, departments must verify that the new system is compliant with the directive.",
+   "cited": [
+    "DADM 1.1–1.3",
+    "ADM Scope Guide — Developed after April 1, 2020",
+    "ADM Scope Guide — Ensuring compliance of modified systems"
+   ],
+   "cited_pairs": [
+    "dadm:1.1-1.3",
+    "adm-scope:s08.p20",
+    "adm-scope:s10.p34"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p02-fr",
+   "pair": "p02",
+   "lang": "fr",
+   "type": "factoid",
+   "retrieved": [
+    "DPDA 1.1–1.3",
+    "Guide portée DPDA — Assurer la conformité des systèmes modifiés",
+    "DPDA 6.3.7–6.3.9",
+    "PSN — Annexe A: Définitions (Système décisionnel automatisé (Automated Decision System))",
+    "DPDA 7.1–7.5",
+    "DSN 4.3.15–4.3.19"
+   ],
+   "retrieved_pairs": [
+    "dadm:1.1-1.3",
+    "adm-scope:s10.p34",
+    "dadm:6.3.7-6.3.9",
+    "psd:appA.p148",
+    "dadm:7.1-7.5",
+    "dsd:4.3.15-4.3.19"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "1.2.1 Les systèmes de décision automatisés existants, développés ou acquis avant le 24 juin 2025, devront être conformes aux exigences nouvelles ou mises à jour au plus tard le 24 juin 2026. Concrètement, cette vérification consiste à faire une nouvelle évaluation de l’incidence algorithmique (EIA) ou de la mettre à jour afin de déterminer si de nouvelles exigences sont nécessaires. 6.3.7 Consulter les personnes possédant l’expertise requise pour examiner le système décisionnel automatisé, l’évaluation de l’incidence algorithmique et les documents à l’appui, et publier l’examen complet ou un résumé en langage clair avant la mise en production du système décisionnel automatisé, conformément à l’annexe C.",
+   "cited": [
+    "DPDA 1.1–1.3",
+    "Guide portée DPDA — Assurer la conformité des systèmes modifiés",
+    "DPDA 6.3.7–6.3.9"
+   ],
+   "cited_pairs": [
+    "dadm:1.1-1.3",
+    "adm-scope:s10.p34",
+    "dadm:6.3.7-6.3.9"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p03-en",
+   "pair": "p03",
+   "lang": "en",
+   "type": "procedural",
+   "retrieved": [
+    "DADM 6.1.1–6.1.3",
+    "DADM 6.3.4–6.3.6",
+    "DADM 6.3.1–6.3.3",
+    "ADM Scope Guide — Developed after April 1, 2020",
+    "DADM — Appendix A - Definitions (human rights)",
+    "DADM 6.3.7–6.3.9"
+   ],
+   "retrieved_pairs": [
+    "dadm:6.1.1-6.1.3",
+    "dadm:6.3.4-6.3.6",
+    "dadm:6.3.1-6.3.3",
+    "adm-scope:s08.p20",
+    "dadm:appA.p70",
+    "dadm:6.3.7-6.3.9"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "6.1.1 Completing, approving and publishing the final results of an algorithmic impact assessment in an accessible format on the Open Government Portal prior to the production of any automated decision system. 6.3.4 Documenting client feedback, unexpected impacts, human overrides of the decision or assessment made by the system and other system failures as appropriate. 6.3.1 Before an automated decision system is in production, testing the data, information, and underlying model for accuracy, unintended biases and all factors that may unintentionally or unfairly impact the outcomes or violate human rights and freedoms.",
+   "cited": [
+    "DADM 6.1.1–6.1.3",
+    "DADM 6.3.4–6.3.6",
+    "DADM 6.3.1–6.3.3"
+   ],
+   "cited_pairs": [
+    "dadm:6.1.1-6.1.3",
+    "dadm:6.3.4-6.3.6",
+    "dadm:6.3.1-6.3.3"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p03-fr",
+   "pair": "p03",
+   "lang": "fr",
+   "type": "procedural",
+   "retrieved": [
+    "DPDA 6.1.1–6.1.3",
+    "DPDA 6.3.7–6.3.9",
+    "Guide portée DPDA — Assurer la conformité des systèmes modifiés",
+    "DPDA 6.3.1–6.3.3",
+    "DPDA — Annexe A – Définitions (Environnement d’essai)",
+    "Guide portée DPDA — Assurer la conformité"
+   ],
+   "retrieved_pairs": [
+    "dadm:6.1.1-6.1.3",
+    "dadm:6.3.7-6.3.9",
+    "adm-scope:s10.p34",
+    "dadm:6.3.1-6.3.3",
+    "dadm:appA.p70",
+    "adm-scope:s21.p85"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "6.1.1 Réaliser une évaluation de l’incidence algorithmique, en approuver les résultats définitifs et les publier dans un format accessible sur le Portail du gouvernement ouvert avant la production de tout système décisionnel automatisé. 6.3.7 Consulter les personnes possédant l’expertise requise pour examiner le système décisionnel automatisé, l’évaluation de l’incidence algorithmique et les documents à l’appui, et publier l’examen complet ou un résumé en langage clair avant la mise en production du système décisionnel automatisé, conformément à l’annexe C. Concrètement, cette vérification consiste à faire une nouvelle évaluation de l’incidence algorithmique (EIA) ou de la mettre à jour afin de déterminer si de nouvelles exigences sont nécessaires.",
+   "cited": [
+    "DPDA 6.1.1–6.1.3",
+    "DPDA 6.3.7–6.3.9",
+    "Guide portée DPDA — Assurer la conformité des systèmes modifiés"
+   ],
+   "cited_pairs": [
+    "dadm:6.1.1-6.1.3",
+    "dadm:6.3.7-6.3.9",
+    "adm-scope:s10.p34"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p04-en",
+   "pair": "p04",
+   "lang": "en",
+   "type": "procedural",
+   "retrieved": [
+    "DADM 6.2.1–6.2.5",
+    "ADM Scope Guide — When the directive applies in administrative decision-making",
+    "DADM 6.2.7",
+    "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13))",
+    "DADM 4.1–4.2",
+    "ADM Scope Guide — How to know if a system is an automated decision system"
+   ],
+   "retrieved_pairs": [
+    "dadm:6.2.1-6.2.5",
+    "adm-scope:s13.p46",
+    "dadm:6.2.7",
+    "dadm:appC.p83",
+    "dadm:4.1-4.2",
+    "adm-scope:s17.p64"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "6.2.1 Providing notice through all service delivery channels in use that the decision will be made or assisted by an automated decision system, as prescribed in Appendix C. A decision is fully automated when the system makes the decision on its own about a client. 6.2.7 Documenting the decisions and assessments made or assisted by automated decision systems in accordance with the Directive on Service and Digital, and in support of the testing (6.3.1), monitoring (6.3.2), data governance (6.3.6) and reporting requirements (6.5.1 and 6.5.2).",
+   "cited": [
+    "DADM 6.2.1–6.2.5",
+    "ADM Scope Guide — When the directive applies in administrative decision-making",
+    "DADM 6.2.7"
+   ],
+   "cited_pairs": [
+    "dadm:6.2.1-6.2.5",
+    "adm-scope:s13.p46",
+    "dadm:6.2.7"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p04-fr",
+   "pair": "p04",
+   "lang": "fr",
+   "type": "procedural",
+   "retrieved": [
+    "DPDA 6.2.1–6.2.5",
+    "Guide portée DPDA — Comment savoir si un système est un système décisionnel automatisé",
+    "Guide IA générative — La Directive sur la prise de décisions automatisée s’applique-t-elle?",
+    "DPDA 4.1–4.2",
+    "Guide portée DPDA — Déploiement des systèmes visés par la directive",
+    "Guide portée DPDA — Situations dans lesquelles la directive s’applique aux décisions administratives"
+   ],
+   "retrieved_pairs": [
+    "dadm:6.2.1-6.2.5",
+    "adm-scope:s17.p64",
+    "genai:s08.p74",
+    "dadm:4.1-4.2",
+    "adm-scope:s19.p78",
+    "adm-scope:s13.p46"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "6.2.1 Fournir, par l’entremise de tous les modes de prestation de services utilisés, un avis précisant que le processus décisionnel est exécuté ou assisté par un système décisionnel automatisé, conformément à l’annexe C. Pour déterminer si un système est bel et bien un système décisionnel automatisé selon la définition de l’annexe A de la directive, il faut se demander si le système a pour objectif de remplacer ou d’aider le jugement, le discernement ou la pensée critique d’un humain. La Directive sur la prise de décisions automatisée s’applique aux systèmes automatisés utilisés pour appuyer ou prendre des décisions administratives, y compris les systèmes qui s’appuient sur l’IA.",
+   "cited": [
+    "DPDA 6.2.1–6.2.5",
+    "Guide portée DPDA — Comment savoir si un système est un système décisionnel automatisé",
+    "Guide IA générative — La Directive sur la prise de décisions automatisée s’applique-t-elle?"
+   ],
+   "cited_pairs": [
+    "dadm:6.2.1-6.2.5",
+    "adm-scope:s17.p64",
+    "genai:s08.p74"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p05-en",
+   "pair": "p05",
+   "lang": "en",
+   "type": "procedural",
+   "retrieved": [
+    "DADM 6.2.6",
+    "DADM — Appendix A - Definitions (human rights)",
+    "GenAI Guide — Does the Directive on Automated Decision-Making apply?",
+    "DADM 6.3.1–6.3.3",
+    "ADM Scope Guide — Use within an administrative decision-making process",
+    "DADM — Appendix C - Impact Level Requirements (Training (section 6.3.9))"
+   ],
+   "retrieved_pairs": [
+    "dadm:6.2.6",
+    "dadm:appA.p70",
+    "genai:s08.p74",
+    "dadm:6.3.1-6.3.3",
+    "adm-scope:s11.p36",
+    "dadm:appC.p82"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "6.2.6.1 The department responsible for the automated decision system retains the right to access, test and monitor the automated decision system, including all released versions of proprietary software components, in case it is necessary for a specific audit, investigation, inspection, examination, enforcement action, or judicial proceeding, subject to safeguards against unauthorized disclosure. An automated decision system is in production when it is in use and has impacts on real clients. The Directive on Automated Decision-Making applies to automated systems that are used to support or make administrative decisions, including systems that rely on AI.",
+   "cited": [
+    "DADM 6.2.6",
+    "DADM — Appendix A - Definitions (human rights)",
+    "GenAI Guide — Does the Directive on Automated Decision-Making apply?"
+   ],
+   "cited_pairs": [
+    "dadm:6.2.6",
+    "dadm:appA.p70",
+    "genai:s08.p74"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p05-fr",
+   "pair": "p05",
+   "lang": "fr",
+   "type": "procedural",
+   "retrieved": [
+    "DPDA 6.2.6",
+    "Guide portée DPDA — Situations dans lesquelles la directive ne s’applique pas aux décisions administratives",
+    "DPDA — Annexe A – Définitions (Décision administrative)",
+    "DPDA 6.3.4–6.3.6",
+    "Guide portée DPDA — Pour déterminer si un système est visé par la directive, il doit répondre aux cinq critères suivants:",
+    "DPDA 6.3.1–6.3.3"
+   ],
+   "retrieved_pairs": [
+    "dadm:6.2.6",
+    "adm-scope:s14.p59",
+    "dadm:appA.p67",
+    "dadm:6.3.4-6.3.6",
+    "adm-scope:s05.p12",
+    "dadm:6.3.1-6.3.3"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "6.2.6.1 le ministère responsable du système décisionnel automatisé se réserve un droit d’accès à ce dernier, de même qu’à toutes les versions publiées des composants logiciels exclusifs, qui lui permette d’effectuer des essais et un suivi, si de telles mesures s’avèrent nécessaires à des fins d’audit, d’enquête, d’inspection, d’examen, d’application de la loi ou de procédure judiciaire, sous réserve de garanties contre une divulgation non autorisée; Consultez les services juridiques de votre ministère si vous avez besoin d’aide pour déterminer si une décision est de nature administrative. Se dit d’un système décisionnel automatisé qui est utilisé et qui a une incidence sur la clientèle réelle.",
+   "cited": [
+    "DPDA 6.2.6",
+    "Guide portée DPDA — Situations dans lesquelles la directive ne s’applique pas aux décisions administratives",
+    "DPDA — Annexe A – Définitions (Décision administrative)"
+   ],
+   "cited_pairs": [
+    "dadm:6.2.6",
+    "adm-scope:s14.p59",
+    "dadm:appA.p67"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p06-en",
+   "pair": "p06",
+   "lang": "en",
+   "type": "procedural",
+   "retrieved": [
+    "DADM 6.3.4–6.3.6",
+    "DADM 6.3.1–6.3.3",
+    "ADM Scope Guide — Developed after April 1, 2020",
+    "DADM 6.2.1–6.2.5",
+    "ADM Scope Guide — Deployment of systems in scope of the directive",
+    "ADM Scope Guide — Use in a production environment"
+   ],
+   "retrieved_pairs": [
+    "dadm:6.3.4-6.3.6",
+    "dadm:6.3.1-6.3.3",
+    "adm-scope:s08.p20",
+    "dadm:6.2.1-6.2.5",
+    "adm-scope:s19.p78",
+    "adm-scope:s18.p76"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 0,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 0.5,
+   "recall@pool": 1,
+   "answer": "6.3.5 Validating that the data used to train the automated decision system and the data input into the system are relevant, accurate, up-to-date, and in accordance with the Policy on Service and Digital and the Privacy Act. 6.3.1 Before an automated decision system is in production, testing the data, information, and underlying model for accuracy, unintended biases and all factors that may unintentionally or unfairly impact the outcomes or violate human rights and freedoms. to automated decision systems developed or procured after April 1, 2020.",
+   "cited": [
+    "DADM 6.3.4–6.3.6",
+    "DADM 6.3.1–6.3.3",
+    "ADM Scope Guide — Developed after April 1, 2020"
+   ],
+   "cited_pairs": [
+    "dadm:6.3.4-6.3.6",
+    "dadm:6.3.1-6.3.3",
+    "adm-scope:s08.p20"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p06-fr",
+   "pair": "p06",
+   "lang": "fr",
+   "type": "procedural",
+   "retrieved": [
+    "DPDA 6.3.1–6.3.3",
+    "Guide portée DPDA — Assurer la conformité",
+    "DPDA 6.1.1–6.1.3",
+    "DPDA — Annexe A – Définitions (Environnement d’essai)",
+    "DPDA 6.2.6",
+    "DPDA 6.3.10–6.3.13"
+   ],
+   "retrieved_pairs": [
+    "dadm:6.3.1-6.3.3",
+    "adm-scope:s21.p85",
+    "dadm:6.1.1-6.1.3",
+    "dadm:appA.p70",
+    "dadm:6.2.6",
+    "dadm:6.3.10-6.3.13"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "6.3.1 Avant la mise en production d’un système décisionnel automatisé, mettre à l’essai les données, les renseignements et le modèle sous-jacent pour en vérifier l’exactitude et déceler tout biais involontaire ou tout facteur susceptible d’avoir une incidence involontaire ou injuste sur les résultats ou de porter atteinte aux droits et libertés de la personne. Par exemple, les ministères devraient mettre à l’essai non seulement la fonctionnalité, l’efficacité, la sécurité et la validité du système, mais aussi les mesures d’atténuation concernant les risques ciblés lors des premières évaluations (évaluations de l’incidence algorithmique, évaluations des facteurs relatifs à la vie privée, évaluations de la sécurité, Analyse comparative entre les sexes Plus, etc.). 6.1.1 Réaliser une évaluation de l’incidence algorithmique, en approuver les résultats définitifs et les publier dans un format accessible sur le Portail du gouvernement ouvert avant la production de tout système décisionnel automatisé.",
+   "cited": [
+    "DPDA 6.3.1–6.3.3",
+    "Guide portée DPDA — Assurer la conformité",
+    "DPDA 6.1.1–6.1.3"
+   ],
+   "cited_pairs": [
+    "dadm:6.3.1-6.3.3",
+    "adm-scope:s21.p85",
+    "dadm:6.1.1-6.1.3"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p07-en",
+   "pair": "p07",
+   "lang": "en",
+   "type": "factoid",
+   "retrieved": [
+    "DADM 6.3.1–6.3.3",
+    "DADM 6.3.4–6.3.6",
+    "DADM — Appendix A - Definitions (human rights)",
+    "DADM 6.2.7",
+    "ADM Scope Guide — Approach to national security",
+    "ADM Scope Guide — How to know if a system is an automated decision system"
+   ],
+   "retrieved_pairs": [
+    "dadm:6.3.1-6.3.3",
+    "dadm:6.3.4-6.3.6",
+    "dadm:appA.p70",
+    "dadm:6.2.7",
+    "adm-scope:s24.p108",
+    "adm-scope:s17.p70"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "6.3.1 Before an automated decision system is in production, testing the data, information, and underlying model for accuracy, unintended biases and all factors that may unintentionally or unfairly impact the outcomes or violate human rights and freedoms. 6.3.4 Documenting client feedback, unexpected impacts, human overrides of the decision or assessment made by the system and other system failures as appropriate. An automated decision system is in production when it is in use and has impacts on real clients.",
+   "cited": [
+    "DADM 6.3.1–6.3.3",
+    "DADM 6.3.4–6.3.6",
+    "DADM — Appendix A - Definitions (human rights)"
+   ],
+   "cited_pairs": [
+    "dadm:6.3.1-6.3.3",
+    "dadm:6.3.4-6.3.6",
+    "dadm:appA.p70"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p07-fr",
+   "pair": "p07",
+   "lang": "fr",
+   "type": "factoid",
+   "retrieved": [
+    "DPDA 6.3.1–6.3.3",
+    "DPDA — 9.1 Lois",
+    "Guide portée DPDA — Comment savoir si un système est un système décisionnel automatisé",
+    "Guide portée DPDA — Exemples de décisions administratives",
+    "Guide portée DPDA — Déploiement des systèmes qui ne relèvent pas de la directive",
+    "DPDA 7.1–7.5"
+   ],
+   "retrieved_pairs": [
+    "dadm:6.3.1-6.3.3",
+    "dadm:sec9.1.p46",
+    "adm-scope:s17.p70",
+    "adm-scope:s12.p39",
+    "adm-scope:s20.p81",
+    "dadm:7.1-7.5"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "6.3.1 Avant la mise en production d’un système décisionnel automatisé, mettre à l’essai les données, les renseignements et le modèle sous-jacent pour en vérifier l’exactitude et déceler tout biais involontaire ou tout facteur susceptible d’avoir une incidence involontaire ou injuste sur les résultats ou de porter atteinte aux droits et libertés de la personne. Loi canadienne sur les droits de la personne. Par exemple, un système qui limite l’admissibilité d’un programme aux personnes de 18 ans ou plus, lorsqu’il s’agit d’une exigence claire au titre du règlement, n’est pas visé par la directive.",
+   "cited": [
+    "DPDA 6.3.1–6.3.3",
+    "DPDA — 9.1 Lois",
+    "Guide portée DPDA — Comment savoir si un système est un système décisionnel automatisé"
+   ],
+   "cited_pairs": [
+    "dadm:6.3.1-6.3.3",
+    "dadm:sec9.1.p46",
+    "adm-scope:s17.p70"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p08-en",
+   "pair": "p08",
+   "lang": "en",
+   "type": "procedural",
+   "retrieved": [
+    "DADM 6.3.10–6.3.13",
+    "GenAI Guide — Does the Directive on Automated Decision-Making apply?",
+    "GenAI Guide — e. Legal risks",
+    "DADM — Appendix C - Impact Level Requirements (Gender-based Analysis Plus (section 6.3.8))",
+    "ADM Scope Guide — When the directive does not apply in decision-making",
+    "DSD 4.3.23–4.3.24"
+   ],
+   "retrieved_pairs": [
+    "dadm:6.3.10-6.3.13",
+    "genai:s08.p76",
+    "genai:s16.p160",
+    "dadm:appC.p81",
+    "adm-scope:s14.p59",
+    "dsd:4.3.23-4.3.24"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "6.3.12 Consulting with the department’s legal services from the concept stage of an automation project to ensure that the use of the automated decision system is compliant with applicable legal requirements. Similarly, Google prohibits use of their generative AI services from making “automated decisions in domains that affect material or individual rights or well-being.” These limitations underscore the importance of complying with the directive’s requirement to consult legal services during the design phase of an automation project. Consult your institution’s legal services about the legal risks of deploying generative AI tools or using them in service delivery.",
+   "cited": [
+    "DADM 6.3.10–6.3.13",
+    "GenAI Guide — Does the Directive on Automated Decision-Making apply?",
+    "GenAI Guide — e. Legal risks"
+   ],
+   "cited_pairs": [
+    "dadm:6.3.10-6.3.13",
+    "genai:s08.p76",
+    "genai:s16.p160"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p08-fr",
+   "pair": "p08",
+   "lang": "fr",
+   "type": "procedural",
+   "retrieved": [
+    "DPDA 6.3.10–6.3.13",
+    "Guide portée DPDA — Utilisation dans le cadre d’un processus décisionnel administratif",
+    "Guide IA générative — La Directive sur la prise de décisions automatisée s’applique-t-elle?",
+    "Guide IA générative — e. Risques juridiques",
+    "Guide portée DPDA — Situations dans lesquelles la directive ne s’applique pas aux décisions administratives",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Analyse comparative entre les sexes plus (section 6.3.8))"
+   ],
+   "retrieved_pairs": [
+    "dadm:6.3.10-6.3.13",
+    "adm-scope:s11.p36",
+    "genai:s08.p76",
+    "genai:s16.p160",
+    "adm-scope:s14.p59",
+    "dadm:appC.p81"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "6.3.12 Consulter l’unité des services juridiques de votre ministère, dès la phase de conception d’un projet d’automatisation, afin de veiller à ce que l’exploitation du système décisionnel automatisé soit conforme aux exigences juridiques applicables. Un système décisionnel automatisé est visé par la directive s’il prend des décisions à tout moment dans le processus décisionnel ou s’il contribue à ce processus. Ces limites soulignent l’importance de se conformer à l’exigence de la Directive de consulter des services juridiques pendant la phase de conception d’un projet d’automatisation.",
+   "cited": [
+    "DPDA 6.3.10–6.3.13",
+    "Guide portée DPDA — Utilisation dans le cadre d’un processus décisionnel administratif",
+    "Guide IA générative — La Directive sur la prise de décisions automatisée s’applique-t-elle?"
+   ],
+   "cited_pairs": [
+    "dadm:6.3.10-6.3.13",
+    "adm-scope:s11.p36",
+    "genai:s08.p76"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p09-en",
+   "pair": "p09",
+   "lang": "en",
+   "type": "factoid",
+   "retrieved": [
+    "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13))",
+    "DADM 6.3.14",
+    "DADM — Appendix C - Impact Level Requirements (Explanation (section 6.2.3))",
+    "DADM — Appendix C - Impact Level Requirements (Notice (sections 6.2.1–6.2.2))",
+    "DADM — Appendix C - Impact Level Requirements (Training (section 6.3.9))",
+    "DADM — Appendix C - Impact Level Requirements (Gender-based Analysis Plus (section 6.3.8))"
+   ],
+   "retrieved_pairs": [
+    "dadm:appC.p83",
+    "dadm:6.3.14",
+    "dadm:appC.p79",
+    "dadm:appC.p78",
+    "dadm:appC.p82",
+    "dadm:appC.p81"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "Approval for the system to operate (section 6.3.14) | Assistant deputy minister responsible for the program. 6.3.14 Obtaining the appropriate level of approvals prior to the production of an automated decision system, as prescribed in Appendix C. the role of the system in the decision-making process input data, its source and method of collection the criteria used to evaluate input data and the operations applied to process it results of any reviews or audits the output produced by the automated decision system and any relevant information needed to interpret it in the context of the administrative decision the principal factors behind a decision This explanation must be made on a discoverable departmental website and linked in the algorithmic impact assessment.",
+   "cited": [
+    "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13))",
+    "DADM 6.3.14",
+    "DADM — Appendix C - Impact Level Requirements (Explanation (section 6.2.3))"
+   ],
+   "cited_pairs": [
+    "dadm:appC.p83",
+    "dadm:6.3.14",
+    "dadm:appC.p79"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p09-fr",
+   "pair": "p09",
+   "lang": "fr",
+   "type": "factoid",
+   "retrieved": [
+    "DPDA 6.1.1–6.1.3",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Participation humaine (section 6.3.13))",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Explication (section 6.2.3))",
+    "DPDA — Annexe B – Niveaux de l’évaluation de l’incidence (IV)",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Formation (section 6.3.9))",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Analyse comparative entre les sexes plus (section 6.3.8))"
+   ],
+   "retrieved_pairs": [
+    "dadm:6.1.1-6.1.3",
+    "dadm:appC.p83",
+    "dadm:appC.p79",
+    "dadm:appB.p77",
+    "dadm:appC.p82",
+    "dadm:appC.p81"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 0,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 0.5,
+   "recall@pool": 1,
+   "answer": "6.1.1 Réaliser une évaluation de l’incidence algorithmique, en approuver les résultats définitifs et les publier dans un format accessible sur le Portail du gouvernement ouvert avant la production de tout système décisionnel automatisé. | Identique au niveau I | La décision définitive doit être prise par le personnel. la manière dont les résultats du système décisionnel automatisé ont été utilisés par le personnel.",
+   "cited": [
+    "DPDA 6.1.1–6.1.3",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Participation humaine (section 6.3.13))",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Explication (section 6.2.3))"
+   ],
+   "cited_pairs": [
+    "dadm:6.1.1-6.1.3",
+    "dadm:appC.p83",
+    "dadm:appC.p79"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p10-en",
+   "pair": "p10",
+   "lang": "en",
+   "type": "comparative",
+   "retrieved": [
+    "DADM — Appendix C - Impact Level Requirements (Gender-based Analysis Plus (section 6.3.8))",
+    "DADM — Appendix C - Impact Level Requirements (Peer review (section 6.3.7))",
+    "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13))",
+    "DADM — Appendix C - Impact Level Requirements (Training (section 6.3.9))",
+    "DADM — Appendix C - Impact Level Requirements (Explanation (section 6.2.3))",
+    "DADM — Appendix C - Impact Level Requirements (Notice (sections 6.2.1–6.2.2))"
+   ],
+   "retrieved_pairs": [
+    "dadm:appC.p81",
+    "dadm:appC.p80",
+    "dadm:appC.p83",
+    "dadm:appC.p82",
+    "dadm:appC.p79",
+    "dadm:appC.p78"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 0,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 0.5,
+   "recall@pool": 1,
+   "answer": "Requirement | Level I | Level II | Level III | Level IV. Requirement | Level I | Level II | Level III | Level IV. Requirement | Level I | Level II | Level III | Level IV.",
+   "cited": [
+    "DADM — Appendix C - Impact Level Requirements (Gender-based Analysis Plus (section 6.3.8))",
+    "DADM — Appendix C - Impact Level Requirements (Peer review (section 6.3.7))",
+    "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13))"
+   ],
+   "cited_pairs": [
+    "dadm:appC.p81",
+    "dadm:appC.p80",
+    "dadm:appC.p83"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p10-fr",
+   "pair": "p10",
+   "lang": "fr",
+   "type": "comparative",
+   "retrieved": [
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Analyse comparative entre les sexes plus (section 6.3.8))",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Examen par les pairs (section 6.3.7))",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Formation (section 6.3.9))",
+    "DPDA 6.3.7–6.3.9",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Explication (section 6.2.3))",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Avis (sections 6.2.1-6.2.2))"
+   ],
+   "retrieved_pairs": [
+    "dadm:appC.p81",
+    "dadm:appC.p80",
+    "dadm:appC.p82",
+    "dadm:6.3.7-6.3.9",
+    "dadm:appC.p79",
+    "dadm:appC.p78"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 0,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 0.5,
+   "recall@pool": 1,
+   "answer": "Exigence | Niveau I | Niveau II | Niveau III | Niveau IV. Exigence | Niveau I | Niveau II | Niveau III | Niveau IV. Exigence | Niveau I | Niveau II | Niveau III | Niveau IV.",
+   "cited": [
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Analyse comparative entre les sexes plus (section 6.3.8))",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Examen par les pairs (section 6.3.7))",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Formation (section 6.3.9))"
+   ],
+   "cited_pairs": [
+    "dadm:appC.p81",
+    "dadm:appC.p80",
+    "dadm:appC.p82"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 0
+  },
+  {
+   "id": "p11-en",
+   "pair": "p11",
+   "lang": "en",
+   "type": "factoid",
+   "retrieved": [
+    "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13))",
+    "DADM — Appendix C - Impact Level Requirements (Training (section 6.3.9))",
+    "DADM — Appendix C - Impact Level Requirements (Gender-based Analysis Plus (section 6.3.8))",
+    "DADM — Appendix C - Impact Level Requirements (Explanation (section 6.2.3))",
+    "ADM Scope Guide — Use within an administrative decision-making process",
+    "ADM Scope Guide — How to know if a system is an automated decision system"
+   ],
+   "retrieved_pairs": [
+    "dadm:appC.p83",
+    "dadm:appC.p82",
+    "dadm:appC.p81",
+    "dadm:appC.p79",
+    "adm-scope:s11.p36",
+    "adm-scope:s17.p64"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "Ensuring human involvement (section 6.3.13) | The system may make decisions and assessments without direct human involvement. the technical aspects of the automated decision system to ensure an up-to-date understanding of the how the system works potential impacts of the automated decision system on privacy, fairness, and human rights and how to detect them how to evaluate and, if necessary, override decisions Training must be recurring. This includes consideration of the impacts of the automated decision system and data used in the project, as well as the likely impact of the final decision.",
+   "cited": [
+    "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13))",
+    "DADM — Appendix C - Impact Level Requirements (Training (section 6.3.9))",
+    "DADM — Appendix C - Impact Level Requirements (Gender-based Analysis Plus (section 6.3.8))"
+   ],
+   "cited_pairs": [
+    "dadm:appC.p83",
+    "dadm:appC.p82",
+    "dadm:appC.p81"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p11-fr",
+   "pair": "p11",
+   "lang": "fr",
+   "type": "factoid",
+   "retrieved": [
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Participation humaine (section 6.3.13))",
+    "Guide portée DPDA — Utilisation dans le cadre d’un processus décisionnel administratif",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Avis (sections 6.2.1-6.2.2))",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Analyse comparative entre les sexes plus (section 6.3.8))",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Formation (section 6.3.9))",
+    "Guide portée DPDA — Comment savoir si un système est un système décisionnel automatisé"
+   ],
+   "retrieved_pairs": [
+    "dadm:appC.p83",
+    "adm-scope:s11.p36",
+    "dadm:appC.p78",
+    "dadm:appC.p81",
+    "dadm:appC.p82",
+    "adm-scope:s17.p64"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "Participation humaine (section 6.3.13) | Le système peut rendre des décisions et procéder à des évaluations sans aucune participation directe du personnel. Celle-ci s’applique aux décisions fondées complètement ou en partie sur un traitement automatique, y compris dans les cas où un humain intervient ou un agent prend la décision finale. Exigence | Niveau I | Niveau II | Niveau III | Niveau IV.",
+   "cited": [
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Participation humaine (section 6.3.13))",
+    "Guide portée DPDA — Utilisation dans le cadre d’un processus décisionnel administratif",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Avis (sections 6.2.1-6.2.2))"
+   ],
+   "cited_pairs": [
+    "dadm:appC.p83",
+    "adm-scope:s11.p36",
+    "dadm:appC.p78"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p12-en",
+   "pair": "p12",
+   "lang": "en",
+   "type": "procedural",
+   "retrieved": [
+    "DADM 6.4.1",
+    "ADM Scope Guide — When the directive applies in administrative decision-making",
+    "DADM 5.1–5.2",
+    "DADM — Appendix C - Impact Level Requirements (Explanation (section 6.2.3))",
+    "GenAI Guide — Does the Directive on Automated Decision-Making apply?",
+    "DADM 4.1–4.2"
+   ],
+   "retrieved_pairs": [
+    "dadm:6.4.1",
+    "adm-scope:s13.p46",
+    "dadm:5.1-5.2",
+    "dadm:appC.p79",
+    "genai:s08.p74",
+    "dadm:4.1-4.2"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "6.4.1 Informing clients of recourse options to challenge the administrative decision. A decision is fully automated when the system makes the decision on its own about a client. 5.1 This directive applies to any automated decision system in production used to make an administrative decision or a related assessment about a client.",
+   "cited": [
+    "DADM 6.4.1",
+    "ADM Scope Guide — When the directive applies in administrative decision-making",
+    "DADM 5.1–5.2"
+   ],
+   "cited_pairs": [
+    "dadm:6.4.1",
+    "adm-scope:s13.p46",
+    "dadm:5.1-5.2"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p12-fr",
+   "pair": "p12",
+   "lang": "fr",
+   "type": "procedural",
+   "retrieved": [
+    "Guide portée DPDA — Objet de la directive",
+    "Guide portée DPDA — Comment savoir si un système est un système décisionnel automatisé",
+    "DPDA — Annexe A – Définitions (Environnement d’essai)",
+    "Guide portée DPDA — La directive ne se limite pas aux systèmes d’intelligence artificielle",
+    "Guide portée DPDA — Situations dans lesquelles la directive ne s’applique pas aux décisions administratives",
+    "Guide portée DPDA — Remplacement ou aide au jugement"
+   ],
+   "retrieved_pairs": [
+    "adm-scope:s03.p3",
+    "adm-scope:s17.p64",
+    "dadm:appA.p70",
+    "adm-scope:s16.p62",
+    "adm-scope:s14.p59",
+    "adm-scope:s15.p61"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 0,
+   "hit@3": 0,
+   "hit@k": 0,
+   "rr": 0.0,
+   "recall@pool": 0,
+   "answer": "La directive vise à garantir que les ministères sont transparents, responsables et justes dans la prise de décisions automatisée. Pour déterminer si un système est bel et bien un système décisionnel automatisé selon la définition de l’annexe A de la directive, il faut se demander si le système a pour objectif de remplacer ou d’aider le jugement, le discernement ou la pensée critique d’un humain. Cadre destiné à aider ministères à mieux comprendre les risques associés aux systèmes décisionnels automatisés, à les atténuer et à définir les exigences appropriées qui correspondent le mieux au type de système conçu.",
+   "cited": [
+    "Guide portée DPDA — Objet de la directive",
+    "Guide portée DPDA — Comment savoir si un système est un système décisionnel automatisé",
+    "DPDA — Annexe A – Définitions (Environnement d’essai)"
+   ],
+   "cited_pairs": [
+    "adm-scope:s03.p3",
+    "adm-scope:s17.p64",
+    "dadm:appA.p70"
+   ],
+   "citation_hit": 0,
+   "citation_prec": 0.0,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p13-en",
+   "pair": "p13",
+   "lang": "en",
+   "type": "procedural",
+   "retrieved": [
+    "DADM 6.5.1–6.5.2",
+    "DADM 6.1.1–6.1.3",
+    "PSD 4.1.22–4.1.23",
+    "DADM 8.3",
+    "PSD — Appendix A: Definitions (open access (accès ouvert))",
+    "DADM — Appendix C - Impact Level Requirements (Explanation (section 6.2.3))"
+   ],
+   "retrieved_pairs": [
+    "dadm:6.5.1-6.5.2",
+    "dadm:6.1.1-6.1.3",
+    "psd:4.1.22-4.1.23",
+    "dadm:8.3",
+    "psd:appA.p143",
+    "dadm:appC.p79"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "6.5.1 Publishing information on the effectiveness and efficiency of the automated decision system in meeting program objectives on the Open Government Portal. 6.1.1 Completing, approving and publishing the final results of an algorithmic impact assessment in an accessible format on the Open Government Portal prior to the production of any automated decision system. 4.1.22 Maximizing the release of departmental information and data as an open resource, discoverable through the Government of Canada open government portal designated by the Treasury Board of Canada Secretariat, while respecting information security, privacy and legal considerations;",
+   "cited": [
+    "DADM 6.5.1–6.5.2",
+    "DADM 6.1.1–6.1.3",
+    "PSD 4.1.22–4.1.23"
+   ],
+   "cited_pairs": [
+    "dadm:6.5.1-6.5.2",
+    "dadm:6.1.1-6.1.3",
+    "psd:4.1.22-4.1.23"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p13-fr",
+   "pair": "p13",
+   "lang": "fr",
+   "type": "procedural",
+   "retrieved": [
+    "DPDA 6.5.1–6.5.2",
+    "PSN 4.1.22–4.1.23",
+    "DPDA 6.1.1–6.1.3",
+    "Guide IA générative — Considérations relatives à la protection de la vie privée",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Explication (section 6.2.3))",
+    "PPVP — Annexe A. Définitions (fins non administratives (non-administrative purpose))"
+   ],
+   "retrieved_pairs": [
+    "dadm:6.5.1-6.5.2",
+    "psd:4.1.22-4.1.23",
+    "dadm:6.1.1-6.1.3",
+    "genai:s09.p78",
+    "dadm:appC.p79",
+    "ppp:appA.p96"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "6.5.1 Publier les renseignements sur l’efficacité et l’efficience des systèmes décisionnels automatisés par rapport aux objectifs du programme sur le Portail du gouvernement ouvert. 4.1.22 Maximiser la diffusion de l’information et des données du ministère en tant que ressources ouvertes et repérables par l’entremise du portail du gouvernement ouvert du gouvernement du Canada désigné par le Secrétariat du Conseil du Trésor du Canada, tout en respectant la sécurité de l’information, la protection des renseignements personnels et les considérations juridiques. 6.1.1 Réaliser une évaluation de l’incidence algorithmique, en approuver les résultats définitifs et les publier dans un format accessible sur le Portail du gouvernement ouvert avant la production de tout système décisionnel automatisé.",
+   "cited": [
+    "DPDA 6.5.1–6.5.2",
+    "PSN 4.1.22–4.1.23",
+    "DPDA 6.1.1–6.1.3"
+   ],
+   "cited_pairs": [
+    "dadm:6.5.1-6.5.2",
+    "psd:4.1.22-4.1.23",
+    "dadm:6.1.1-6.1.3"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p14-en",
+   "pair": "p14",
+   "lang": "en",
+   "type": "factoid",
+   "retrieved": [
+    "DADM 8.3",
+    "DADM 6.1.1–6.1.3",
+    "DADM 6.5.1–6.5.2",
+    "PSD 4.1.22–4.1.23",
+    "PSD 6.4",
+    "DADM 6.3.7–6.3.9"
+   ],
+   "retrieved_pairs": [
+    "dadm:8.3",
+    "dadm:6.1.1-6.1.3",
+    "dadm:6.5.1-6.5.2",
+    "psd:4.1.22-4.1.23",
+    "psd:6.4",
+    "dadm:6.3.7-6.3.9"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "8.3.4 Agents of Parliament are not required to publish the algorithmic impact assessment (6.1.1) or reporting information on the Open Government Portal (6.5.1 and 6.5.2). 6.1.1 Completing, approving and publishing the final results of an algorithmic impact assessment in an accessible format on the Open Government Portal prior to the production of any automated decision system. 6.5.1 Publishing information on the effectiveness and efficiency of the automated decision system in meeting program objectives on the Open Government Portal.",
+   "cited": [
+    "DADM 8.3",
+    "DADM 6.1.1–6.1.3",
+    "DADM 6.5.1–6.5.2"
+   ],
+   "cited_pairs": [
+    "dadm:8.3",
+    "dadm:6.1.1-6.1.3",
+    "dadm:6.5.1-6.5.2"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p14-fr",
+   "pair": "p14",
+   "lang": "fr",
+   "type": "factoid",
+   "retrieved": [
+    "DPDA 6.1.1–6.1.3",
+    "DPDA 8.3",
+    "PSN 6.4",
+    "DPDA 6.5.1–6.5.2",
+    "Guide portée DPDA — Assurer la conformité",
+    "DSN 4.6.3–4.6.4"
+   ],
+   "retrieved_pairs": [
+    "dadm:6.1.1-6.1.3",
+    "dadm:8.3",
+    "psd:6.4",
+    "dadm:6.5.1-6.5.2",
+    "adm-scope:s21.p85",
+    "dsd:4.6.3-4.6.4"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 0,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 0.5,
+   "recall@pool": 1,
+   "answer": "6.1.1 Réaliser une évaluation de l’incidence algorithmique, en approuver les résultats définitifs et les publier dans un format accessible sur le Portail du gouvernement ouvert avant la production de tout système décisionnel automatisé. 8.3.4 Les organisations mandataires du Parlement ne sont pas tenues de publier les renseignements liés à l’évaluation de l’incidence algorithmique (6.1.1) ou aux rapports sur le Portail gouvernemental ouvert (6.5.1 et 6.5.2). 6.4 Agents du Parlement 6.4.1 Les organisations suivantes sont considérées comme des agents du Parlement, aux fins de la politique:",
+   "cited": [
+    "DPDA 6.1.1–6.1.3",
+    "DPDA 8.3",
+    "PSN 6.4"
+   ],
+   "cited_pairs": [
+    "dadm:6.1.1-6.1.3",
+    "dadm:8.3",
+    "psd:6.4"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p15-en",
+   "pair": "p15",
+   "lang": "en",
+   "type": "definition",
+   "retrieved": [
+    "ADM Scope Guide — How to know if a system is an automated decision system",
+    "ADM Scope Guide — Use by a department",
+    "ADM Scope Guide — Use within an administrative decision-making process",
+    "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13))",
+    "ADM Scope Guide — How to know if a system is an automated decision system",
+    "ADM Scope Guide — Developed after April 1, 2020"
+   ],
+   "retrieved_pairs": [
+    "adm-scope:s17.p70",
+    "adm-scope:s06.p17",
+    "adm-scope:s11.p36",
+    "dadm:appC.p83",
+    "adm-scope:s17.p64",
+    "adm-scope:s08.p20"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 0,
+   "hit@3": 0,
+   "hit@k": 0,
+   "rr": 0.0,
+   "recall@pool": 1,
+   "answer": "Systems are not within scope when they: The directive applies to departments as defined in section 2 of the Financial Administration Act: An automated decision system is within the scope of the directive if it makes or supports decisions at any point in the decision-making process.",
+   "cited": [
+    "ADM Scope Guide — How to know if a system is an automated decision system",
+    "ADM Scope Guide — Use by a department",
+    "ADM Scope Guide — Use within an administrative decision-making process"
+   ],
+   "cited_pairs": [
+    "adm-scope:s17.p70",
+    "adm-scope:s06.p17",
+    "adm-scope:s11.p36"
+   ],
+   "citation_hit": 0,
+   "citation_prec": 0.0,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p15-fr",
+   "pair": "p15",
+   "lang": "fr",
+   "type": "definition",
+   "retrieved": [
+    "DPDA 3.1",
+    "Guide portée DPDA — Comment savoir si un système est un système décisionnel automatisé",
+    "DPDA — Annexe A – Définitions (Environnement d’essai)",
+    "DPDA — Annexe A – Définitions (Système décisionnel automatisé)",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Participation humaine (section 6.3.13))",
+    "Guide portée DPDA — Comment savoir si un système est un système décisionnel automatisé"
+   ],
+   "retrieved_pairs": [
+    "dadm:3.1",
+    "adm-scope:s17.p70",
+    "dadm:appA.p70",
+    "dadm:appA.p73",
+    "dadm:appC.p83",
+    "adm-scope:s17.p64"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 0,
+   "hit@3": 0,
+   "hit@k": 0,
+   "rr": 0.0,
+   "recall@pool": 1,
+   "answer": "3.1 Les définitions servant à l’interprétation de la présente directive sont présentées à l’ annexe A. Les systèmes ne relèvent pas de la directive lorsqu’ils: Cadre destiné à aider ministères à mieux comprendre les risques associés aux systèmes décisionnels automatisés, à les atténuer et à définir les exigences appropriées qui correspondent le mieux au type de système conçu.",
+   "cited": [
+    "DPDA 3.1",
+    "Guide portée DPDA — Comment savoir si un système est un système décisionnel automatisé",
+    "DPDA — Annexe A – Définitions (Environnement d’essai)"
+   ],
+   "cited_pairs": [
+    "dadm:3.1",
+    "adm-scope:s17.p70",
+    "dadm:appA.p70"
+   ],
+   "citation_hit": 0,
+   "citation_prec": 0.0,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p16-en",
+   "pair": "p16",
+   "lang": "en",
+   "type": "factoid",
+   "retrieved": [
+    "ADM Scope Guide — The five key elements that must be met for a system to fall within scope",
+    "ADM Scope Guide — How to know if a system is an automated decision system",
+    "ADM Scope Guide — Ensuring compliance",
+    "ADM Scope Guide — Excluded institutions",
+    "ADM Scope Guide — Deployment of systems outside the scope of the directive",
+    "ADM Scope Guide — Introduction"
+   ],
+   "retrieved_pairs": [
+    "adm-scope:s05.p12",
+    "adm-scope:s17.p70",
+    "adm-scope:s21.p85",
+    "adm-scope:s07.p18",
+    "adm-scope:s20.p81",
+    "adm-scope:s02.p2"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "Use within an administrative decision-making process. Systems are not within scope when they: When departments develop and test systems that will fall within the scope of the directive, they must plan for compliance with the directive.",
+   "cited": [
+    "ADM Scope Guide — The five key elements that must be met for a system to fall within scope",
+    "ADM Scope Guide — How to know if a system is an automated decision system",
+    "ADM Scope Guide — Ensuring compliance"
+   ],
+   "cited_pairs": [
+    "adm-scope:s05.p12",
+    "adm-scope:s17.p70",
+    "adm-scope:s21.p85"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p16-fr",
+   "pair": "p16",
+   "lang": "fr",
+   "type": "factoid",
+   "retrieved": [
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Explication (section 6.2.3))",
+    "Guide portée DPDA — Exemples d’activités du système auxquelles s’applique ou non la directive",
+    "Guide portée DPDA — Développé après le 1er avril 2020",
+    "Guide portée DPDA — Pour déterminer si un système est visé par la directive, il doit répondre aux cinq critères suivants:",
+    "Guide portée DPDA — Remplacement ou aide au jugement",
+    "Guide portée DPDA — Introduction"
+   ],
+   "retrieved_pairs": [
+    "dadm:appC.p79",
+    "adm-scope:s22.p97",
+    "adm-scope:s08.p20",
+    "adm-scope:s05.p12",
+    "adm-scope:s15.p61",
+    "adm-scope:s02.p0"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 0,
+   "hit@3": 0,
+   "hit@k": 1,
+   "rr": 0.25,
+   "recall@pool": 1,
+   "answer": "En plus, veiller à ce qu’une explication plus détaillée, utile et rédigée en langage clair soit fournie à la clientèle visée par une décision entraînant le refus d’une prestation ou d’un service, ou prévoyant la prise d’une mesure réglementaire. envoyer un courriel automatiquement à un employé ou à une boîte de réception en fonction de mots-clés définis; Autrement dit, un système existant doit être considéré comme un nouveau système et se conformer à la directive si son champ d’application ou son fonctionnement est modifié de sorte qu’il pourrait avoir une incidence sur les décisions.",
+   "cited": [
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Explication (section 6.2.3))",
+    "Guide portée DPDA — Exemples d’activités du système auxquelles s’applique ou non la directive",
+    "Guide portée DPDA — Développé après le 1er avril 2020"
+   ],
+   "cited_pairs": [
+    "dadm:appC.p79",
+    "adm-scope:s22.p97",
+    "adm-scope:s08.p20"
+   ],
+   "citation_hit": 0,
+   "citation_prec": 0.0,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p17-en",
+   "pair": "p17",
+   "lang": "en",
+   "type": "factoid",
+   "retrieved": [
+    "ADM Scope Guide — Excluded institutions",
+    "DADM 8.1–8.2",
+    "GenAI Guide — Does the Directive on Automated Decision-Making apply?",
+    "DADM 7.1–7.5",
+    "ADM Scope Guide — When the directive does not apply in decision-making",
+    "DADM 6.3.10–6.3.13"
+   ],
+   "retrieved_pairs": [
+    "adm-scope:s07.p18",
+    "dadm:8.1-8.2",
+    "genai:s08.p77",
+    "dadm:7.1-7.5",
+    "adm-scope:s14.p59",
+    "dadm:6.3.10-6.3.13"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "Some institutions are excluded by virtue of their enabling legislation, such as the Canada Revenue Agency (subsection 30(2) of the Canada Revenue Agency Act) and Invest in Canada Hub (subsection 8(2) of the Invest in Canada Act). 8.1 This directive applies to all institutions subject to the Policy on Service and Digital. Not all uses of generative AI are subject to the directive.",
+   "cited": [
+    "ADM Scope Guide — Excluded institutions",
+    "DADM 8.1–8.2",
+    "GenAI Guide — Does the Directive on Automated Decision-Making apply?"
+   ],
+   "cited_pairs": [
+    "adm-scope:s07.p18",
+    "dadm:8.1-8.2",
+    "genai:s08.p77"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p17-fr",
+   "pair": "p17",
+   "lang": "fr",
+   "type": "factoid",
+   "retrieved": [
+    "Guide portée DPDA — Institutions exclues",
+    "DPDA 8.1–8.2",
+    "Guide portée DPDA — Utilisation dans un environnement de production",
+    "DPDA 7.1–7.5",
+    "Guide portée DPDA — Exemples de décisions administratives",
+    "DPDA 10.1–10.2"
+   ],
+   "retrieved_pairs": [
+    "adm-scope:s07.p18",
+    "dadm:8.1-8.2",
+    "adm-scope:s18.p76",
+    "dadm:7.1-7.5",
+    "adm-scope:s12.p39",
+    "dadm:10.1-10.2"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "Certaines institutions sont exclues au titre de leur loi habilitante, comme l’Agence du revenu du Canada (paragraphe 30(2) de la Loi sur l’Agence du revenu du Canada) et Investir au Canada (paragraphe 8(2) de la Loi sur Investir au Canada). 8.1 La présente directive s’applique à toutes les institutions assujetties à la Politique sur les services et le numérique. Les systèmes servant à la recherche et à l’expérimentation ne sont pas assujettis à la directive, car ses exigences pourraient imposer un fardeau indu aux chercheurs ou décourager l’exploration des capacités technologiques au sein du gouvernement fédéral.",
+   "cited": [
+    "Guide portée DPDA — Institutions exclues",
+    "DPDA 8.1–8.2",
+    "Guide portée DPDA — Utilisation dans un environnement de production"
+   ],
+   "cited_pairs": [
+    "adm-scope:s07.p18",
+    "dadm:8.1-8.2",
+    "adm-scope:s18.p76"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p18-en",
+   "pair": "p18",
+   "lang": "en",
+   "type": "procedural",
+   "retrieved": [
+    "ADM Scope Guide — Modifications to systems that have already been deployed",
+    "ADM Scope Guide — Developed after April 1, 2020",
+    "ADM Scope Guide — Ensuring compliance of modified systems",
+    "ADM Scope Guide — Approach to national security",
+    "DADM 1.1–1.3",
+    "DSD 4.3.2.3–4.3.2.5"
+   ],
+   "retrieved_pairs": [
+    "adm-scope:s09.p24",
+    "adm-scope:s08.p20",
+    "adm-scope:s10.p34",
+    "adm-scope:s24.p110",
+    "dadm:1.1-1.3",
+    "dsd:4.3.2.3-4.3.2.5"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "Modifications that would require an existing system to comply with the directive include but are not limited to: In other words, an existing system with modifications to its scope or functionality that could impact the decision is to be treated as a new system and must comply with the directive. For systems developed or procured after April 1, 2020, that undergo significant modifications, departments must verify that the new system is compliant with the directive.",
+   "cited": [
+    "ADM Scope Guide — Modifications to systems that have already been deployed",
+    "ADM Scope Guide — Developed after April 1, 2020",
+    "ADM Scope Guide — Ensuring compliance of modified systems"
+   ],
+   "cited_pairs": [
+    "adm-scope:s09.p24",
+    "adm-scope:s08.p20",
+    "adm-scope:s10.p34"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.6666666666666666,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p18-fr",
+   "pair": "p18",
+   "lang": "fr",
+   "type": "procedural",
+   "retrieved": [
+    "Guide portée DPDA — Modifications apportées aux systèmes déjà déployés",
+    "Guide portée DPDA — Assurer la conformité des systèmes modifiés",
+    "Guide portée DPDA — Développé après le 1er avril 2020",
+    "DPDA 6.3.7–6.3.9",
+    "DPDA 1.1–1.3",
+    "DPDA 6.3.10–6.3.13"
+   ],
+   "retrieved_pairs": [
+    "adm-scope:s09.p24",
+    "adm-scope:s10.p34",
+    "adm-scope:s08.p20",
+    "dadm:6.3.7-6.3.9",
+    "dadm:1.1-1.3",
+    "dadm:6.3.10-6.3.13"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "Les modifications qui n’obligeraient pas un système existant à se conformer à la directive comprennent, mais ne sont pas limitées à apportées: Pour les systèmes développés ou acquis après le 1er avril 2020 et auxquels d’importantes modifications sont apportées, les ministères doivent vérifier que les nouveaux systèmes sont conformes à la directive. Autrement dit, un système existant doit être considéré comme un nouveau système et se conformer à la directive si son champ d’application ou son fonctionnement est modifié de sorte qu’il pourrait avoir une incidence sur les décisions.",
+   "cited": [
+    "Guide portée DPDA — Modifications apportées aux systèmes déjà déployés",
+    "Guide portée DPDA — Assurer la conformité des systèmes modifiés",
+    "Guide portée DPDA — Développé après le 1er avril 2020"
+   ],
+   "cited_pairs": [
+    "adm-scope:s09.p24",
+    "adm-scope:s10.p34",
+    "adm-scope:s08.p20"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.6666666666666666,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p19-en",
+   "pair": "p19",
+   "lang": "en",
+   "type": "scenario",
+   "retrieved": [
+    "ADM Scope Guide — How to know if a system is an automated decision system",
+    "ADM Scope Guide — Purpose of the directive",
+    "ADM Scope Guide — Examples of system activities that are in or out of scope of the directive",
+    "PPP — Appendix A: Definitions (Note)",
+    "PPP 4.2.1–4.2.3",
+    "ADM Scope Guide — Modifications to systems that have already been deployed"
+   ],
+   "retrieved_pairs": [
+    "adm-scope:s17.p70",
+    "adm-scope:s03.p3",
+    "adm-scope:s22.p87",
+    "ppp:appA.p79",
+    "ppp:4.2.1-4.2.3",
+    "adm-scope:s09.p24"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "An example of a system that does not fall in scope is one that limits eligibility of a program to those 18 years of age or above when this is a clear requirement under the regulation. identify, assess and mitigate the risks of automated decision systems to people and departments. Generating a summary of relevant client information for officers to determine eligibility to a program.",
+   "cited": [
+    "ADM Scope Guide — How to know if a system is an automated decision system",
+    "ADM Scope Guide — Purpose of the directive",
+    "ADM Scope Guide — Examples of system activities that are in or out of scope of the directive"
+   ],
+   "cited_pairs": [
+    "adm-scope:s17.p70",
+    "adm-scope:s03.p3",
+    "adm-scope:s22.p87"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p19-fr",
+   "pair": "p19",
+   "lang": "fr",
+   "type": "scenario",
+   "retrieved": [
+    "Guide portée DPDA — Comment savoir si un système est un système décisionnel automatisé",
+    "Guide portée DPDA — Exemples d’activités du système auxquelles s’applique ou non la directive",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Explication (section 6.2.3))",
+    "PPVP — Annexe A. Définitions (prélèvement (severability))",
+    "PPVP — Annexe A. Définitions (fichier inconsultable (exempt bank))",
+    "Guide portée DPDA — Exemples d’activités du système auxquelles s’applique ou non la directive"
+   ],
+   "retrieved_pairs": [
+    "adm-scope:s17.p70",
+    "adm-scope:s22.p87",
+    "dadm:appC.p79",
+    "ppp:appA.p103",
+    "ppp:appA.p94",
+    "adm-scope:s22.p97"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "Par exemple, un système qui limite l’admissibilité d’un programme aux personnes de 18 ans ou plus, lorsqu’il s’agit d’une exigence claire au titre du règlement, n’est pas visé par la directive. générer un résumé des renseignements pertinents sur le client pour aider les agents à déterminer l’admissibilité à un programme; En plus, veiller à ce qu’une explication plus détaillée, utile et rédigée en langage clair soit fournie à la clientèle visée par une décision entraînant le refus d’une prestation ou d’un service, ou prévoyant la prise d’une mesure réglementaire.",
+   "cited": [
+    "Guide portée DPDA — Comment savoir si un système est un système décisionnel automatisé",
+    "Guide portée DPDA — Exemples d’activités du système auxquelles s’applique ou non la directive",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Explication (section 6.2.3))"
+   ],
+   "cited_pairs": [
+    "adm-scope:s17.p70",
+    "adm-scope:s22.p87",
+    "dadm:appC.p79"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p20-en",
+   "pair": "p20",
+   "lang": "en",
+   "type": "scenario",
+   "retrieved": [
+    "ADM Scope Guide — Deployment of systems in scope of the directive",
+    "DADM — Appendix A - Definitions (test environment)",
+    "DADM — Appendix A - Definitions (human rights)",
+    "ADM Scope Guide — Deployment of systems outside the scope of the directive",
+    "GenAI Guide — Frequently asked questions",
+    "DADM 5.1–5.2"
+   ],
+   "retrieved_pairs": [
+    "adm-scope:s19.p78",
+    "dadm:appA.p73",
+    "dadm:appA.p70",
+    "adm-scope:s20.p81",
+    "genai:s24.p269",
+    "dadm:5.1-5.2"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "deployed in a production environment at a smaller scale, such as in a pilot (including beta testing and client experience testing) where outputs contribute to decisions that impact some clients. A system in a test environment may mimic a production environment but does not impact real clients. This can include when it is in beta or user testing and producing outputs that impact clients.",
+   "cited": [
+    "ADM Scope Guide — Deployment of systems in scope of the directive",
+    "DADM — Appendix A - Definitions (test environment)",
+    "DADM — Appendix A - Definitions (human rights)"
+   ],
+   "cited_pairs": [
+    "adm-scope:s19.p78",
+    "dadm:appA.p73",
+    "dadm:appA.p70"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.6666666666666666,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p20-fr",
+   "pair": "p20",
+   "lang": "fr",
+   "type": "scenario",
+   "retrieved": [
+    "Guide portée DPDA — Déploiement des systèmes visés par la directive",
+    "DPDA — Annexe A – Définitions (Décision administrative)",
+    "Guide portée DPDA — Déploiement des systèmes qui ne relèvent pas de la directive",
+    "DPDA 6.3.1–6.3.3",
+    "DPDA — Annexe A – Définitions (Environnement d’essai)",
+    "Guide IA générative — b. Biais"
+   ],
+   "retrieved_pairs": [
+    "adm-scope:s19.p78",
+    "dadm:appA.p67",
+    "adm-scope:s20.p81",
+    "dadm:6.3.1-6.3.3",
+    "dadm:appA.p70",
+    "genai:s13.p121"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "déployés dans un environnement de production à plus petite échelle, comme dans un projet pilote (y compris les essais bêta et les essais relatifs à l’expérience client), où les résultats sont utilisés pour prendre des décisions ayant une incidence sur certains clients. Il peut s’agir d’un système en version bêta ou d’un système testé par les personnes qui l’utilisent, qui produit des résultats ayant une incidence sur la clientèle. à l’étude dans un environnement d’essai, un bac à sable ou un laboratoire de recherche, où les résultats ne servent pas à prendre des décisions ayant une incidence sur les clients réels.",
+   "cited": [
+    "Guide portée DPDA — Déploiement des systèmes visés par la directive",
+    "DPDA — Annexe A – Définitions (Décision administrative)",
+    "Guide portée DPDA — Déploiement des systèmes qui ne relèvent pas de la directive"
+   ],
+   "cited_pairs": [
+    "adm-scope:s19.p78",
+    "dadm:appA.p67",
+    "adm-scope:s20.p81"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p21-en",
+   "pair": "p21",
+   "lang": "en",
+   "type": "comparative",
+   "retrieved": [
+    "ADM Scope Guide — Approach to national security",
+    "ADM Scope Guide — Approach to national security",
+    "DADM — 9.2 Related policy instruments",
+    "DSD 3.1–3.2",
+    "DADM 6.3.10–6.3.13",
+    "ADM Scope Guide — Introduction"
+   ],
+   "retrieved_pairs": [
+    "adm-scope:s24.p108",
+    "adm-scope:s24.p110",
+    "dadm:sec9.2.p54",
+    "dsd:3.1-3.2",
+    "dadm:6.3.10-6.3.13",
+    "adm-scope:s02.p0"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "TBS’s direction on how to apply the directive to National Security Systems (NSSs) is evolving. Departments can perform case-by-case evaluations of automated decision systems in national security contexts to understand their policy implications. Directive on Service and Digital.",
+   "cited": [
+    "ADM Scope Guide — Approach to national security",
+    "ADM Scope Guide — Approach to national security",
+    "DADM — 9.2 Related policy instruments"
+   ],
+   "cited_pairs": [
+    "adm-scope:s24.p108",
+    "adm-scope:s24.p110",
+    "dadm:sec9.2.p54"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.6666666666666666,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p21-fr",
+   "pair": "p21",
+   "lang": "fr",
+   "type": "comparative",
+   "retrieved": [
+    "Guide portée DPDA — Approche en matière de sécurité nationale",
+    "Guide portée DPDA — Approche en matière de sécurité nationale",
+    "Guide portée DPDA — Introduction",
+    "DPDA — 9.2 Instruments de politique connexes",
+    "DPDA 6.3.10–6.3.13",
+    "Guide IA générative — La Directive sur la prise de décisions automatisée s’applique-t-elle?"
+   ],
+   "retrieved_pairs": [
+    "adm-scope:s24.p108",
+    "adm-scope:s24.p110",
+    "adm-scope:s02.p0",
+    "dadm:sec9.2.p54",
+    "dadm:6.3.10-6.3.13",
+    "genai:s08.p74"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "L’approche du SCT sur la façon d’appliquer la directive aux systèmes de sécurité nationale (SSN) est en constante évolution. Les ministères peuvent évaluer au cas par cas les systèmes décisionnels automatisés dans des contextes de sécurité nationale afin de comprendre les répercussions des politiques sur ceux-ci. La Directive sur la prise de décisions automatisée (la directive) s’applique aux ministères qui utilisent des systèmes décisionnels automatisés pour prendre une décision administrative fondée complètement ou en partie sur un traitement automatisé.",
+   "cited": [
+    "Guide portée DPDA — Approche en matière de sécurité nationale",
+    "Guide portée DPDA — Approche en matière de sécurité nationale",
+    "Guide portée DPDA — Introduction"
+   ],
+   "cited_pairs": [
+    "adm-scope:s24.p108",
+    "adm-scope:s24.p110",
+    "adm-scope:s02.p0"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.6666666666666666,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p22-en",
+   "pair": "p22",
+   "lang": "en",
+   "type": "procedural",
+   "retrieved": [
+    "GenAI Guide — Privacy considerations",
+    "GenAI Guide — a. Protection of information",
+    "GenAI Guide — Overview",
+    "PPP 8.3",
+    "GenAI Guide — Privacy considerations",
+    "GenAI Guide — Challenges and opportunities"
+   ],
+   "retrieved_pairs": [
+    "genai:s09.p80",
+    "genai:s12.p97",
+    "genai:s02.p13",
+    "ppp:8.3",
+    "genai:s09.p78",
+    "genai:s04.p31"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "Public servants must not input personal information into publicly available online generative AI tools. Don’t enter sensitive or personal information into any tools not managed by the GC. To support public servants considering the use of these tools in their daily work, a concise summary of this guide offering do’s and don’ts is also available.",
+   "cited": [
+    "GenAI Guide — Privacy considerations",
+    "GenAI Guide — a. Protection of information",
+    "GenAI Guide — Overview"
+   ],
+   "cited_pairs": [
+    "genai:s09.p80",
+    "genai:s12.p97",
+    "genai:s02.p13"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.6666666666666666,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p22-fr",
+   "pair": "p22",
+   "lang": "fr",
+   "type": "procedural",
+   "retrieved": [
+    "Guide IA générative — Considérations relatives à la protection de la vie privée",
+    "Guide IA générative — a. Protection des renseignements",
+    "Guide IA générative — Considérations relatives à la protection de la vie privée",
+    "Guide IA générative — a. Protection des renseignements",
+    "Guide IA générative — Défis et possibilités",
+    "Guide IA générative — e. Risques juridiques"
+   ],
+   "retrieved_pairs": [
+    "genai:s09.p80",
+    "genai:s12.p97",
+    "genai:s09.p78",
+    "genai:s12.p96",
+    "genai:s04.p32",
+    "genai:s16.p158"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "Les fonctionnaires ne doivent pas entrer de renseignements personnels dans des outils d’IA générative accessibles au public en ligne. Ne pas saisir de renseignements sensibles ou personnels dans des outils qui ne sont pas gérés par le GC. Les risques pour la protection de la vie privée dépendront de la façon dont le système d’IA générative est utilisé, de la façon dont il traite les informations sur les personnes et s’il est accessible au public en ligne ou s’il est déployé sur le réseau sécurisé du gouvernement.",
+   "cited": [
+    "Guide IA générative — Considérations relatives à la protection de la vie privée",
+    "Guide IA générative — a. Protection des renseignements",
+    "Guide IA générative — Considérations relatives à la protection de la vie privée"
+   ],
+   "cited_pairs": [
+    "genai:s09.p80",
+    "genai:s12.p97",
+    "genai:s09.p78"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.6666666666666666,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p23-en",
+   "pair": "p23",
+   "lang": "en",
+   "type": "scenario",
+   "retrieved": [
+    "GenAI Guide — Does the Directive on Automated Decision-Making apply?",
+    "GenAI Guide — Does the Directive on Automated Decision-Making apply?",
+    "GenAI Guide — Does the Directive on Automated Decision-Making apply?",
+    "GenAI Guide — Does the Directive on Automated Decision-Making apply?",
+    "GenAI Guide — Frequently asked questions",
+    "GenAI Guide — e. Legal risks"
+   ],
+   "retrieved_pairs": [
+    "genai:s08.p74",
+    "genai:s08.p77",
+    "genai:s08.p75",
+    "genai:s08.p76",
+    "genai:s24.p220",
+    "genai:s16.p160"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "The Directive on Automated Decision-Making applies to automated systems that are used to support or make administrative decisions, including systems that rely on AI. Not all uses of generative AI are subject to the directive. The directive applies to generative AI systems when they are used to make or inform administrative decisions.",
+   "cited": [
+    "GenAI Guide — Does the Directive on Automated Decision-Making apply?",
+    "GenAI Guide — Does the Directive on Automated Decision-Making apply?",
+    "GenAI Guide — Does the Directive on Automated Decision-Making apply?"
+   ],
+   "cited_pairs": [
+    "genai:s08.p74",
+    "genai:s08.p77",
+    "genai:s08.p75"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 1.0,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p23-fr",
+   "pair": "p23",
+   "lang": "fr",
+   "type": "scenario",
+   "retrieved": [
+    "Guide IA générative — La Directive sur la prise de décisions automatisée s’applique-t-elle?",
+    "Guide IA générative — La Directive sur la prise de décisions automatisée s’applique-t-elle?",
+    "Guide IA générative — La Directive sur la prise de décisions automatisée s’applique-t-elle?",
+    "Guide IA générative — La Directive sur la prise de décisions automatisée s’applique-t-elle?",
+    "Guide IA générative — Foire aux questions",
+    "Guide IA générative — Qu’est-ce que l’IA générative?"
+   ],
+   "retrieved_pairs": [
+    "genai:s08.p74",
+    "genai:s08.p76",
+    "genai:s08.p75",
+    "genai:s08.p77",
+    "genai:s24.p220",
+    "genai:s03.p14"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "La Directive sur la prise de décisions automatisée s’applique aux systèmes automatisés utilisés pour appuyer ou prendre des décisions administratives, y compris les systèmes qui s’appuient sur l’IA. Toutefois, l’IA générative n’est peut-être pas adaptée à la prise de décisions administratives. La Directive s’applique aux systèmes d’IA générative lorsqu’ils sont utilisés pour prendre ou éclairer des décisions administratives.",
+   "cited": [
+    "Guide IA générative — La Directive sur la prise de décisions automatisée s’applique-t-elle?",
+    "Guide IA générative — La Directive sur la prise de décisions automatisée s’applique-t-elle?",
+    "Guide IA générative — La Directive sur la prise de décisions automatisée s’applique-t-elle?"
+   ],
+   "cited_pairs": [
+    "genai:s08.p74",
+    "genai:s08.p76",
+    "genai:s08.p75"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 1.0,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p24-en",
+   "pair": "p24",
+   "lang": "en",
+   "type": "procedural",
+   "retrieved": [
+    "GenAI Guide — a. Protection of information",
+    "GenAI Guide — a. Protection of information",
+    "GenAI Guide — a. Protection of information",
+    "GenAI Guide — Challenges and opportunities",
+    "GenAI Guide — c. Quality",
+    "GenAI Guide — Frequently asked questions"
+   ],
+   "retrieved_pairs": [
+    "genai:s12.p103",
+    "genai:s12.p96",
+    "genai:s12.p97",
+    "genai:s04.p31",
+    "genai:s14.p131",
+    "genai:s24.p255"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "Seek the approval of the institutional chief security officer before using, procuring or deploying generative AI for protected or other sensitive information. The protection of personal, classified, protected and proprietary information is critical when using generative AI systems. Ask legal services, the institutional chief security officer, and the privacy team to review a supplier’s terms of use, privacy policy and other legal documents before using any system to process sensitive or proprietary information.",
+   "cited": [
+    "GenAI Guide — a. Protection of information",
+    "GenAI Guide — a. Protection of information",
+    "GenAI Guide — a. Protection of information"
+   ],
+   "cited_pairs": [
+    "genai:s12.p103",
+    "genai:s12.p96",
+    "genai:s12.p97"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 1.0,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p24-fr",
+   "pair": "p24",
+   "lang": "fr",
+   "type": "procedural",
+   "retrieved": [
+    "Guide IA générative — a. Protection des renseignements",
+    "PSN 4.1.19–4.1.21",
+    "Guide IA générative — a. Protection des renseignements",
+    "PPVP 4.2.26–4.2.30",
+    "Guide IA générative — Défis et possibilités",
+    "Guide IA générative — a. Protection des renseignements"
+   ],
+   "retrieved_pairs": [
+    "genai:s12.p103",
+    "psd:4.1.19-4.1.21",
+    "genai:s12.p97",
+    "ppp:4.2.26-4.2.30",
+    "genai:s04.p31",
+    "genai:s12.p96"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "Obtenir l’approbation du (de la) dirigeant(e) principal(e) de la sécurité de l’institution avant d’utiliser, d’acquérir ou de déployer une IA générative pour traiter des renseignements protégés ou d’autres renseignements sensibles. 4.1.21 Veiller à ce que les renseignements de nature délicate sous le contrôle du ministère soient protégés conformément à la Politique sur la sécurité du gouvernement et à toute autre loi, politique ou entente pertinente. Demander aux services juridiques, au bureau principal de la sécurité de l’institution et à l’équipe responsable de la protection de la vie privée d’examiner les conditions d’utilisation, la politique sur la protection de la vie privée et les autres documents juridiques d’un fournisseur avant d’utiliser un système pour traiter des informations sensibles ou de nature exclusive.",
+   "cited": [
+    "Guide IA générative — a. Protection des renseignements",
+    "PSN 4.1.19–4.1.21",
+    "Guide IA générative — a. Protection des renseignements"
+   ],
+   "cited_pairs": [
+    "genai:s12.p103",
+    "psd:4.1.19-4.1.21",
+    "genai:s12.p97"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.6666666666666666,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p25-en",
+   "pair": "p25",
+   "lang": "en",
+   "type": "factoid",
+   "retrieved": [
+    "GenAI Guide — Recommended approach",
+    "GenAI Guide — Recommended approach",
+    "GenAI Guide — Does the Directive on Automated Decision-Making apply?",
+    "GenAI Guide — Responsibilities for federal institutions",
+    "GenAI Guide — Privacy considerations",
+    "GenAI Guide — a. Protection of information"
+   ],
+   "retrieved_pairs": [
+    "genai:s05.p42",
+    "genai:s05.p37",
+    "genai:s08.p77",
+    "genai:s06.p67",
+    "genai:s09.p81",
+    "genai:s12.p97"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "Federal institutions should experiment with low-risk uses before they consider higher‑risk uses. Federal institutions should explore how they could use generative AI tools to support their operations and improve outcomes for Canadians. Not all uses of generative AI are subject to the directive.",
+   "cited": [
+    "GenAI Guide — Recommended approach",
+    "GenAI Guide — Recommended approach",
+    "GenAI Guide — Does the Directive on Automated Decision-Making apply?"
+   ],
+   "cited_pairs": [
+    "genai:s05.p42",
+    "genai:s05.p37",
+    "genai:s08.p77"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p25-fr",
+   "pair": "p25",
+   "lang": "fr",
+   "type": "factoid",
+   "retrieved": [
+    "Guide IA générative — Approche recommandée",
+    "Guide IA générative — Responsabilités des institutions fédérales",
+    "Guide IA générative — Considérations relatives à la protection de la vie privée",
+    "Guide IA générative — Défis et possibilités",
+    "Guide IA générative — Défis et possibilités",
+    "Guide IA générative — Considérations relatives à la protection de la vie privée"
+   ],
+   "retrieved_pairs": [
+    "genai:s05.p42",
+    "genai:s06.p67",
+    "genai:s09.p78",
+    "genai:s04.p36",
+    "genai:s04.p34",
+    "genai:s09.p82"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "Les institutions fédérales devraient expérimenter des utilisations à faible risque avant d’envisager des utilisations à risque plus élevé. consulter les intervenants comme les utilisateurs finaux, les groupes de représentants des clients et les agents négociateurs avant les déploiements à risque plus élevé. Les risques pour la protection de la vie privée dépendront de la façon dont le système d’IA générative est utilisé, de la façon dont il traite les informations sur les personnes et s’il est accessible au public en ligne ou s’il est déployé sur le réseau sécurisé du gouvernement.",
+   "cited": [
+    "Guide IA générative — Approche recommandée",
+    "Guide IA générative — Responsabilités des institutions fédérales",
+    "Guide IA générative — Considérations relatives à la protection de la vie privée"
+   ],
+   "cited_pairs": [
+    "genai:s05.p42",
+    "genai:s06.p67",
+    "genai:s09.p78"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p26-en",
+   "pair": "p26",
+   "lang": "en",
+   "type": "scenario",
+   "retrieved": [
+    "GenAI Guide — Frequently asked questions",
+    "GenAI Guide — Responsibilities for federal institutions",
+    "GenAI Guide — a. Protection of information",
+    "GenAI Guide — Recommended approach",
+    "GenAI Guide — a. Protection of information",
+    "GenAI Guide — d. Public servant autonomy"
+   ],
+   "retrieved_pairs": [
+    "genai:s24.p217",
+    "genai:s06.p67",
+    "genai:s12.p103",
+    "genai:s05.p42",
+    "genai:s12.p96",
+    "genai:s15.p148"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "Don’t use generative AI tools to recommend, make or interpret policy. enabling access to online generative AI tools, in alignment with the Policy on Service and Digital (requirement 4.4.2.5) and the Directive on Service and Digital Appendix A: Use the “opt-out” feature, where possible, to ensure that prompts are not used to train or further develop an AI system.",
+   "cited": [
+    "GenAI Guide — Frequently asked questions",
+    "GenAI Guide — Responsibilities for federal institutions",
+    "GenAI Guide — a. Protection of information"
+   ],
+   "cited_pairs": [
+    "genai:s24.p217",
+    "genai:s06.p67",
+    "genai:s12.p103"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p26-fr",
+   "pair": "p26",
+   "lang": "fr",
+   "type": "scenario",
+   "retrieved": [
+    "Guide IA générative — Foire aux questions",
+    "Guide IA générative — Foire aux questions",
+    "Guide IA générative — Foire aux questions",
+    "Guide IA générative — Responsabilités des institutions fédérales",
+    "Guide IA générative — Approche recommandée",
+    "Guide IA générative — a. Protection des renseignements"
+   ],
+   "retrieved_pairs": [
+    "genai:s24.p217",
+    "genai:s24.p210",
+    "genai:s24.p201",
+    "genai:s06.p67",
+    "genai:s05.p42",
+    "genai:s12.p96"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "N’utilisez pas d’outils d’IA générative pour recommander, élaborer ou interpréter une politique. Puis-je utiliser l’IA générative au moment d’élaborer des politiques?. Puis-je utiliser l’IA générative pour élaborer du contenu pour les communications publiques (par exemple, des publications Web, les médias sociaux)?.",
+   "cited": [
+    "Guide IA générative — Foire aux questions",
+    "Guide IA générative — Foire aux questions",
+    "Guide IA générative — Foire aux questions"
+   ],
+   "cited_pairs": [
+    "genai:s24.p217",
+    "genai:s24.p210",
+    "genai:s24.p201"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p27-en",
+   "pair": "p27",
+   "lang": "en",
+   "type": "scenario",
+   "retrieved": [
+    "GenAI Guide — Frequently asked questions",
+    "GenAI Guide — Frequently asked questions",
+    "GenAI Guide — a. Protection of information",
+    "GenAI Guide — Privacy considerations",
+    "GenAI Guide — a. Protection of information",
+    "GenAI Guide — Frequently asked questions"
+   ],
+   "retrieved_pairs": [
+    "genai:s24.p250",
+    "genai:s24.p255",
+    "genai:s12.p97",
+    "genai:s09.p81",
+    "genai:s12.p103",
+    "genai:s24.p252"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "Using a generative AI tool to summarize information for your director to prepare them for a meeting | A quick note at the bottom of the email saying: Do I need to record my use of generative AI tools?. Ask legal services, the institutional chief security officer, and the privacy team to review a supplier’s terms of use, privacy policy and other legal documents before using any system to process sensitive or proprietary information.",
+   "cited": [
+    "GenAI Guide — Frequently asked questions",
+    "GenAI Guide — Frequently asked questions",
+    "GenAI Guide — a. Protection of information"
+   ],
+   "cited_pairs": [
+    "genai:s24.p250",
+    "genai:s24.p255",
+    "genai:s12.p97"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p27-fr",
+   "pair": "p27",
+   "lang": "fr",
+   "type": "scenario",
+   "retrieved": [
+    "Guide IA générative — Foire aux questions",
+    "Guide IA générative — Foire aux questions",
+    "Guide IA générative — a. Protection des renseignements",
+    "Guide IA générative — Foire aux questions",
+    "Guide IA générative — a. Protection des renseignements",
+    "Guide IA générative — Considérations relatives à la protection de la vie privée"
+   ],
+   "retrieved_pairs": [
+    "genai:s24.p255",
+    "genai:s24.p250",
+    "genai:s12.p97",
+    "genai:s24.p201",
+    "genai:s12.p103",
+    "genai:s09.p81"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 0,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 0.5,
+   "recall@pool": 1,
+   "answer": "Dois-je enregistrer mon utilisation des outils d’IA générative?. Utiliser un outil d’IA générative pour résumer les renseignements destinés à votre directeur afin de le préparer à une réunion. Pratiques exemplaires pour tous les utilisateurs de l’IA générative dans les institutions fédérales.",
+   "cited": [
+    "Guide IA générative — Foire aux questions",
+    "Guide IA générative — Foire aux questions",
+    "Guide IA générative — a. Protection des renseignements"
+   ],
+   "cited_pairs": [
+    "genai:s24.p255",
+    "genai:s24.p250",
+    "genai:s12.p97"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p28-en",
+   "pair": "p28",
+   "lang": "en",
+   "type": "factoid",
+   "retrieved": [
+    "PPP 6.1–6.2",
+    "PSD 6.1–6.3",
+    "PPP — Appendix A: Definitions (exempt bank (fichier inconsultable))",
+    "PSD 6.4",
+    "PPP — Appendix A: Definitions (personal information bank (fichier de renseignements personn)",
+    "DSD 3.1–3.2"
+   ],
+   "retrieved_pairs": [
+    "ppp:6.1-6.2",
+    "psd:6.1-6.3",
+    "ppp:appA.p89",
+    "psd:6.4",
+    "ppp:appA.p100",
+    "dsd:3.1-3.2"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "6.2 This policy does not apply to the Bank of Canada. 6.3 This policy does not apply to national security systems, except where the Chief Information Officer of Canada is identified as the system business owner. exempt bank (fichier inconsultable):",
+   "cited": [
+    "PPP 6.1–6.2",
+    "PSD 6.1–6.3",
+    "PPP — Appendix A: Definitions (exempt bank (fichier inconsultable))"
+   ],
+   "cited_pairs": [
+    "ppp:6.1-6.2",
+    "psd:6.1-6.3",
+    "ppp:appA.p89"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p28-fr",
+   "pair": "p28",
+   "lang": "fr",
+   "type": "factoid",
+   "retrieved": [
+    "PPVP 6.1–6.2",
+    "DSN 6.5",
+    "PSN 6.4",
+    "DSN 3.1–3.2",
+    "PSN 2.1–2.4",
+    "Guide portée DPDA — Introduction"
+   ],
+   "retrieved_pairs": [
+    "ppp:6.1-6.2",
+    "dsd:6.5",
+    "psd:6.4",
+    "dsd:3.1-3.2",
+    "psd:2.1-2.4",
+    "adm-scope:s02.p0"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "6.2 La présente politique ne s’applique pas à la Banque du Canada. Bureau du vérificateur général Bureau du directeur général des élections Commissariat au lobbying du Canada Commissariat aux langues officielles Commissariat à l’information du Canada Commissariat à la protection de la vie privée du Canada Commissariat à l’intégrité du secteur public du Canada 6.5.2 Les sections suivantes ne s’appliquent pas aux agents du Parlement: Bureau du vérificateur général du Canada Bureau du directeur général des élections du Canada Commissariat au lobbying du Canada Commissariat aux langues officielles Commissariat à l’information du Canada Commissariat à la protection de la vie privée du Canada Commissariat à l’intégrité du secteur public du Canada 6.4.2 Les agents du Parlement sont les uniques responsables de la surveillance et de veiller à la conformité à la politique au sein de leur organisation ainsi qu’aux mesures à prendre en cas de non-conformité, conformément aux instruments du Conseil du Trésor du Canada servant à gérer la conformité.",
+   "cited": [
+    "PPVP 6.1–6.2",
+    "DSN 6.5",
+    "PSN 6.4"
+   ],
+   "cited_pairs": [
+    "ppp:6.1-6.2",
+    "dsd:6.5",
+    "psd:6.4"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p29-en",
+   "pair": "p29",
+   "lang": "en",
+   "type": "procedural",
+   "retrieved": [
+    "PPP 4.2.4–4.2.9",
+    "DADM 6.1.1–6.1.3",
+    "GenAI Guide — Privacy considerations",
+    "PPP — Appendix A: Definitions (Info Source (Info Source))",
+    "GenAI Guide — Frequently asked questions",
+    "GenAI Guide — Recommended approach"
+   ],
+   "retrieved_pairs": [
+    "ppp:4.2.4-4.2.9",
+    "dadm:6.1.1-6.1.3",
+    "genai:s09.p82",
+    "ppp:appA.p93",
+    "genai:s24.p201",
+    "genai:s05.p48"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "4.2.8 Ensuring that, when applicable, privacy impact assessments and multi-institutional privacy impact assessments are developed, maintained and summaries published; 6.1.1 Completing, approving and publishing the final results of an algorithmic impact assessment in an accessible format on the Open Government Portal prior to the production of any automated decision system. When institutions are considering procuring, developing or deploying a generative AI tool, privacy officials must be consulted to determine whether a Privacy Impact Assessment is needed to identify and mitigate privacy risks ahead of deployment.",
+   "cited": [
+    "PPP 4.2.4–4.2.9",
+    "DADM 6.1.1–6.1.3",
+    "GenAI Guide — Privacy considerations"
+   ],
+   "cited_pairs": [
+    "ppp:4.2.4-4.2.9",
+    "dadm:6.1.1-6.1.3",
+    "genai:s09.p82"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.6666666666666666,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p29-fr",
+   "pair": "p29",
+   "lang": "fr",
+   "type": "procedural",
+   "retrieved": [
+    "PPVP 4.2.4–4.2.9",
+    "Guide IA générative — Considérations relatives à la protection de la vie privée",
+    "PPVP — Annexe A. Définitions (fins non administratives (non-administrative purpose))",
+    "PPVP — Annexe A. Définitions (évaluation des facteurs relatifs à la vie privée multi-insti)",
+    "PPVP 5.2.4–5.2.9",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Explication (section 6.2.3))"
+   ],
+   "retrieved_pairs": [
+    "ppp:4.2.4-4.2.9",
+    "genai:s09.p82",
+    "ppp:appA.p96",
+    "ppp:appA.p91",
+    "ppp:5.2.4-5.2.9",
+    "dadm:appC.p79"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "4.2.8 S’il y a lieu, veiller à la réalisation, la mise à jour et la publication des résumés des évaluations des facteurs relatifs à la vie privée, notamment les évaluations des facteurs relatifs à la vie privée multi-institutionnelles. Lorsque les institutions envisagent d’acquérir, d’élaborer ou de déployer un outil d’IA générative, les responsables de la protection de la vie privée doivent être consultés pour déterminer si une évaluation des facteurs relatifs à la vie privée est nécessaire pour déterminer et atténuer les risques liés à la vie privée avant le déploiement. Les activités de couplage des données, l’usage du numéro d’assurance sociale et toutes les activités pour lesquelles des évaluations des facteurs relatifs à la vie privée ont été effectuées doivent être mentionnés dans les fichiers de renseignements personnels, le cas échéant.",
+   "cited": [
+    "PPVP 4.2.4–4.2.9",
+    "Guide IA générative — Considérations relatives à la protection de la vie privée",
+    "PPVP — Annexe A. Définitions (fins non administratives (non-administrative purpose))"
+   ],
+   "cited_pairs": [
+    "ppp:4.2.4-4.2.9",
+    "genai:s09.p82",
+    "ppp:appA.p96"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.6666666666666666,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p30-en",
+   "pair": "p30",
+   "lang": "en",
+   "type": "procedural",
+   "retrieved": [
+    "DSD 4.3.1",
+    "ADM Scope Guide — Seeking an exception to the directive",
+    "DSD 4.3.3–4.3.4",
+    "DSD 4.3.2.1–4.3.2.2",
+    "DSD 4.3.5",
+    "DSD 4.3.2.6"
+   ],
+   "retrieved_pairs": [
+    "dsd:4.3.1",
+    "adm-scope:s23.p107",
+    "dsd:4.3.3-4.3.4",
+    "dsd:4.3.2.1-4.3.2.2",
+    "dsd:4.3.5",
+    "dsd:4.3.2.6"
+   ],
+   "matched_lang": [
+    "en",
+    "en",
+    "en",
+    "en",
+    "en",
+    "en"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "4.3.1 Chairing a departmental architecture review board that is mandated to review and approve the architecture of all departmental digital initiatives and ensure their alignment with enterprise architectures and standards; Under subsections 4.1.1.2 and 4.1.1.2.3 of the Directive on Service and Digital, exceptions to requirements under directives in the service and digital policy suite must be sought through the Government of Canada’s Enterprise Architecture Review Board (GC EARB). 4.3.4 Ensuring that proposals to the GC Enterprise Architecture Review Board are submitted after review of concept cases for digital projects according to the “Mandatory Procedures for Concept Cases for Digitally Enabled Projects” and before the development of a Treasury Board submission or departmental business case;",
+   "cited": [
+    "DSD 4.3.1",
+    "ADM Scope Guide — Seeking an exception to the directive",
+    "DSD 4.3.3–4.3.4"
+   ],
+   "cited_pairs": [
+    "dsd:4.3.1",
+    "adm-scope:s23.p107",
+    "dsd:4.3.3-4.3.4"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  },
+  {
+   "id": "p30-fr",
+   "pair": "p30",
+   "lang": "fr",
+   "type": "procedural",
+   "retrieved": [
+    "DSN 4.3.1",
+    "PSN 4.4.13",
+    "DSN 4.3.2.6",
+    "DSN 4.2",
+    "DSN 4.3.3–4.3.4",
+    "DSN 4.3.9–4.3.10"
+   ],
+   "retrieved_pairs": [
+    "dsd:4.3.1",
+    "psd:4.4.13",
+    "dsd:4.3.2.6",
+    "dsd:4.2",
+    "dsd:4.3.3-4.3.4",
+    "dsd:4.3.9-4.3.10"
+   ],
+   "matched_lang": [
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr",
+    "fr"
+   ],
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@k": 1,
+   "rr": 1.0,
+   "recall@pool": 1,
+   "answer": "4.3.1 Présider un conseil d’examen de l’architecture ministériel dont le mandat est de revoir et d’approuver l’architecture de toutes les initiatives numériques ministérielles et d’assurer leur harmonisation avec les architectures et normes intégrées. 4.4.13 Offrir des conseils au président du Conseil du Trésor du Canada afin d’appuyer l’examen par le Conseil du Trésor du plan d’investissement de SPC, pour veiller à ce qu’il soit harmonisé avec l’orientation stratégique et les priorités pangouvernementales, et pour évaluer les progrès réalisés. … 4.3.2 Présenter au conseil d’examen de l’architecture intégrée du gouvernement du Canada des propositions liées à la conception, à l’élaboration, à l’installation et à la mise en œuvre d’initiatives numériques:",
+   "cited": [
+    "DSN 4.3.1",
+    "PSN 4.4.13",
+    "DSN 4.3.2.6"
+   ],
+   "cited_pairs": [
+    "dsd:4.3.1",
+    "psd:4.4.13",
+    "dsd:4.3.2.6"
+   ],
+   "citation_hit": 1,
+   "citation_prec": 0.3333333333333333,
+   "grounded": 1,
+   "lang_ok": 1
+  }
+ ],
+ "pairs": [
+  {
+   "pair": "p01",
+   "same_top1": 0,
+   "retrieval_jaccard": 0.2,
+   "citation_jaccard": 0.2,
+   "both_correct": 1
+  },
+  {
+   "pair": "p02",
+   "same_top1": 1,
+   "retrieval_jaccard": 0.5,
+   "citation_jaccard": 0.5,
+   "both_correct": 1
+  },
+  {
+   "pair": "p03",
+   "same_top1": 1,
+   "retrieval_jaccard": 0.2,
+   "citation_jaccard": 0.2,
+   "both_correct": 1
+  },
+  {
+   "pair": "p04",
+   "same_top1": 1,
+   "retrieval_jaccard": 0.2,
+   "citation_jaccard": 0.2,
+   "both_correct": 1
+  },
+  {
+   "pair": "p05",
+   "same_top1": 1,
+   "retrieval_jaccard": 0.2,
+   "citation_jaccard": 0.2,
+   "both_correct": 1
+  },
+  {
+   "pair": "p06",
+   "same_top1": 0,
+   "retrieval_jaccard": 0.2,
+   "citation_jaccard": 0.2,
+   "both_correct": 1
+  },
+  {
+   "pair": "p07",
+   "same_top1": 1,
+   "retrieval_jaccard": 0.2,
+   "citation_jaccard": 0.2,
+   "both_correct": 1
+  },
+  {
+   "pair": "p08",
+   "same_top1": 1,
+   "retrieval_jaccard": 0.5,
+   "citation_jaccard": 0.5,
+   "both_correct": 1
+  },
+  {
+   "pair": "p09",
+   "same_top1": 0,
+   "retrieval_jaccard": 0.5,
+   "citation_jaccard": 0.5,
+   "both_correct": 1
+  },
+  {
+   "pair": "p10",
+   "same_top1": 1,
+   "retrieval_jaccard": 0.5,
+   "citation_jaccard": 0.5,
+   "both_correct": 1
+  },
+  {
+   "pair": "p11",
+   "same_top1": 1,
+   "retrieval_jaccard": 0.2,
+   "citation_jaccard": 0.2,
+   "both_correct": 1
+  },
+  {
+   "pair": "p12",
+   "same_top1": 0,
+   "retrieval_jaccard": 0.0,
+   "citation_jaccard": 0.0,
+   "both_correct": 0
+  },
+  {
+   "pair": "p13",
+   "same_top1": 1,
+   "retrieval_jaccard": 1.0,
+   "citation_jaccard": 1.0,
+   "both_correct": 1
+  },
+  {
+   "pair": "p14",
+   "same_top1": 0,
+   "retrieval_jaccard": 0.5,
+   "citation_jaccard": 0.5,
+   "both_correct": 1
+  },
+  {
+   "pair": "p15",
+   "same_top1": 0,
+   "retrieval_jaccard": 0.2,
+   "citation_jaccard": 0.2,
+   "both_correct": 0
+  },
+  {
+   "pair": "p16",
+   "same_top1": 0,
+   "retrieval_jaccard": 0.0,
+   "citation_jaccard": 0.0,
+   "both_correct": 0
+  },
+  {
+   "pair": "p17",
+   "same_top1": 1,
+   "retrieval_jaccard": 0.5,
+   "citation_jaccard": 0.5,
+   "both_correct": 1
+  },
+  {
+   "pair": "p18",
+   "same_top1": 1,
+   "retrieval_jaccard": 1.0,
+   "citation_jaccard": 1.0,
+   "both_correct": 1
+  },
+  {
+   "pair": "p19",
+   "same_top1": 1,
+   "retrieval_jaccard": 0.5,
+   "citation_jaccard": 0.5,
+   "both_correct": 1
+  },
+  {
+   "pair": "p20",
+   "same_top1": 1,
+   "retrieval_jaccard": 0.2,
+   "citation_jaccard": 0.2,
+   "both_correct": 1
+  },
+  {
+   "pair": "p21",
+   "same_top1": 1,
+   "retrieval_jaccard": 0.5,
+   "citation_jaccard": 0.5,
+   "both_correct": 1
+  },
+  {
+   "pair": "p22",
+   "same_top1": 1,
+   "retrieval_jaccard": 0.5,
+   "citation_jaccard": 0.5,
+   "both_correct": 1
+  },
+  {
+   "pair": "p23",
+   "same_top1": 1,
+   "retrieval_jaccard": 0.5,
+   "citation_jaccard": 0.5,
+   "both_correct": 1
+  },
+  {
+   "pair": "p24",
+   "same_top1": 1,
+   "retrieval_jaccard": 0.5,
+   "citation_jaccard": 0.5,
+   "both_correct": 1
+  },
+  {
+   "pair": "p25",
+   "same_top1": 1,
+   "retrieval_jaccard": 0.2,
+   "citation_jaccard": 0.2,
+   "both_correct": 1
+  },
+  {
+   "pair": "p26",
+   "same_top1": 1,
+   "retrieval_jaccard": 0.2,
+   "citation_jaccard": 0.2,
+   "both_correct": 1
+  },
+  {
+   "pair": "p27",
+   "same_top1": 0,
+   "retrieval_jaccard": 1.0,
+   "citation_jaccard": 1.0,
+   "both_correct": 1
+  },
+  {
+   "pair": "p28",
+   "same_top1": 1,
+   "retrieval_jaccard": 0.2,
+   "citation_jaccard": 0.2,
+   "both_correct": 1
+  },
+  {
+   "pair": "p29",
+   "same_top1": 1,
+   "retrieval_jaccard": 0.5,
+   "citation_jaccard": 0.5,
+   "both_correct": 1
+  },
+  {
+   "pair": "p30",
+   "same_top1": 1,
+   "retrieval_jaccard": 0.2,
+   "citation_jaccard": 0.2,
+   "both_correct": 1
+  }
+ ]
+}

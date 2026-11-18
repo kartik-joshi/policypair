@@ -1,0 +1,59 @@
+{
+  "licence": {
+    "name": "Open Government Licence – Canada",
+    "name_fr": "Licence du gouvernement ouvert – Canada",
+    "url": "https://open.canada.ca/en/open-government-licence-canada",
+    "url_fr": "https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada",
+    "attribution": "Contains information licensed under the Open Government Licence – Canada."
+  },
+  "documents": [
+    {
+      "doc_id": "dadm",
+      "kind": "tbs",
+      "short": {"en": "DADM", "fr": "DPDA"},
+      "title": {"en": "Directive on Automated Decision-Making", "fr": "Directive sur la prise de décisions automatisée"},
+      "url": {"en": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592", "fr": "https://www.tbs-sct.canada.ca/pol/doc-fra.aspx?id=32592"},
+      "file": {"en": "tbs-32592-eng.html", "fr": "tbs-32592-fra.html"}
+    },
+    {
+      "doc_id": "psd",
+      "kind": "tbs",
+      "short": {"en": "PSD", "fr": "PSN"},
+      "title": {"en": "Policy on Service and Digital", "fr": "Politique sur les services et le numérique"},
+      "url": {"en": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32603", "fr": "https://www.tbs-sct.canada.ca/pol/doc-fra.aspx?id=32603"},
+      "file": {"en": "tbs-32603-eng.html", "fr": "tbs-32603-fra.html"}
+    },
+    {
+      "doc_id": "dsd",
+      "kind": "tbs",
+      "short": {"en": "DSD", "fr": "DSN"},
+      "title": {"en": "Directive on Service and Digital", "fr": "Directive sur les services et le numérique"},
+      "url": {"en": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32601", "fr": "https://www.tbs-sct.canada.ca/pol/doc-fra.aspx?id=32601"},
+      "file": {"en": "tbs-32601-eng.html", "fr": "tbs-32601-fra.html"}
+    },
+    {
+      "doc_id": "ppp",
+      "kind": "tbs",
+      "short": {"en": "PPP", "fr": "PPVP"},
+      "title": {"en": "Policy on Privacy Protection", "fr": "Politique sur la protection de la vie privée"},
+      "url": {"en": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=12510", "fr": "https://www.tbs-sct.canada.ca/pol/doc-fra.aspx?id=12510"},
+      "file": {"en": "tbs-12510-eng.html", "fr": "tbs-12510-fra.html"}
+    },
+    {
+      "doc_id": "adm-scope",
+      "kind": "canada",
+      "short": {"en": "ADM Scope Guide", "fr": "Guide portée DPDA"},
+      "title": {"en": "Guide on the Scope of the Directive on Automated Decision-Making", "fr": "Guide sur la portée de la Directive sur la prise de décisions automatisée"},
+      "url": {"en": "https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/automated-decision-making/guide-scope-directive-automated-decision-making.html", "fr": "https://www.canada.ca/fr/gouvernement/systeme/gouvernement-numerique/innovations-gouvernementales-numeriques/utilisation-responsable-ai/prise-decisions-automatisee/guide-portee-directive-prise-decisions-automatisee.html"},
+      "file": {"en": "canada-guide-adm-scope-eng.html", "fr": "canada-guide-adm-scope-fra.html"}
+    },
+    {
+      "doc_id": "genai",
+      "kind": "canada",
+      "short": {"en": "GenAI Guide", "fr": "Guide IA générative"},
+      "title": {"en": "Guide on the use of generative artificial intelligence", "fr": "Guide sur l’utilisation de l’intelligence artificielle générative"},
+      "url": {"en": "https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/generative-ai/guide-use-generative-ai.html", "fr": "https://www.canada.ca/fr/gouvernement/systeme/gouvernement-numerique/innovations-gouvernementales-numeriques/utilisation-responsable-ai/ia-generative/guide-utilisation-intelligence-artificielle-generative.html"},
+      "file": {"en": "canada-guide-genai-eng.html", "fr": "canada-guide-genai-fra.html"}
+    }
+  ]
+}

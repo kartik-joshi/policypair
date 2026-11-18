@@ -1,0 +1,12 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# local environments / caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/cache/
+.DS_Store

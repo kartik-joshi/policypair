@@ -1,0 +1,13 @@
+[project]
+name = "policypair"
+version = "0.1.0"
+description = "Bilingual (EN/FR) RAG assistant over Government of Canada policy instruments, built on Cohere Embed, Rerank and Command A."
+requires-python = ">=3.10"
+dependencies = ["beautifulsoup4>=4.12", "lxml>=5", "numpy>=1.26", "cohere>=5.13", "python-dotenv>=1.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
