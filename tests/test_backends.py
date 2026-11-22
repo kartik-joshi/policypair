@@ -106,3 +106,37 @@ def test_offline_backend_is_deterministic_and_normalised():
     r = ob.rerank("legal services concept stage",
                   ["Consult legal services from the concept stage.", "Publish on the portal."], 2)
     assert r[0][0] == 0 and r[0][1] == 1.0
+
+
+class RateLimited(Exception):
+    def __init__(self):
+        self.status_code = 429
+        self.body = {"message": "You are using a Trial key, which is limited to 10 API calls / minute."}
+
+
+def test_429_is_retried_with_backoff_and_enables_trial_throttle(be):
+    fails = {"n": 2}
+    real = be.client.rerank
+
+    def flaky(**kw):
+        if fails["n"]:
+            fails["n"] -= 1
+            raise RateLimited()
+        return real(**kw)
+
+    be.client.rerank = flaky
+    slept = []
+    be.sleep = slept.append
+    assert be.rerank("q", ["a", "b"], 1) == [(0, 1.0)]
+    assert be.client.calls["rerank"] == 1
+    assert be.min_interval == 6.5                   # switched to trial-safe pacing
+    assert slept[:1] == [6.5] and 13.0 in slept      # exponential backoff
+
+
+def test_non_429_errors_are_not_retried(be):
+    def boom(**kw):
+        raise ValueError("bad request")
+    be.client.rerank = boom
+    be.sleep = lambda s: None
+    with pytest.raises(ValueError):
+        be.rerank("q", ["a"], 1)

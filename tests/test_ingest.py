@@ -107,3 +107,63 @@ def test_sources_manifest_records_urls_and_licence():
     for d in s["documents"]:
         assert d["url"]["en"].startswith("https://") and d["url"]["fr"].startswith("https://")
         assert set(d["title"]) == {"en", "fr"}
+
+
+# ---------------------------------------------------------------- glossary alignment
+
+def test_align_definitions_reorders_fr_or_leaves_unpaired():
+    from policypair.ingest import Block, align_definitions
+    p = [("appA", "A", "")]
+    en = [Block("intro", [("x", "X", "")])] + [Block(t, p, is_def=True) for t in ("apple", "bee", "cat")]
+    fr = [Block("intro", [("x", "X", "")])] + [Block(t, p, is_def=True) for t in ("abeille", "chat", "pomme")]
+    out = align_definitions("d", en, fr, {"d": {"1": {"perm": [2, 0, 1]}}})
+    assert [b.text for b in out] == ["intro", "pomme", "abeille", "chat"]
+    en2 = [Block(b.text, b.path, is_def=b.is_def) for b in en]
+    out2 = align_definitions("d", en2, fr, {})               # no reviewed alignment
+    assert [b.unpaired for b in out2] == [False, True, True, True]
+    assert [b.unpaired for b in en2] == [False, True, True, True]
+
+
+def test_glossary_pairs_agree_with_parenthetical_terms(chunks):
+    """PSD/PPP glossaries carry the other-language term in parentheses:
+    'exemption (exception)' <-> 'exception (exemption)'. The embedding-based
+    alignment must agree with that independent signal for every entry."""
+    import json
+    import re
+    from difflib import SequenceMatcher
+    from policypair.ingest import ALIGN_FILE
+    al = json.loads(ALIGN_FILE.read_text(encoding="utf-8"))
+    norm = lambda s: re.sub(r"\W+", " ", s).strip().casefold()
+
+    def split_last_paren(s):
+        """'a (b) c (d (e))' -> ('a (b) c', 'd (e)'), honouring nesting."""
+        s = s.strip()
+        if not s.endswith(")"):
+            return None
+        depth = 0
+        for i in range(len(s) - 1, -1, -1):
+            depth += {")": 1, "(": -1}.get(s[i], 0)
+            if depth == 0:
+                return s[:i].strip(), s[i + 1:-1]
+        return None
+
+    checked = 0
+    for doc in ("psd", "ppp"):
+        for run in al[doc].values():
+            for row in run["pairs"]:
+                m_en, m_fr = split_last_paren(row["en"]), split_last_paren(row["fr"])
+                if m_en and m_fr:
+                    same = lambda a, b: SequenceMatcher(None, norm(a), norm(b)).ratio() >= 0.95
+                    assert same(m_en[1], m_fr[0]) or same(m_fr[1], m_en[0]), row
+                    checked += 1
+    assert checked >= 60
+
+
+def test_dadm_glossary_chunks_pair_the_same_terms(chunks):
+    pairs = {}
+    for c in chunks:
+        if c.doc_id == "dadm" and "appA" in c.anchors:
+            pairs.setdefault(c.pair_id, {})[c.lang] = c.text
+    assert pairs and all(set(v) == {"en", "fr"} for v in pairs.values())
+    p = next(v for v in pairs.values() if "automated decision system:" in v["en"])
+    assert "Système décisionnel automatisé" in p["fr"]

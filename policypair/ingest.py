@@ -24,7 +24,9 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup, NavigableString, Tag
 
-from .config import CHUNKS_FILE, RAW_DIR, SOURCES_FILE
+from .config import CHUNKS_FILE, PROCESSED_DIR, RAW_DIR, SOURCES_FILE
+
+ALIGN_FILE = PROCESSED_DIR / "glossary_alignment.json"
 
 TARGET_CHARS = 900          # soft cap per chunk (EN chars)
 BLOCK_TAGS = {"p", "li", "dt", "dd", "tr", "summary", "h5", "h6", "blockquote", "pre", "figcaption"}
@@ -70,6 +72,8 @@ class Block:
     path: list            # [(anchor, title), ...] outermost first
     clause: str | None = None
     prefix: str = ""      # e.g. table header row, prepended once per chunk
+    is_def: bool = False  # glossary entry (<dt>/<dd>): order differs between EN and FR
+    unpaired: bool = False
 
 
 def _row_text(tr: Tag) -> str:
@@ -167,7 +171,7 @@ def _walk_blocks(container: Tag, path: list, out: list, *, heading_base: int = 0
         if el.name == "dt":
             dd = el.find_next_sibling("dd")
             txt = _text(el) + (": " + _text(dd) if dd else "")
-            out.append(Block(txt, list(path)))
+            out.append(Block(txt, list(path), is_def=True))
             continue
         txt = _text(el)
         if txt:
@@ -236,7 +240,8 @@ def plan_groups(blocks: list[Block], target: int = TARGET_CHARS) -> list[list[in
     cur_key = None
     for i, b in enumerate(blocks):
         key = (tuple(p[0] for p in b.path), b.prefix)
-        if cur and (key != cur_key or cur_len + len(b.text) > target):
+        if cur and (key != cur_key or cur_len + len(b.text) > target or b.unpaired
+                    or blocks[cur[-1]].unpaired):
             groups.append(cur)
             cur, cur_len = [], 0
         cur.append(i)
@@ -315,7 +320,8 @@ def build_chunks(src: dict, lang: str, blocks: list[Block], groups: list[list[in
         title = src["title"][lang]
         c = Chunk(
             chunk_id=f"{src['doc_id']}:{lang}:{anchor}",
-            pair_id=f"{src['doc_id']}:{anchor}",
+            pair_id=(f"{src['doc_id']}:{lang}:{anchor}" if first.unpaired
+                     else f"{src['doc_id']}:{anchor}"),
             doc_id=src["doc_id"], lang=lang, title=title,
             heading_path=heading_path, section_anchor=sec_anchor or "",
             clauses=clauses, label=label, url=src["url"][lang] + frag, text=body,
@@ -330,7 +336,44 @@ class PairingError(ValueError):
     pass
 
 
-def pair_document(src: dict, raw_dir: Path = RAW_DIR, target: int = TARGET_CHARS) -> list[Chunk]:
+def definition_runs(blocks: list[Block]) -> list[tuple[int, int]]:
+    """(start, end) of each run of consecutive glossary entries under one heading."""
+    runs, i = [], 0
+    while i < len(blocks):
+        if blocks[i].is_def:
+            j = i
+            key = [p[0] for p in blocks[i].path]
+            while j < len(blocks) and blocks[j].is_def and [p[0] for p in blocks[j].path] == key:
+                j += 1
+            runs.append((i, j))
+            i = j
+        else:
+            i += 1
+    return runs
+
+
+def load_alignment(path: Path = ALIGN_FILE) -> dict:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def align_definitions(doc_id: str, en: list[Block], fr: list[Block], alignment: dict) -> list[Block]:
+    """Reorder FR glossary entries to match EN using the reviewed alignment.
+    Glossaries are alphabetised per language, so position is NOT a valid pairing;
+    without an alignment the entries are left unpaired rather than mispaired."""
+    fr = list(fr)
+    doc_al = alignment.get(doc_id, {})
+    for start, end in definition_runs(en):
+        perm = doc_al.get(str(start), {}).get("perm")
+        if perm is not None and sorted(perm) == list(range(end - start)):
+            fr[start:end] = [fr[start + p] for p in perm]
+        else:
+            for k in range(start, end):
+                en[k].unpaired = True
+                fr[k] = Block(**{**asdict(fr[k]), "unpaired": True})
+    return fr
+
+
+def parse_pair(src: dict, raw_dir: Path = RAW_DIR) -> tuple[list[Block], list[Block]]:
     html = {lang: (raw_dir / src["file"][lang]).read_text(encoding="utf-8") for lang in ("en", "fr")}
     if src["kind"] == "tbs":
         en, splits = parse_tbs(html["en"])
@@ -340,13 +383,20 @@ def pair_document(src: dict, raw_dir: Path = RAW_DIR, target: int = TARGET_CHARS
         en, skip = parse_canada(html["en"])
         fr, _ = parse_canada(html["fr"], skip_positions=skip)
         blocks = {"en": en, "fr": fr}
+    return blocks["en"], blocks["fr"]
 
-    en, fr = blocks["en"], blocks["fr"]
+
+def pair_document(src: dict, raw_dir: Path = RAW_DIR, target: int = TARGET_CHARS,
+                  alignment: dict | None = None) -> list[Chunk]:
+    en, fr = parse_pair(src, raw_dir)
     if len(en) != len(fr):
         raise PairingError(f"{src['doc_id']}: {len(en)} EN blocks vs {len(fr)} FR blocks")
     for i, (a, b) in enumerate(zip(en, fr)):
         if a.clause != b.clause or [x[0] for x in a.path] != [x[0] for x in b.path]:
             raise PairingError(f"{src['doc_id']}: block {i} misaligned ({a.clause}/{b.clause})")
+        if a.is_def != b.is_def:
+            raise PairingError(f"{src['doc_id']}: block {i} glossary/non-glossary mismatch")
+    fr = align_definitions(src["doc_id"], en, fr, load_alignment() if alignment is None else alignment)
 
     groups = plan_groups(en, target)            # decided on EN, reused for FR
     return build_chunks(src, "en", en, groups) + build_chunks(src, "fr", fr, groups)

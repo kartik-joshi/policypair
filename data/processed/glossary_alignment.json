@@ -1,0 +1,586 @@
+{
+ "dadm": {
+  "67": {
+   "perm": [
+    0,
+    4,
+    6,
+    1,
+    2,
+    5,
+    3
+   ],
+   "pairs": [
+    {
+     "en": "administrative decision",
+     "fr": "Décision administrative",
+     "score": 0.853,
+     "margin": 0.429
+    },
+    {
+     "en": "algorithmic impact assessment",
+     "fr": "Évaluation de l’incidence algorithmique",
+     "score": 0.613,
+     "margin": 0.206
+    },
+    {
+     "en": "automated decision system",
+     "fr": "Système décisionnel automatisé",
+     "score": 0.843,
+     "margin": 0.347
+    },
+    {
+     "en": "human rights",
+     "fr": "Droits de la personne",
+     "score": 0.825,
+     "margin": 0.424
+    },
+    {
+     "en": "production",
+     "fr": "En production",
+     "score": 0.808,
+     "margin": 0.247
+    },
+    {
+     "en": "proprietary",
+     "fr": "Propriétaire",
+     "score": 0.815,
+     "margin": 0.388
+    },
+    {
+     "en": "test environment",
+     "fr": "Environnement d’essai",
+     "score": 0.793,
+     "margin": 0.344
+    }
+   ]
+  }
+ },
+ "psd": {
+  "111": {
+   "perm": [
+    1,
+    19,
+    38,
+    37,
+    8,
+    6,
+    32,
+    9,
+    10,
+    13,
+    12,
+    25,
+    16,
+    22,
+    31,
+    40,
+    3,
+    36,
+    34,
+    4,
+    20,
+    2,
+    11,
+    17,
+    39,
+    23,
+    26,
+    35,
+    7,
+    18,
+    27,
+    14,
+    0,
+    28,
+    5,
+    15,
+    21,
+    29,
+    33,
+    30,
+    24
+   ],
+   "pairs": [
+    {
+     "en": "applications (applications)",
+     "fr": "Applications (Applications)",
+     "score": 0.854,
+     "margin": 0.297
+    },
+    {
+     "en": "application hosting (hébergement d’applications)",
+     "fr": "Hébergement d’applications (Application Hosting)",
+     "score": 0.922,
+     "margin": 0.376
+    },
+    {
+     "en": "artificial intelligence system (système d’intelligence artificielle)",
+     "fr": "Système d’intelligence artificielle (Artificial Intelligence System)",
+     "score": 0.904,
+     "margin": 0.291
+    },
+    {
+     "en": "automated decision system (système décisionnel automatisé)",
+     "fr": "Système décisionnel automatisé (Automated Decision System)",
+     "score": 0.907,
+     "margin": 0.289
+    },
+    {
+     "en": "client (client)",
+     "fr": "Client (Client)",
+     "score": 0.928,
+     "margin": 0.269
+    },
+    {
+     "en": "client-centric (axé sur les clients)",
+     "fr": "Axé sur les clients (Client-centric)",
+     "score": 0.882,
+     "margin": 0.34
+    },
+    {
+     "en": "client feedback (rétroaction du client)",
+     "fr": "Rétroaction du client (Client feedback)",
+     "score": 0.893,
+     "margin": 0.308
+    },
+    {
+     "en": "COBIT (COBIT)",
+     "fr": "COBIT (COBIT)",
+     "score": 0.874,
+     "margin": 0.277
+    },
+    {
+     "en": "cyber security (cybersécurité)",
+     "fr": "Cybersécurité (Cyber security)",
+     "score": 0.896,
+     "margin": 0.338
+    },
+    {
+     "en": "data (données)",
+     "fr": "Données (Data)",
+     "score": 0.875,
+     "margin": 0.202
+    },
+    {
+     "en": "devices (dispositifs)",
+     "fr": "Dispositifs (Devices)",
+     "score": 0.886,
+     "margin": 0.327
+    },
+    {
+     "en": "digital (numérique)",
+     "fr": "Numérique (Digital)",
+     "score": 0.91,
+     "margin": 0.295
+    },
+    {
+     "en": "digitally enabled (facilité par le numérique)",
+     "fr": "Facilité par le numérique (Digitally enabled)",
+     "score": 0.932,
+     "margin": 0.242
+    },
+    {
+     "en": "digital initiative (initiative numérique)",
+     "fr": "Initiative numérique (Digital initiative)",
+     "score": 0.887,
+     "margin": 0.221
+    },
+    {
+     "en": "electronic network (réseau électronique)",
+     "fr": "Réseau électronique (Electronic network)",
+     "score": 0.932,
+     "margin": 0.363
+    },
+    {
+     "en": "emerging technologies (technologies émergentes)",
+     "fr": "Technologies émergentes (Emerging technologies)",
+     "score": 0.921,
+     "margin": 0.415
+    },
+    {
+     "en": "enterprise architecture (architecture intégrée)",
+     "fr": "Architecture intégrée (Enterprise Architecture)",
+     "score": 0.87,
+     "margin": 0.234
+    },
+    {
+     "en": "enterprise information management (EIM) solution (solutions de gestion intégrée de l’information (GII))",
+     "fr": "Solutions de gestion intégrée de l’information (GII) (Enterprise Information Management (EIM) solution)",
+     "score": 0.899,
+     "margin": 0.371
+    },
+    {
+     "en": "external services (services externes)",
+     "fr": "Services externes (External services)",
+     "score": 0.908,
+     "margin": 0.216
+    },
+    {
+     "en": "identity assurance (assurance de l’identité)",
+     "fr": "Assurance de l’identité (Identity assurance)",
+     "score": 0.903,
+     "margin": 0.419
+    },
+    {
+     "en": "information (information)",
+     "fr": "Information (Information)",
+     "score": 0.888,
+     "margin": 0.257
+    },
+    {
+     "en": "information architecture (architecture de l’information)",
+     "fr": "Architecture de l’information (Information architecture)",
+     "score": 0.896,
+     "margin": 0.183
+    },
+    {
+     "en": "information life cycle (cycle de vie de l’information)",
+     "fr": "Cycle de vie de l’information (Information life cycle)",
+     "score": 0.923,
+     "margin": 0.337
+    },
+    {
+     "en": "information management (gestion de l’information)",
+     "fr": "Gestion de l’information (Information management)",
+     "score": 0.919,
+     "margin": 0.221
+    },
+    {
+     "en": "information technology (technologie de l’information)",
+     "fr": "Technologie de l’information (Information technology)",
+     "score": 0.913,
+     "margin": 0.196
+    },
+    {
+     "en": "interoperability (interopérabilité)",
+     "fr": "Interopérabilité (Interoperability)",
+     "score": 0.917,
+     "margin": 0.356
+    },
+    {
+     "en": "internal enterprise service organization (organisation de services internes intégrés)",
+     "fr": "Organisation de services internes intégrés (Internal enterprise service organization)",
+     "score": 0.942,
+     "margin": 0.092
+    },
+    {
+     "en": "internal enterprise services (services internes intégrés)",
+     "fr": "Services internes intégrés (Internal Enterprise Services)",
+     "score": 0.924,
+     "margin": 0.059
+    },
+    {
+     "en": "ITIL (BITI)",
+     "fr": "BITI (ITIL)",
+     "score": 0.826,
+     "margin": 0.237
+    },
+    {
+     "en": "management of information technology (gestion des technologies de l’information)",
+     "fr": "Gestion des technologies de l’information (Management of information technology)",
+     "score": 0.912,
+     "margin": 0.164
+    },
+    {
+     "en": "monitoring practices (pratiques de surveillance)",
+     "fr": "Pratiques de surveillance (Monitoring practices)",
+     "score": 0.906,
+     "margin": 0.434
+    },
+    {
+     "en": "online end-to-end (en ligne de bout en bout)",
+     "fr": "En ligne de bout en bout (Online end-to-end)",
+     "score": 0.936,
+     "margin": 0.456
+    },
+    {
+     "en": "open access (accès ouvert)",
+     "fr": "Accès ouvert (Open access)",
+     "score": 0.877,
+     "margin": 0.349
+    },
+    {
+     "en": "personal information (renseignements personnels)",
+     "fr": "Renseignements personnels (Personal information)",
+     "score": 0.889,
+     "margin": 0.273
+    },
+    {
+     "en": "privacy breach (atteinte à la vie privée)",
+     "fr": "Atteinte à la vie privée (Privacy breach)",
+     "score": 0.934,
+     "margin": 0.328
+    },
+    {
+     "en": "real-time application status (état de demande en temps réel)",
+     "fr": "État de demande en temps réel (Real-time application status)",
+     "score": 0.956,
+     "margin": 0.244
+    },
+    {
+     "en": "real-time performance informations (information sur le rendement en temps réel)",
+     "fr": "Information sur le rendement en temps réel (Real-time performance informations)",
+     "score": 0.955,
+     "margin": 0.277
+    },
+    {
+     "en": "repository (répertoire)",
+     "fr": "Répertoire (Repository)",
+     "score": 0.847,
+     "margin": 0.336
+    },
+    {
+     "en": "service (service)",
+     "fr": "Service (Service)",
+     "score": 0.804,
+     "margin": 0.188
+    },
+    {
+     "en": "service inventory (répertoire de services)",
+     "fr": "Répertoire de services (Service Inventory)",
+     "score": 0.906,
+     "margin": 0.326
+    },
+    {
+     "en": "service standard (normes de service)",
+     "fr": "Normes de service (Service Standard)",
+     "score": 0.891,
+     "margin": 0.38
+    }
+   ]
+  }
+ },
+ "ppp": {
+  "80": {
+   "perm": [
+    15,
+    26,
+    22,
+    31,
+    6,
+    7,
+    19,
+    5,
+    29,
+    14,
+    12,
+    18,
+    30,
+    17,
+    2,
+    1,
+    11,
+    20,
+    16,
+    28,
+    13,
+    8,
+    0,
+    4,
+    10,
+    3,
+    25,
+    24,
+    9,
+    23,
+    21,
+    27
+   ],
+   "pairs": [
+    {
+     "en": "administrative purpose (fins administratives)",
+     "fr": "fins administratives (administrative purpose)",
+     "score": 0.824,
+     "margin": 0.114
+    },
+    {
+     "en": "annual report (rapport annuel)",
+     "fr": "rapport annuel (annual report)",
+     "score": 0.824,
+     "margin": 0.175
+    },
+    {
+     "en": "complainant (plaignant(e))",
+     "fr": "plaignant (complainant)",
+     "score": 0.84,
+     "margin": 0.28
+    },
+    {
+     "en": "consistent use (usage compatible)",
+     "fr": "usage compatible (consistent use)",
+     "score": 0.885,
+     "margin": 0.203
+    },
+    {
+     "en": "data matching (couplage des données)",
+     "fr": "couplage des données (data matching)",
+     "score": 0.884,
+     "margin": 0.367
+    },
+    {
+     "en": "delegate (délégué)",
+     "fr": "délégué (delegate)",
+     "score": 0.838,
+     "margin": 0.298
+    },
+    {
+     "en": "designated minister (ministre désigné)",
+     "fr": "ministre désigné (designated minister)",
+     "score": 0.899,
+     "margin": 0.335
+    },
+    {
+     "en": "disclosure (communication)",
+     "fr": "communication (disclosure)",
+     "score": 0.89,
+     "margin": 0.313
+    },
+    {
+     "en": "excluded information (renseignements exclus)",
+     "fr": "renseignements exclus (excluded information)",
+     "score": 0.849,
+     "margin": 0.289
+    },
+    {
+     "en": "exempt bank (fichier inconsultable)",
+     "fr": "fichier inconsultable (exempt bank)",
+     "score": 0.874,
+     "margin": 0.271
+    },
+    {
+     "en": "exemption (exception)",
+     "fr": "exception (exemption)",
+     "score": 0.815,
+     "margin": 0.268
+    },
+    {
+     "en": "government institution (institution fédérale)",
+     "fr": "institution fédérale (government institution)",
+     "score": 0.855,
+     "margin": 0.257
+    },
+    {
+     "en": "head (responsable)",
+     "fr": "responsable (head)",
+     "score": 0.855,
+     "margin": 0.285
+    },
+    {
+     "en": "Info Source (Info Source)",
+     "fr": "Info Source (Info Source)",
+     "score": 0.805,
+     "margin": 0.325
+    },
+    {
+     "en": "legal authority (autorité légitime)",
+     "fr": "autorité légitime (legal authority)",
+     "score": 0.826,
+     "margin": 0.191
+    },
+    {
+     "en": "material privacy breach (atteinte substantielle à la vie privée)",
+     "fr": "atteinte substantielle à la vie privée (material privacy breach)",
+     "score": 0.896,
+     "margin": 0.184
+    },
+    {
+     "en": "multi-institutional privacy impact assessments (évaluations des facteurs relatifs à la vie privée multi-institutionnelles)",
+     "fr": "évaluation des facteurs relatifs à la vie privée multi-institutionnelle (multi-institutional privacy impact assessment)",
+     "score": 0.935,
+     "margin": 0.2
+    },
+    {
+     "en": "new consistent use (nouvel usage compatible)",
+     "fr": "nouvel usage compatible (new consistent use)",
+     "score": 0.832,
+     "margin": 0.168
+    },
+    {
+     "en": "non-administrative purpose (fins non-administratives)",
+     "fr": "fins non administratives (non-administrative purpose)",
+     "score": 0.843,
+     "margin": 0.12
+    },
+    {
+     "en": "personal information (renseignements personnels)",
+     "fr": "renseignements personnels (personal information)",
+     "score": 0.886,
+     "margin": 0.164
+    },
+    {
+     "en": "personal information bank (fichier de renseignements personnels)",
+     "fr": "fichier de renseignements personnels (personal information bank)",
+     "score": 0.913,
+     "margin": 0.207
+    },
+    {
+     "en": "personal information request (demande de renseignements personnels)",
+     "fr": "demande de renseignements personnels (personal information request)",
+     "score": 0.925,
+     "margin": 0.173
+    },
+    {
+     "en": "privacy breach (atteinte à la vie privée)",
+     "fr": "atteinte à la vie privée (privacy breach)",
+     "score": 0.903,
+     "margin": 0.181
+    },
+    {
+     "en": "Privacy Commissioner (commissaire à la protection de la vie privée)",
+     "fr": "commissaire à la protection de la vie privée (Privacy Commissioner)",
+     "score": 0.908,
+     "margin": 0.28
+    },
+    {
+     "en": "privacy impact assessment (évaluation des facteurs relatifs à la vie privée)",
+     "fr": "évaluation des facteurs relatifs à la vie privée (privacy impact assessment)",
+     "score": 0.909,
+     "margin": 0.168
+    },
+    {
+     "en": "privacy implementation notice (avis de mise en œuvre de la protection des renseignements personnels)",
+     "fr": "avis de mise en œuvre sur la protection des renseignements personnels (privacy implementation notice)",
+     "score": 0.845,
+     "margin": 0.258
+    },
+    {
+     "en": "privacy protocol (protocole de protection des renseignements personnels)",
+     "fr": "protocole de protection des renseignements personnels (privacy protocol)",
+     "score": 0.899,
+     "margin": 0.312
+    },
+    {
+     "en": "program or activity (programme ou activité)",
+     "fr": "programme ou activité (program or activity)",
+     "score": 0.907,
+     "margin": 0.318
+    },
+    {
+     "en": "requester (demandeur)",
+     "fr": "demandeur (requester)",
+     "score": 0.905,
+     "margin": 0.183
+    },
+    {
+     "en": "severability (prélèvement)",
+     "fr": "prélèvement (severability)",
+     "score": 0.836,
+     "margin": 0.367
+    },
+    {
+     "en": "social insurance number (SIN) (numéro d’assurance sociale (NAS))",
+     "fr": "numéro d’assurance sociale (NAS) (social insurance number [SIN])",
+     "score": 0.901,
+     "margin": 0.402
+    },
+    {
+     "en": "statistical report (rapport statistique)",
+     "fr": "rapport statistique (statistical report)",
+     "score": 0.818,
+     "margin": 0.229
+    }
+   ]
+  }
+ }
+}

@@ -38,7 +38,7 @@ The Directive on Privacy Impact Assessment was left out because it was rescinded
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/python -m policypair.ingest                 # HTML -> data/processed/chunks.jsonl
-.venv/bin/python -m pytest                            # 34 tests, no network, no key
+.venv/bin/python -m pytest                            # 39 tests, no network, no key
 .venv/bin/python -m policypair.ask "Who approves a Level IV automated decision system?"
 ```
 
@@ -59,6 +59,7 @@ a lexical lower bound, not the product.
 ```
 policypair/
   ingest.py     clean -> heading-aware, clause-aware chunks -> EN/FR pairing (refuses misaligned pairs)
+  align.py      EN<->FR glossary alignment (definitions are alphabetised per language)
   backends.py   CohereBackend (cached, metered) | OfflineBackend
   pipeline.py   pair-aware search -> language swap -> rerank -> Command A with grounded citations
   evaluate.py   hit@k / MRR, citation accuracy, EN/FR agreement, language fidelity
@@ -77,20 +78,40 @@ comparative and definition questions. The expected sources are specs that don't 
 language: `dadm:6.3.12` (hierarchical clause match) or `genai#s09~needle` (heading anchor plus
 a phrase checked on the English side of the pair).
 
-**First numbers: offline backend (no API calls)**
+**Results: Cohere (embed-v4.0 · rerank-v3.5 · command-a-03-2025) vs offline baseline**
 
-| metric | overall | EN | FR |
-|---|---|---|---|
-| retrieval hit@1 | 0.82 | 0.87 | 0.77 |
-| retrieval hit@6 | 0.95 | 0.97 | 0.93 |
-| MRR | 0.88 | 0.92 | 0.84 |
-| citation hit (≥1 correct section cited) | 0.93 | 0.97 | 0.90 |
-| citation precision | 0.40 | 0.42 | 0.38 |
-| grounded citations | 1.00 | 1.00 | 1.00 |
-| EN/FR: same top-1 provision | 0.73 | | |
-| EN/FR: both answers cite a correct section | 0.90 | | |
+| metric | Cohere overall | Cohere EN | Cohere FR | offline |
+|---|---|---|---|---|
+| retrieval hit@1 | **0.95** | 0.93 | 0.97 | 0.82 |
+| retrieval hit@6 | **0.98** | 0.97 | 1.00 | 0.95 |
+| MRR | **0.96** | 0.94 | 0.97 | 0.88 |
+| citation hit (≥1 correct section cited) | **0.98** | 0.97 | 1.00 | 0.93 |
+| citation precision | **0.69** | 0.67 | 0.70 | 0.40 |
+| grounded citations | 1.00 | 1.00 | 1.00 | 1.00 |
+| answer in the question's language | 1.00 | 1.00 | 1.00 | 0.98 |
 
-Caveats: the questions use the policies' own vocabulary, which favours a lexical baseline.
-Citation precision is low by construction, because the extractive generator cites 3
-passages. The Cohere run (pending an API key) is the number that matters. It adds
-cross-lingual answer cosine, which the offline backend can't measure.
+EN/FR agreement over 30 pairs (Cohere): same top-1 provision **0.93** · both answers cite a
+correct section **0.97** · top-3 retrieval overlap 0.77 · cited-provision overlap 0.62 ·
+cross-lingual answer cosine 0.72.
+
+**What the eval caught.** The first Cohere run exposed an ingestion bug. Each glossary is
+alphabetised in its own language, so pairing definitions by position matched the wrong
+terms (e.g. *automated decision system* with *Décision administrative*).
+[`policypair/align.py`](policypair/align.py) now aligns the 80 glossary entries one-to-one
+using multilingual embeddings and writes a reviewable
+[`glossary_alignment.json`](data/processed/glossary_alignment.json). A test checks the
+alignment against the glossaries' own parenthetical cross-terms (73/73 agree). Without an
+alignment, entries are left unpaired rather than mispaired. Effect: hit@6 0.967 → 0.983,
+both-correct 0.93 → 0.97, top-3 retrieval overlap 0.67 → 0.77.
+
+**Remaining misses:** p16-en (the "five key elements" answer is a bare list of headings, and
+rerank prefers the longer explanatory sections). p15 (definition of an automated decision
+system) is cited correctly but not ranked first.
+
+**Caveats:** the questions use the policies' own vocabulary, and 60 questions is small
+(±~5 pts). Paraphrased and adversarial questions are planned for stage 2.
+
+**Spend:** all billed usage so far, including one aborted run, two full eval runs and the
+glossary alignment, is **$0.65 at list prices**. It ran on a free trial key, so nothing was
+actually charged. The trial key's 10 calls/min limit is handled with `PP_CALLS_PER_MIN=9` and
+retry on HTTP 429.

@@ -10,6 +10,8 @@
 from __future__ import annotations
 
 import math
+import os
+import time
 import re
 import unicodedata
 import zlib
@@ -85,6 +87,30 @@ class CohereBackend:
             import cohere
             client = cohere.ClientV2(api_key=key)
         self.client = client
+        # Trial keys allow ~10 calls/min. PP_CALLS_PER_MIN pre-emptively throttles;
+        # a 429 mentioning a trial key switches throttling on automatically.
+        cpm = float(os.getenv("PP_CALLS_PER_MIN", "0") or 0)
+        self.min_interval = 60.0 / cpm if cpm > 0 else 0.0
+        self._last_call = 0.0
+        self.sleep = time.sleep
+        self.max_retries = 6
+
+    def _call(self, fn, **kw):
+        """Throttled API call with exponential backoff on HTTP 429."""
+        for attempt in range(self.max_retries + 1):
+            wait = self._last_call + self.min_interval - time.monotonic()
+            if wait > 0:
+                self.sleep(wait)
+            self._last_call = time.monotonic()
+            try:
+                return fn(**kw)
+            except Exception as e:  # cohere.errors.TooManyRequestsError, without importing it
+                status = getattr(e, "status_code", None)
+                if status != 429 or attempt == self.max_retries:
+                    raise
+                if "trial" in str(getattr(e, "body", "")).lower() and self.min_interval < 6.5:
+                    self.min_interval = 6.5          # stay under 10 calls/min
+                self.sleep(min(60.0, 6.5 * 2 ** attempt))
 
     # Embeddings are cached per text, so re-indexing or adding documents only
     # pays for new chunks.
@@ -96,7 +122,7 @@ class CohereBackend:
         todo = list(dict(todo).items())
         for i in range(0, len(todo), 96):           # API batch limit
             batch = todo[i:i + 96]
-            resp = self.client.embed(model=self.s.embed_model, input_type=input_type,
+            resp = self._call(self.client.embed, model=self.s.embed_model, input_type=input_type,
                                      texts=[t for _, t in batch], embedding_types=["float"])
             vecs = resp.embeddings.float_
             bu = getattr(getattr(resp, "meta", None), "billed_units", None)
@@ -112,7 +138,7 @@ class CohereBackend:
         key = make_key(query, docs, top_n)
         got = self.cache.get(ns, key)
         if got is None:
-            resp = self.client.rerank(model=self.s.rerank_model, query=query, documents=docs,
+            resp = self._call(self.client.rerank, model=self.s.rerank_model, query=query, documents=docs,
                                       top_n=top_n)
             got = [[r.index, r.relevance_score] for r in resp.results]
             bu = getattr(getattr(resp, "meta", None), "billed_units", None)
@@ -127,7 +153,8 @@ class CohereBackend:
         got = self.cache.get(ns, key)
         cached = got is not None
         if got is None:
-            resp = self.client.chat(
+            resp = self._call(
+                self.client.chat,
                 model=self.s.chat_model,
                 messages=[{"role": "system", "content": SYSTEM_PROMPT[lang]},
                           {"role": "user", "content": question}],
