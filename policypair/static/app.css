@@ -119,6 +119,8 @@ textarea {
   font-size: 11px; font-weight: 700; vertical-align: super; line-height: 0; margin-left: 2px; cursor: pointer;
   background: var(--accent-soft); color: var(--accent); border: 0; border-radius: 4px; padding: 1px 4px;
 }
+.rewrite { margin: 6px 0 0; font-size: 13px; color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
+.rewrite .xl { font-style: normal; font-weight: 600; }
 .src-h { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 16px 0 8px; }
 .sources { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .src { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; scroll-margin-top: 16px; transition: border-color .2s, box-shadow .2s; }

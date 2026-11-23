@@ -84,7 +84,7 @@ def test_cost_summary(settings, isolated_ledger):
     usage.record("rerank", "m", search_units=10)
     usage.record("chat", "m", input_tokens=100_000, output_tokens=10_000)
     s = usage.summarize(settings)
-    assert s["cost_usd"] == {"embed": 0.12, "rerank": 0.02, "chat": 0.35}
+    assert s["cost_usd"] == {"embed": 0.12, "rerank": 0.02, "chat": 0.35, "rewrite": 0.0}
     assert s["total_usd"] == pytest.approx(0.49)
 
 
@@ -140,3 +140,37 @@ def test_non_429_errors_are_not_retried(be):
     be.sleep = lambda s: None
     with pytest.raises(ValueError):
         be.rerank("q", ["a"], 1)
+
+
+# ---------------------------------------------------------------- query rewriting
+
+from policypair.backends import REWRITE_PROMPT, parse_rewrite
+
+
+def test_parse_rewrite_valid_wrapped_and_fallback():
+    assert parse_rewrite('{"en": "Personal information in AI tools?", "fr": "Renseignements personnels?"}',
+                         "q", "en") == {"en": "Personal information in AI tools?", "fr": "Renseignements personnels?"}
+    assert parse_rewrite('Sure! {"en": "A b c", "fr": "D e f"} done', "q", "fr") == {"en": "A b c", "fr": "D e f"}
+    assert parse_rewrite("not json", "orig q", "fr") == {"fr": "orig q", "en": "orig q"}
+    assert parse_rewrite('{"en": "ok text", "fr": ""}', "orig", "en") == {"en": "ok text", "fr": "orig"}
+    assert parse_rewrite('{"en": "' + "x" * 700 + '"}', "orig", "en")["en"] == "orig"   # overlong rejected
+
+
+class RewriteClient(FakeClient):
+    def chat(self, model, messages, temperature, seed, documents=None, response_format=None):
+        self.calls["chat"] += 1
+        if response_format:                         # the rewrite call
+            assert messages[0]["content"] == REWRITE_PROMPT
+            t = '{"en": "Use of personal information in generative AI tools", "fr": "Utilisation de renseignements personnels"}'
+            return NS(message=NS(content=[NS(type="text", text=t)], citations=[]),
+                      usage=NS(billed_units=NS(input_tokens=90, output_tokens=25)))
+        return super().chat(model, messages, documents, temperature, seed)
+
+
+def test_cohere_rewrite_is_cached_once_for_both_languages(tmp_path, isolated_ledger):
+    be = CohereBackend(Settings(), cache=KVCache(tmp_path / "c.sqlite"), client=RewriteClient())
+    r1 = be.rewrite("Can I paste a client file into ChatGPT?", "en")
+    r2 = be.rewrite("Can I paste a client file into ChatGPT?", "fr")
+    assert r1 == r2 and r1["fr"].startswith("Utilisation")
+    assert be.client.calls["chat"] == 1
+    assert '"kind": "rewrite"' in isolated_ledger.read_text()

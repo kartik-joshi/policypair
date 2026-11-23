@@ -132,7 +132,7 @@ def run(backend, questions: list[dict] | None = None, chunks: list[Chunk] | None
     for qi, q in enumerate(questions):
         specs = [Spec.parse(x) for x in q["expected"]]
         answerable = q.get("answerable", True)
-        cands = pp.search(q["question"], q["lang"])
+        cands = pp.search(q["question"], q["lang"])       # uses rewrites too when enabled
         recall_pool = any(gold.is_relevant(specs, h.chunk) for h in cands)
         if with_answers:
             ans = pp.answer(q["question"], q["lang"])
@@ -161,6 +161,7 @@ def run(backend, questions: list[dict] | None = None, chunks: list[Chunk] | None
             kt = key_terms_ok(ans.text, q.get("must_mention", []))
             cit_hit = int(any(good))
             row.update({
+                "rewrite": ans.rewrite,
                 "answer": ans.text,
                 "cited": [c.label for c in cited],
                 "cited_pairs": [c.pair_id for c in cited],
@@ -306,6 +307,7 @@ def main(argv=None) -> None:
     if a.tag:
         stem += f"-{a.tag}"
     res["summary"]["section_cap"] = load_settings().section_cap
+    res["summary"]["query_rewrite"] = load_settings().query_rewrite
     (out / f"{stem}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     md = to_markdown(res)
     (out / f"{stem}.md").write_text(md, encoding="utf-8")

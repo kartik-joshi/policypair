@@ -111,3 +111,28 @@ def test_prompts_ask_to_check_premises_in_both_languages():
     from policypair.backends import SYSTEM_PROMPT
     assert "assumption" in SYSTEM_PROMPT["en"] and "contradict" in SYSTEM_PROMPT["en"]
     assert "hypothèse" in SYSTEM_PROMPT["fr"] and "contredisent" in SYSTEM_PROMPT["fr"]
+
+
+def test_rewrite_widens_search_and_reaches_the_reranker(chunks):
+    """A query with no lexical overlap finds nothing; its rewrite does. Each chunk keeps its
+    best score across the original question and the rewrites."""
+    from dataclasses import replace
+    from policypair.config import Settings
+    seen = {}
+
+    class RW(OfflineBackend):
+        def rewrite(self, question, lang):
+            return {"en": "consult legal services concept stage automation project",
+                    "fr": "consulter les services juridiques dès l’étape de conception"}
+
+        def rerank(self, query, docs, top_n):
+            seen["query"] = query
+            return super().rerank(query, docs, top_n)
+
+    pp = PolicyPair(chunks, RW(), replace(Settings(), query_rewrite=True))
+    a = pp.answer("zzz qqq xyzzy", "en")
+    assert a.rewrite and a.rewrite["en"].startswith("consult legal")
+    assert any("6.3.12" in h.chunk.clauses for h in a.hits)
+    assert seen["query"] == "zzz qqq xyzzy\nconsult legal services concept stage automation project"
+    pp_off = PolicyPair(chunks, RW(), Settings())                     # disabled by default
+    assert pp_off.answer("zzz qqq xyzzy", "en").rewrite is None

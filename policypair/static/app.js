@@ -11,7 +11,7 @@
       answer_lang: "Answer language", auto: "Auto", compare: "Compare EN / FR answers", ask: "Ask",
       thinking: "Searching both official languages and drafting a cited answer…",
       answer_in: { en: "Answer in English", fr: "Answer in French" },
-      sources: "Sources cited", cached: "cached", none: "No section was cited. The excerpts may not answer this question.",
+      sources: "Sources cited", cached: "cached", searched_as: "Searched as", none: "No section was cited. The excerpts may not answer this question.",
       show_other: { en: "Show the English text", fr: "Show the French text" },
       hide_other: "Hide paired text",
       open: { en: "Open English source", fr: "Open French source" },
@@ -30,7 +30,7 @@
       answer_lang: "Langue de la réponse", auto: "Auto", compare: "Comparer les réponses EN / FR", ask: "Demander",
       thinking: "Recherche dans les deux langues officielles et rédaction d’une réponse citée…",
       answer_in: { en: "Réponse en anglais", fr: "Réponse en français" },
-      sources: "Sources citées", cached: "en cache", none: "Aucun article n’a été cité. Les extraits ne répondent peut-être pas à la question.",
+      sources: "Sources citées", cached: "en cache", searched_as: "Recherche effectuée avec", none: "Aucun article n’a été cité. Les extraits ne répondent peut-être pas à la question.",
       show_other: { en: "Afficher le texte anglais", fr: "Afficher le texte français" },
       hide_other: "Masquer le texte apparié",
       open: { en: "Ouvrir la source anglaise", fr: "Ouvrir la source française" },
@@ -208,6 +208,14 @@
     $("h2", node).lang = ui;
     if (a.cached) { const c = $(".cached", node); c.hidden = false; c.textContent = t.cached; }
     $(".answer-text", node).replaceWith(answerText(a, node));
+    if (a.rewrite && a.rewrite[a.lang]) {
+      const rw = el("p", "rewrite");
+      rw.append(el("span", "xl", t.searched_as + " "));
+      const q = el("span", null, a.rewrite[a.lang]);
+      q.lang = a.lang;
+      rw.append(q);
+      $(".answer-text", node).after(rw);
+    }
     $(".src-h", node).textContent = t.sources;
     $(".src-h", node).lang = ui;
     const ol = $(".sources", node);

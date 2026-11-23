@@ -35,6 +35,7 @@ class Settings:
     retrieve_k: int = 40      # candidates from vector search
     rerank_k: int = 6         # evidence passed to the generator
     rerank_pool: int = 12     # reranked candidates the evidence is chosen from
+    query_rewrite: bool = False  # rewrite the question into policy vocabulary (EN+FR) before search
     section_cap: int = 0      # max evidence chunks per section; 0 = off (a 2026-11 sweep found no gain)
     # Approximate list prices in USD; verify against cohere.com/pricing.
     prices: dict = field(default_factory=lambda: {
@@ -53,6 +54,8 @@ def settings() -> Settings:
                       ("chat_model", "PP_CHAT_MODEL")]:
         if os.getenv(env):
             kw[name] = os.environ[env]
+    if os.getenv("PP_QUERY_REWRITE"):
+        kw["query_rewrite"] = os.environ["PP_QUERY_REWRITE"].strip().lower() in ("1", "true", "yes", "on")
     if os.getenv("PP_RERANK_POOL"):
         kw["rerank_pool"] = int(os.environ["PP_RERANK_POOL"])
     if os.getenv("PP_SECTION_CAP"):

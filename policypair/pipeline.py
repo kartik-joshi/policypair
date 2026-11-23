@@ -48,6 +48,7 @@ class Answer:
     cited: list = field(default_factory=list)   # list[Chunk] actually cited, in order
     spans: list = field(default_factory=list)   # [(start, end, [labels])]
     cached: bool = False
+    rewrite: dict | None = None                 # {'en','fr'} search rewrites, if enabled
 
     def render(self) -> str:
         """Answer with numbered inline markers and a source list (both languages)."""
@@ -107,12 +108,24 @@ class PolicyPair:
 
     # ---------------------------------------------------------------- retrieval
 
-    def search(self, question: str, lang: str | None = None, k: int | None = None) -> list[Hit]:
-        """Vector search, collapsed by provision, in the question's language."""
+    def queries_for(self, question: str, lang: str) -> tuple[list[str], dict | None]:
+        """The original question, plus its EN and FR policy-vocabulary rewrites if enabled."""
+        if not self.s.query_rewrite:
+            return [question], None
+        rw = self.backend.rewrite(question, lang)
+        qs = [question] + [rw[L] for L in ("en", "fr") if rw.get(L) and rw[L] != question]
+        return list(dict.fromkeys(qs)), rw
+
+    def search(self, question: str, lang: str | None = None, k: int | None = None,
+               queries: list[str] | None = None) -> list[Hit]:
+        """Vector search, collapsed by provision, in the question's language.
+        With several queries (question + rewrites), each chunk keeps its best match."""
         lang = lang or detect_lang(question)
         k = k or self.s.retrieve_k
-        q = self.backend.embed([question], "search_query")[0]
-        sims = self.matrix @ q
+        if queries is None:
+            queries, _ = self.queries_for(question, lang)
+        qv = self.backend.embed(queries, "search_query")
+        sims = (self.matrix @ qv.T).max(axis=1)
         order = np.argsort(-sims)
         hits, seen = [], set()
         for i in order:
@@ -130,14 +143,20 @@ class PolicyPair:
                 break
         return hits
 
-    def retrieve(self, question: str, lang: str | None = None, top_n: int | None = None) -> list[Hit]:
+    def retrieve(self, question: str, lang: str | None = None, top_n: int | None = None,
+                 rewrite_out: dict | None = None) -> list[Hit]:
         lang = lang or detect_lang(question)
         top_n = top_n or self.s.rerank_k
-        cands = self.search(question, lang)
+        queries, rw = self.queries_for(question, lang)
+        if rewrite_out is not None and rw:
+            rewrite_out.update(rw)
+        cands = self.search(question, lang, queries=queries)
         docs = [f"{h.chunk.title} — {' > '.join(h.chunk.heading_path)}\n{h.chunk.text}" for h in cands]
+        # The reranker sees the question plus its same-language rewrite (policy vocabulary).
+        rq = question if not rw or rw.get(lang, question) == question else f"{question}\n{rw[lang]}"
         # Rerank the whole candidate list: one search unit either way (<=100 docs), and a
         # single cached ranking lets pool size / section cap be tuned without new calls.
-        ranked = self.backend.rerank(question, docs, len(docs))
+        ranked = self.backend.rerank(rq, docs, len(docs))
         pool = max(top_n, self.s.rerank_pool) if self.s.section_cap else top_n
         hits = []
         for idx, score in ranked[:pool]:
@@ -150,7 +169,8 @@ class PolicyPair:
 
     def answer(self, question: str, lang: str | None = None) -> Answer:
         lang = lang or detect_lang(question)
-        hits = self.retrieve(question, lang)
+        rewrite: dict = {}
+        hits = self.retrieve(question, lang, rewrite_out=rewrite)
         documents = [{"id": h.chunk.chunk_id,
                       "title": f"{h.chunk.label} — {h.chunk.title}",
                       "text": f"{' > '.join(h.chunk.heading_path)}\n{h.chunk.text}"} for h in hits]
@@ -162,4 +182,4 @@ class PolicyPair:
                 if self.by_id[i] not in cited:
                     cited.append(self.by_id[i])
             spans.append((c.start, c.end, ids))
-        return Answer(question, lang, gen.text, hits, cited, spans, gen.cached)
+        return Answer(question, lang, gen.text, hits, cited, spans, gen.cached, rewrite or None)

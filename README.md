@@ -38,7 +38,7 @@ The Directive on Privacy Impact Assessment was left out because it was rescinded
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/python -m policypair.ingest                 # HTML -> data/processed/chunks.jsonl
-.venv/bin/python -m pytest                            # 64 tests, no network, no key
+.venv/bin/python -m pytest                            # 67 tests, no network, no key
 .venv/bin/python -m policypair.ask "Who approves a Level IV automated decision system?"
 .venv/bin/python -m policypair.server                 # web UI at http://127.0.0.1:8000
 ```
@@ -193,20 +193,35 @@ The offline baseline drops to 0.27 correct on this set, against 0.92 on the main
    shares no vocabulary with "renseignements personnels". h08-fr and h12-fr are reranked to
    positions 16 and 10. **Tried and rejected: a per-section evidence cap.** A sweep over
    cap ∈ {1, 2, 3} × pool ∈ {12, 20, 40} changed nothing at caps 2 and 3. Cap 1 fixed h08-fr
-   but broke h07-en. It ships disabled (`section_cap = 0`). Next candidate: rewrite the
-   question into policy terminology before retrieval.
-4. **Model-side refusal works, and a score threshold would not.** All 10 unanswerable
+   but broke h07-en. It ships disabled (`section_cap = 0`).
+4. **Tried and not enabled: rewriting the question before search** (`PP_QUERY_REWRITE=1`).
+   Command A rewrites the question into policy vocabulary in EN and FR. All three queries are
+   searched, and the reranker sees the question plus its same-language rewrite.
+
+   | rewrite off → on | hard correct | paraphrase | multi-hop | false premise | main hit@1 | main EN/FR top-3 overlap |
+   |---|---|---|---|---|---|---|
+   | | 0.917 → 0.917 | 0.85 → **0.95** | 0.90 → 0.80 | 1.00 → 0.88 | 0.95 → 0.92 | 0.76 → **0.49** |
+
+   It fixed two French paraphrases (h01-fr, h08-fr) but caused **query drift**. The h21-en
+   rewrite assumed the question was about the Service and Digital instruments, so the correct
+   DADM row dropped out and the model refused. One rewrite invented an instrument (a
+   "Standard on Privacy and Data Protection"). EN and FR rewrites of the same question
+   diverged, which roughly halved cross-language retrieval agreement. It also adds one model
+   call per question. The code stays in the repo behind the flag. A better next step is
+   bilingual consistency by construction, e.g. one shared rewrite reused for both languages,
+   or rewriting only when the top rerank score is low.
+5. **Model-side refusal works, and a score threshold would not.** All 10 unanswerable
    questions were declined, with no false refusals. A pre-generation rerank threshold set
    above the highest unanswerable score (0.32) would also have refused 6 of 38 answerable
    questions, 4 of which were answered correctly.
-5. One gold label was widened after review: h07-en cited the GenAI FAQ, which states the
+6. One gold label was widened after review: h07-en cited the GenAI FAQ, which states the
    same personal-information rule. This is documented inline in the question file.
 
 **Caveats:** 108 questions in total is still small (about ±5–7 pts). Key terms are a lexical
 proxy for correctness, not a judgment of the whole answer.
 
-**Spend:** all billed usage so far is **$2.35 at list prices**. That covers one aborted run,
-eight full or partial eval runs, the evidence-cap sweep, the glossary alignment and UI
-testing. Re-scoring from cache is free. It ran on a free trial key, so nothing was actually
+**Spend:** all billed usage so far is **$3.05 at list prices**. That covers one aborted run,
+ten full or partial eval runs, the evidence-cap sweep, the query-rewrite experiment, the
+glossary alignment and UI testing. Re-scoring from cache is free. It ran on a free trial key, so nothing was actually
 charged. The trial key's 10 calls/min limit is handled with `PP_CALLS_PER_MIN=9` and retry
 on HTTP 429.

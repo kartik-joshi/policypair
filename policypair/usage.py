@@ -44,6 +44,8 @@ def summarize(settings: Settings, ledger: Path | None = None) -> dict:
         "rerank": totals["rerank"]["search_units"] / 1e3 * p["rerank_per_1k_searches"],
         "chat": totals["chat"]["input_tokens"] / 1e6 * p["chat_in_per_1m_tokens"]
         + totals["chat"]["output_tokens"] / 1e6 * p["chat_out_per_1m_tokens"],
+        "rewrite": totals["rewrite"]["input_tokens"] / 1e6 * p["chat_in_per_1m_tokens"]
+        + totals["rewrite"]["output_tokens"] / 1e6 * p["chat_out_per_1m_tokens"],
     }
     return {"usage": {k: dict(v) for k, v in totals.items()},
             "cost_usd": {k: round(v, 4) for k, v in cost.items()},

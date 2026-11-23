@@ -60,7 +60,7 @@ def answer_view(a: Answer, pp: PolicyPair) -> dict:
              for s, e, ids in a.spans]
     return {
         "lang": a.lang, "text": a.text, "spans": [s for s in spans if s["refs"]],
-        "sources": sources, "cached": a.cached,
+        "sources": sources, "cached": a.cached, "rewrite": a.rewrite,
         "evidence": [{"label": h.chunk.label, "pair_id": h.pair_id,
                       "rerank_score": round(h.rerank_score, 4), "matched_lang": h.matched_lang}
                      for h in a.hits],

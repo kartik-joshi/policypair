@@ -75,6 +75,36 @@ SYSTEM_PROMPT = {
 }
 
 
+REWRITE_PROMPT = (
+    "You prepare search queries for a library of Government of Canada policy instruments "
+    "(Treasury Board policies, directives, standards and guides). Rewrite the user's question "
+    "so it would match the wording of those instruments. Name the policy concepts the question "
+    "involves, in the instruments' formal vocabulary: the category of information or data "
+    "concerned, the kind of system or tool, the kind of decision or activity, and the official "
+    "roles. Keep every specific detail of the question. Do not answer it. Return only JSON of "
+    'the form {"en": "<English rewrite, at most two sentences>", '
+    '"fr": "<French rewrite, at most two sentences>"}.'
+)
+
+
+def parse_rewrite(text: str, question: str, lang: str) -> dict:
+    """{'en':..., 'fr':...}; falls back to the original question for anything missing."""
+    import json as _json
+    out = {}
+    try:
+        m = re.search(r"\{.*\}", text or "", re.S)
+        data = _json.loads(m.group(0)) if m else {}
+        for L in ("en", "fr"):
+            v = data.get(L)
+            if isinstance(v, str) and 3 <= len(v.strip()) <= 600:
+                out[L] = v.strip()
+    except (ValueError, AttributeError):
+        pass
+    out.setdefault(lang, question)
+    out.setdefault("fr" if lang == "en" else "en", question)
+    return out
+
+
 # --------------------------------------------------------------------------- Cohere
 
 class CohereBackend:
@@ -150,6 +180,26 @@ class CohereBackend:
                          search_units=getattr(bu, "search_units", 1) or 1)
             self.cache.put(ns, key, got)
         return [(int(i), float(s)) for i, s in got]
+
+    def rewrite(self, question: str, lang: str) -> dict:
+        ns = f"rewrite:{self.s.chat_model}"
+        key = make_key(REWRITE_PROMPT, question)       # one call serves both languages
+        got = self.cache.get(ns, key)
+        if got is None:
+            resp = self._call(
+                self.client.chat, model=self.s.chat_model,
+                messages=[{"role": "system", "content": REWRITE_PROMPT},
+                          {"role": "user", "content": question}],
+                response_format={"type": "json_object"}, temperature=0.0, seed=7,
+            )
+            text = "".join(getattr(c, "text", "") or "" for c in (resp.message.content or []))
+            bu = getattr(getattr(resp, "usage", None), "billed_units", None)
+            usage.record("rewrite", self.s.chat_model,
+                         input_tokens=getattr(bu, "input_tokens", 0) or 0,
+                         output_tokens=getattr(bu, "output_tokens", 0) or 0)
+            got = parse_rewrite(text, question, lang)
+            self.cache.put(ns, key, got)
+        return got
 
     def generate(self, question: str, lang: str, documents: list[dict]) -> Generation:
         ns = f"chat:{self.s.chat_model}"
@@ -242,6 +292,9 @@ class OfflineBackend:
         top = scores[:top_n]
         m = max((s for _, s in top), default=0) or 1.0
         return [(i, s / m) for i, s in top]
+
+    def rewrite(self, question: str, lang: str) -> dict:
+        return {"en": question, "fr": question}          # no-op offline
 
     def generate(self, question: str, lang: str, documents: list[dict]) -> Generation:
         """Extractive: best-overlapping sentence from each of the top 3 documents."""
