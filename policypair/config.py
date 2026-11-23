@@ -34,6 +34,8 @@ class Settings:
     chat_model: str = "command-a-03-2025"
     retrieve_k: int = 40      # candidates from vector search
     rerank_k: int = 6         # evidence passed to the generator
+    rerank_pool: int = 12     # reranked candidates the evidence is chosen from
+    section_cap: int = 0      # max evidence chunks per section; 0 = off (a 2026-11 sweep found no gain)
     # Approximate list prices in USD; verify against cohere.com/pricing.
     prices: dict = field(default_factory=lambda: {
         "embed_per_1m_tokens": 0.12,
@@ -51,6 +53,10 @@ def settings() -> Settings:
                       ("chat_model", "PP_CHAT_MODEL")]:
         if os.getenv(env):
             kw[name] = os.environ[env]
+    if os.getenv("PP_RERANK_POOL"):
+        kw["rerank_pool"] = int(os.environ["PP_RERANK_POOL"])
+    if os.getenv("PP_SECTION_CAP"):
+        kw["section_cap"] = int(os.environ["PP_SECTION_CAP"])
     return Settings(**kw)
 
 

@@ -76,9 +76,42 @@ class Block:
     unpaired: bool = False
 
 
+def _cells(tr: Tag) -> list[str]:
+    return [clean_text(c.get_text(" ", strip=True)) for c in tr.find_all(["th", "td"], recursive=False)]
+
+
 def _row_text(tr: Tag) -> str:
-    cells = [clean_text(c.get_text(" ", strip=True)) for c in tr.find_all(["th", "td"], recursive=False)]
-    return " | ".join(c for c in cells if c)
+    return " | ".join(c for c in _cells(tr) if c)
+
+
+_SAME_AS = re.compile(r"^(?:same as|identique au|identique à|même que(?: le)?)\s+(?:level|niveau)\s+([IV]+)\.?$", re.I)
+
+
+def keyed_row(header: list[str], cells: list[str]) -> str | None:
+    """Render a table row with its column names inline, resolving 'Same as level I':
+         'Approval … (section 6.3.14) — Level I: Assistant deputy minister …;
+          Level II: Assistant deputy minister … (same as Level I); Level III: Deputy head;
+          Level IV: Treasury Board'
+    Pipe-joined rows made the model count cells back to a distant header and misread
+    which level a value belongs to. Returns None if the row does not line up."""
+    if not header or len(header) != len(cells):
+        return None
+    by_level = {}
+    for h, v in zip(header, cells):
+        m = re.search(r"\b(?:level|niveau)\s+([IV]+)\b", h, re.I)
+        if m:
+            by_level[m.group(1).upper()] = (h, v)
+    parts = []
+    for h, v in zip(header[1:], cells[1:]):
+        if not v:
+            continue
+        m = _SAME_AS.match(v)
+        if (m and m.group(1).upper() in by_level and not _SAME_AS.match(by_level[m.group(1).upper()][1])
+                and len(by_level[m.group(1).upper()][1]) <= 200):   # inline short refs only
+            ref_h, ref_v = by_level[m.group(1).upper()]
+            v = f"{ref_v} ({v})"
+        parts.append(f"{h}: {v}")
+    return f"{cells[0]} — " + "; ".join(parts) if parts else None
 
 
 SPLIT_CHARS = 1200         # a TBS clause longer than this is split into its sub-clauses
@@ -161,10 +194,14 @@ def _walk_blocks(container: Tag, path: list, out: list, *, heading_base: int = 0
             rows = table.find_all("tr")
             if el is rows[0] and (el.find("th") or table.find("thead")):
                 continue  # header row becomes the prefix
-            header = _row_text(rows[0]) if (rows[0].find("th") or table.find("thead")) else ""
-            txt = _row_text(el)
-            if txt:
-                out.append(Block(txt, list(path), prefix=header))
+            has_header = bool(rows[0].find("th") or table.find("thead"))
+            keyed = keyed_row(_cells(rows[0]), _cells(el)) if has_header else None
+            if keyed:
+                out.append(Block(keyed, list(path)))
+            else:
+                txt = _row_text(el)
+                if txt:
+                    out.append(Block(txt, list(path), prefix=_row_text(rows[0]) if has_header else ""))
             continue
         if el.name == "dd":
             continue  # merged into its <dt>
@@ -290,7 +327,7 @@ def _label(src: dict, lang: str, blocks: list[Block], idxs: list[int], clauses: 
     if src["kind"] == "tbs" and (blocks[idxs[0]].path[0][0] or "").startswith("app"):
         # Appendices are split into several chunks: name EVERY row/term covered, so a
         # citation never points at the wrong row (e.g. approval vs human involvement).
-        names = [re.split(r" \| |: ", blocks[i].text, maxsplit=1)[0].strip() for i in idxs]
+        names = [re.split(r" — | \| |: ", blocks[i].text, maxsplit=1)[0].strip() for i in idxs]
         names = [n if len(n) <= 60 else n[:57] + "…" for n in names]
         shown = "; ".join(names[:4]) + (f"; +{len(names) - 4}" if len(names) > 4 else "")
         base += f" ({shown})"

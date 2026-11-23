@@ -68,6 +68,32 @@ class Answer:
         return "\n".join(lines)
 
 
+def section_key(c: Chunk) -> str:
+    """The unit evidence diversity is measured over: a TBS clause's first two levels
+    (e.g. 'dadm 6.3'), otherwise the innermost heading (e.g. 'genai s24' = the FAQ)."""
+    if c.clauses:
+        return f"{c.doc_id} " + ".".join(c.clauses[0].split(".")[:2])
+    return f"{c.doc_id} " + (c.anchors[-1] if c.anchors else c.section_anchor)
+
+
+def diversify(hits: list[Hit], k: int, cap: int) -> list[Hit]:
+    """Keep rerank order but take at most `cap` hits per section; backfill from the
+    overflow if fewer than k distinct-enough hits exist. cap=0 disables."""
+    if not cap:
+        return hits[:k]
+    out, overflow, seen = [], [], {}
+    for h in hits:
+        key = section_key(h.chunk)
+        if seen.get(key, 0) < cap:
+            out.append(h)
+            seen[key] = seen.get(key, 0) + 1
+        else:
+            overflow.append(h)
+        if len(out) == k:
+            return out
+    return out + overflow[: k - len(out)]
+
+
 class PolicyPair:
     def __init__(self, chunks: list[Chunk], backend, settings: Settings):
         self.backend = backend
@@ -109,13 +135,16 @@ class PolicyPair:
         top_n = top_n or self.s.rerank_k
         cands = self.search(question, lang)
         docs = [f"{h.chunk.title} — {' > '.join(h.chunk.heading_path)}\n{h.chunk.text}" for h in cands]
-        ranked = self.backend.rerank(question, docs, top_n)
-        out = []
-        for idx, score in ranked:
+        # Rerank the whole candidate list: one search unit either way (<=100 docs), and a
+        # single cached ranking lets pool size / section cap be tuned without new calls.
+        ranked = self.backend.rerank(question, docs, len(docs))
+        pool = max(top_n, self.s.rerank_pool) if self.s.section_cap else top_n
+        hits = []
+        for idx, score in ranked[:pool]:
             h = cands[idx]
             h.rerank_score = score
-            out.append(h)
-        return out
+            hits.append(h)
+        return diversify(hits, top_n, self.s.section_cap)
 
     # ---------------------------------------------------------------- generation
 

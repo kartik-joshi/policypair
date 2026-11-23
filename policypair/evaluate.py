@@ -291,6 +291,7 @@ def main(argv=None) -> None:
     ap.add_argument("--retrieval-only", action="store_true")
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--set", default="main", choices=["main", "hard"])
+    ap.add_argument("--tag", default="", help="suffix for result files (keeps experiments apart)")
     a = ap.parse_args(argv)
     be = get_backend(a.backend)
     t0 = time.time()
@@ -302,6 +303,9 @@ def main(argv=None) -> None:
     out = EVAL_DIR / "results"
     out.mkdir(parents=True, exist_ok=True)
     stem = be.name if a.set == "main" else f"{be.name}-{a.set}"
+    if a.tag:
+        stem += f"-{a.tag}"
+    res["summary"]["section_cap"] = load_settings().section_cap
     (out / f"{stem}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     md = to_markdown(res)
     (out / f"{stem}.md").write_text(md, encoding="utf-8")

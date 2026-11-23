@@ -167,3 +167,23 @@ def test_dadm_glossary_chunks_pair_the_same_terms(chunks):
     assert pairs and all(set(v) == {"en", "fr"} for v in pairs.values())
     p = next(v for v in pairs.values() if "automated decision system:" in v["en"])
     assert "Système décisionnel automatisé" in p["fr"]
+
+
+def test_table_rows_carry_column_names_and_resolve_short_same_as():
+    from policypair.ingest import keyed_row
+    hdr = ["Requirement", "Level I", "Level II", "Level III", "Level IV"]
+    row = ["Approval (6.3.14)", "Assistant deputy minister", "Same as level I", "Deputy head", "Treasury Board"]
+    out = keyed_row(hdr, row)
+    assert out == ("Approval (6.3.14) — Level I: Assistant deputy minister; Level II: Assistant deputy "
+                   "minister (Same as level I); Level III: Deputy head; Level IV: Treasury Board")
+    fr = keyed_row(["Exigence", "Niveau I", "Niveau II", "Niveau III", "Niveau IV"],
+                   ["Approbation", "SMA", "Identique au niveau I", "Administrateur général", "Conseil du Trésor"])
+    assert "Niveau II: SMA (Identique au niveau I)" in fr and "Niveau IV: Conseil du Trésor" in fr
+    long = "x" * 300
+    assert "Level II: Same as level I" in keyed_row(hdr, ["R", long, "Same as level I", "a", "b"])
+    assert keyed_row(hdr, ["only", "two"]) is None          # misaligned row -> caller falls back
+
+
+def test_level_iv_approver_is_unambiguous_in_corpus(chunks):
+    for lang, want in (("en", "Level IV: Treasury Board"), ("fr", "Niveau IV: Conseil du Trésor")):
+        assert any(c.doc_id == "dadm" and c.lang == lang and want in c.text for c in chunks)

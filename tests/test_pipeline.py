@@ -70,3 +70,44 @@ def test_offline_answer_only_cites_supplied_evidence(pp):
     supplied = {h.chunk.chunk_id for h in a.hits}
     assert a.cited and all(c.chunk_id in supplied for c in a.cited)
     assert any(c.doc_id == "genai" for c in a.cited)
+
+
+# ---------------------------------------------------------------- evidence diversity
+
+from policypair.ingest import Chunk
+from policypair.pipeline import Hit, diversify, section_key
+
+
+def _hit(doc, anchors=(), clauses=(), n=0):
+    c = Chunk(chunk_id=f"{doc}:en:{n}", pair_id=f"{doc}:{n}", doc_id=doc, lang="en", title="t",
+              heading_path=["h"], section_anchor="", clauses=list(clauses), label="l", url="u",
+              text="x", anchors=list(anchors))
+    return Hit(c.pair_id, c, None, 0.0)
+
+
+def test_section_key_uses_clause_prefix_or_innermost_heading():
+    assert section_key(_hit("dadm", ["cha6", "sec6.3"], ["6.3.10", "6.3.11"]).chunk) == "dadm 6.3"
+    assert section_key(_hit("genai", ["s24"]).chunk) == "genai s24"
+    assert section_key(_hit("genai", ["s07", "s11", "s14"]).chunk) == "genai s14"
+
+
+def test_diversify_caps_a_crowding_section_and_keeps_order():
+    faq = [_hit("genai", ["s24"], n=i) for i in range(4)]
+    qual = _hit("genai", ["s14"], n=10)
+    priv = _hit("genai", ["s09"], n=11)
+    hits = faq + [qual, priv]                       # rerank order: 4 FAQ chunks first
+    out = diversify(hits, k=4, cap=2)
+    assert [h.chunk.chunk_id for h in out] == ["genai:en:0", "genai:en:1", "genai:en:10", "genai:en:11"]
+    assert diversify(hits, k=4, cap=0) == hits[:4]  # cap disabled
+
+
+def test_diversify_backfills_when_too_few_sections():
+    faq = [_hit("genai", ["s24"], n=i) for i in range(5)]
+    out = diversify(faq, k=4, cap=2)
+    assert len(out) == 4 and [h.chunk.chunk_id for h in out] == [f"genai:en:{i}" for i in range(4)]
+
+
+def test_prompts_ask_to_check_premises_in_both_languages():
+    from policypair.backends import SYSTEM_PROMPT
+    assert "assumption" in SYSTEM_PROMPT["en"] and "contradict" in SYSTEM_PROMPT["en"]
+    assert "hypothèse" in SYSTEM_PROMPT["fr"] and "contredisent" in SYSTEM_PROMPT["fr"]

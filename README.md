@@ -38,7 +38,7 @@ The Directive on Privacy Impact Assessment was left out because it was rescinded
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/python -m policypair.ingest                 # HTML -> data/processed/chunks.jsonl
-.venv/bin/python -m pytest                            # 58 tests, no network, no key
+.venv/bin/python -m pytest                            # 64 tests, no network, no key
 .venv/bin/python -m policypair.ask "Who approves a Level IV automated decision system?"
 .venv/bin/python -m policypair.server                 # web UI at http://127.0.0.1:8000
 ```
@@ -106,16 +106,16 @@ a phrase checked on the English side of the pair).
 
 | metric | Cohere overall | Cohere EN | Cohere FR | offline |
 |---|---|---|---|---|
-| retrieval hit@1 | **0.95** | 0.93 | 0.97 | 0.82 |
+| retrieval hit@1 | **0.95** | 0.93 | 0.97 | 0.80 |
 | retrieval hit@6 | **0.98** | 0.97 | 1.00 | 0.95 |
-| MRR | **0.96** | 0.94 | 0.97 | 0.88 |
-| citation hit (≥1 correct section cited) | **0.98** | 0.97 | 1.00 | 0.93 |
-| citation precision | **0.70** | 0.67 | 0.73 | 0.40 |
+| MRR | **0.96** | 0.94 | 0.97 | 0.87 |
+| citation hit (≥1 correct section cited) | **0.98** | 0.97 | 1.00 | 0.92 |
+| citation precision | **0.67** | 0.63 | 0.71 | 0.40 |
 | grounded citations | 1.00 | 1.00 | 1.00 | 1.00 |
-| answer in the question's language | 1.00 | 1.00 | 1.00 | 0.98 |
+| answer in the question's language | 1.00 | 1.00 | 1.00 | 1.00 |
 
-EN/FR agreement over 30 pairs (Cohere): same top-1 provision **0.93** · both answers cite a
-correct section **0.97** · top-3 retrieval overlap 0.77 · cited-provision overlap 0.64 ·
+EN/FR agreement over 30 pairs (Cohere): same top-1 provision **0.97** · both answers cite a
+correct section **0.97** · top-3 retrieval overlap 0.76 · cited-provision overlap 0.67 ·
 cross-lingual answer cosine 0.72.
 
 **What the eval caught.** The first Cohere run exposed an ingestion bug. Each glossary is
@@ -155,10 +155,10 @@ It also scores **key terms** in each language (does the answer contain the fact,
 
 | Cohere, hard set | overall | EN | FR |
 |---|---|---|---|
-| **correct behaviour** | **0.875** | 0.96 | 0.79 |
-| retrieval hit@1 / hit@6 (answerable) | 0.74 / 0.92 | 0.84 / 1.00 | 0.63 / 0.84 |
-| citation hit | 0.89 | 1.00 | 0.79 |
-| key terms present | 0.87 | 0.95 | 0.79 |
+| **correct behaviour** | **0.92** | **1.00** | 0.83 |
+| retrieval hit@1 / hit@6 (answerable) | 0.68 / 0.92 | 0.79 / 1.00 | 0.58 / 0.84 |
+| citation hit | 0.92 | 1.00 | 0.84 |
+| key terms present | 0.92 | 1.00 | 0.84 |
 | refuses when unanswerable | **1.00** | 1.00 | 1.00 |
 | false refusals on answerable | **0.00** | 0.00 | 0.00 |
 
@@ -166,32 +166,47 @@ It also scores **key terms** in each language (does the answer contain the fact,
 |---|---|
 | paraphrase | 0.85 |
 | multi-hop | 0.90 |
-| false premise | 0.75 |
+| false premise | **1.00** (was 0.75) |
 | unanswerable | 1.00 |
 
-The offline baseline drops to 0.31 correct on this set, against 0.98 on the main set.
+The offline baseline drops to 0.27 correct on this set, against 0.92 on the main set.
 
 **Findings, each confirmed by reading the answers:**
 
-1. **French paraphrases are the weak spot.** FR hit@1 is 0.63 against EN 0.84. In two misses,
-   several FAQ chunks from the GenAI guide fill the evidence slots and push out the specific
-   section (e.g. *hallucination* → "Quality"). Candidate fix: limit how many chunks one
-   section can contribute to the evidence.
-2. **False premises are accepted.** For "Level IV only needs the deputy head", the correct
-   Appendix C row is ranked #1 in both languages, yet neither answer says Treasury Board
-   approval is required. This is a prompt issue, not retrieval. Candidate fix: instruct the
-   model to check the question's premises against the excerpts first.
-3. **Model-side refusal works, and a score threshold would not.** All 10 unanswerable
+1. **False premises: fixed, and the cause was the table, not only the prompt.** For "Level
+   IV only needs the deputy head", the correct Appendix C row ranked #1 in both languages,
+   yet neither answer corrected the premise. A premise-check instruction (EN + FR) alone did
+   not fix it; the French answer then repeated the false premise as fact. The real cause:
+   table rows were stored as pipe-separated cells with the header printed once per chunk, so
+   the model miscounted columns. Rows now carry their column names, with short
+   "Same as level I" cells resolved: `Level III: Deputy head; Level IV: Treasury Board`. With
+   both changes, all 8 false-premise answers correct the premise. For example: *"L'hypothèse
+   de votre question est incorrecte. L'approbation d'un système de niveau IV doit être donnée
+   par le Conseil du Trésor, et non par l'administrateur général."*
+2. **Cost of the premise check:** answers cite more supporting context, so citation precision
+   fell (main 0.70 → 0.67, hard 0.66 → 0.56). Answers to neutral questions occasionally gain
+   a needless preamble ("The assumption … is correct"). Correctness did not regress on
+   either set.
+3. **French paraphrases remain the weak spot** (4 of the 6 hard-set failures; FR hit@1 0.58
+   against EN 0.79). Diagnosis by rank position: h07-fr's relevant section is not in the
+   top 40 vector candidates at all, because "coller le dossier d'un client dans ChatGPT"
+   shares no vocabulary with "renseignements personnels". h08-fr and h12-fr are reranked to
+   positions 16 and 10. **Tried and rejected: a per-section evidence cap.** A sweep over
+   cap ∈ {1, 2, 3} × pool ∈ {12, 20, 40} changed nothing at caps 2 and 3. Cap 1 fixed h08-fr
+   but broke h07-en. It ships disabled (`section_cap = 0`). Next candidate: rewrite the
+   question into policy terminology before retrieval.
+4. **Model-side refusal works, and a score threshold would not.** All 10 unanswerable
    questions were declined, with no false refusals. A pre-generation rerank threshold set
    above the highest unanswerable score (0.32) would also have refused 6 of 38 answerable
    questions, 4 of which were answered correctly.
-4. One gold label was widened after review: h07-en cited the GenAI FAQ, which states the
+5. One gold label was widened after review: h07-en cited the GenAI FAQ, which states the
    same personal-information rule. This is documented inline in the question file.
 
 **Caveats:** 108 questions in total is still small (about ±5–7 pts). Key terms are a lexical
 proxy for correctness, not a judgment of the whole answer.
 
-**Spend:** all billed usage so far, including one aborted run, four eval runs, the glossary
-alignment and UI testing, is **$1.06 at list prices**. Re-scoring from cache is free. It
-ran on a free trial key, so nothing was actually charged. The trial key's 10 calls/min limit is handled with `PP_CALLS_PER_MIN=9` and
-retry on HTTP 429.
+**Spend:** all billed usage so far is **$2.35 at list prices**. That covers one aborted run,
+eight full or partial eval runs, the evidence-cap sweep, the glossary alignment and UI
+testing. Re-scoring from cache is free. It ran on a free trial key, so nothing was actually
+charged. The trial key's 10 calls/min limit is handled with `PP_CALLS_PER_MIN=9` and retry
+on HTTP 429.
