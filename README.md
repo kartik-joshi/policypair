@@ -6,8 +6,8 @@ Automated Decision-Making and related Treasury Board instruments in either offic
 language. Every answer cites the exact clause it relies on (e.g. *DADM 6.3.12*) and links to
 that clause in **both** the English and French versions.
 
-> Status: **stage 1**: corpus, ingestion, retrieval and generation, eval harness and tests.
-> UI, deployment and write-up are stage 2.
+> Status: **stage 1** (corpus, ingestion, retrieval and generation, eval, tests) done, plus the
+> **stage 2 UI**. Deployment and write-up are next.
 
 ## Why it's built this way
 
@@ -38,9 +38,30 @@ The Directive on Privacy Impact Assessment was left out because it was rescinded
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/python -m policypair.ingest                 # HTML -> data/processed/chunks.jsonl
-.venv/bin/python -m pytest                            # 39 tests, no network, no key
+.venv/bin/python -m pytest                            # 47 tests, no network, no key
 .venv/bin/python -m policypair.ask "Who approves a Level IV automated decision system?"
+.venv/bin/python -m policypair.server                 # web UI at http://127.0.0.1:8000
 ```
+
+## Web UI
+
+`python -m policypair.server` serves a small FastAPI app and a single page with no build step.
+
+- **Ask in English or French.** The language is auto-detected, or you can force it. The
+  interface itself switches between EN and FR.
+- **Clause-level citations.** Each claim carries `[n]` markers. Clicking one jumps to the
+  source card. Hovering a source highlights the sentences it supports.
+- **Paired sources.** Every source card can show the English and French text of the same
+  provision side by side, with links to both official pages.
+- **Compare EN / FR.** Answers the same question in both official languages and reports
+  which provisions both answers cite and which appear in only one. This makes it obvious when
+  the two language versions would give an analyst different grounds.
+- Labelled as an unofficial prototype, with no Government of Canada branding. Light and
+  dark themes, usable at phone width. All model text is inserted with `textContent`.
+
+API: `GET /api/health`, `GET /api/examples`, `POST /api/ask {question, lang, compare}`,
+`GET /api/usage`. On a trial key, set `PP_CALLS_PER_MIN=9`. Requests are serialised
+server-side, so the UI waits instead of failing.
 
 With a Cohere key, copy `.env.example` to `.env`, set `COHERE_API_KEY`, then:
 
@@ -64,11 +85,13 @@ policypair/
   pipeline.py   pair-aware search -> language swap -> rerank -> Command A with grounded citations
   evaluate.py   hit@k / MRR, citation accuracy, EN/FR agreement, language fidelity
   ask.py        CLI (answer, --estimate, --usage)     fetch.py  re-download the corpus
+  server.py     FastAPI app: /api/ask (+ compare), /api/health, /api/examples; serves static/
+  static/       index.html, app.js, app.css (bilingual UI, no build step)
 eval/
   build_questions.py   30 matched EN/FR question pairs + expected sections (source of truth)
   questions.jsonl      generated eval set (60 questions)
   results/             latest results per backend (.md + .json)
-tests/          ingestion, backends (fake Cohere client), pipeline, eval, secret hygiene
+tests/          ingestion, backends (fake Cohere client), pipeline, eval, API, secret hygiene
 ```
 
 ## Evaluation
@@ -86,12 +109,12 @@ a phrase checked on the English side of the pair).
 | retrieval hit@6 | **0.98** | 0.97 | 1.00 | 0.95 |
 | MRR | **0.96** | 0.94 | 0.97 | 0.88 |
 | citation hit (≥1 correct section cited) | **0.98** | 0.97 | 1.00 | 0.93 |
-| citation precision | **0.69** | 0.67 | 0.70 | 0.40 |
+| citation precision | **0.70** | 0.67 | 0.73 | 0.40 |
 | grounded citations | 1.00 | 1.00 | 1.00 | 1.00 |
 | answer in the question's language | 1.00 | 1.00 | 1.00 | 0.98 |
 
 EN/FR agreement over 30 pairs (Cohere): same top-1 provision **0.93** · both answers cite a
-correct section **0.97** · top-3 retrieval overlap 0.77 · cited-provision overlap 0.62 ·
+correct section **0.97** · top-3 retrieval overlap 0.77 · cited-provision overlap 0.64 ·
 cross-lingual answer cosine 0.72.
 
 **What the eval caught.** The first Cohere run exposed an ingestion bug. Each glossary is
@@ -104,6 +127,10 @@ alignment against the glossaries' own parenthetical cross-terms (73/73 agree). W
 alignment, entries are left unpaired rather than mispaired. Effect: hit@6 0.967 → 0.983,
 both-correct 0.93 → 0.97, top-3 retrieval overlap 0.67 → 0.77.
 
+Building the UI caught a second issue. Appendix table chunks were labelled with only their
+first row, so the Level IV approval answer was cited as "(Ensuring human involvement)".
+Labels now name every row a chunk covers. Citation precision rose from 0.685 to 0.699 (FR 0.70 → 0.73).
+
 **Remaining misses:** p16-en (the "five key elements" answer is a bare list of headings, and
 rerank prefers the longer explanatory sections). p15 (definition of an automated decision
 system) is cited correctly but not ranked first.
@@ -111,7 +138,7 @@ system) is cited correctly but not ranked first.
 **Caveats:** the questions use the policies' own vocabulary, and 60 questions is small
 (±~5 pts). Paraphrased and adversarial questions are planned for stage 2.
 
-**Spend:** all billed usage so far, including one aborted run, two full eval runs and the
-glossary alignment, is **$0.65 at list prices**. It ran on a free trial key, so nothing was
+**Spend:** all billed usage so far, including one aborted run, three eval runs, the glossary
+alignment and UI testing, is **$0.76 at list prices**. It ran on a free trial key, so nothing was
 actually charged. The trial key's 10 calls/min limit is handled with `PP_CALLS_PER_MIN=9` and
 retry on HTTP 429.

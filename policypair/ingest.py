@@ -288,9 +288,12 @@ def _label(src: dict, lang: str, blocks: list[Block], idxs: list[int], clauses: 
     titles = [p[1] for p in path]
     base = f"{short} — {titles[-1]}" if titles else short
     if src["kind"] == "tbs" and (blocks[idxs[0]].path[0][0] or "").startswith("app"):
-        # Appendices are split into several chunks: name the first row/term covered.
-        first = re.split(r" \| |: ", blocks[idxs[0]].text, maxsplit=1)[0]
-        base += f" ({first[:60]})"
+        # Appendices are split into several chunks: name EVERY row/term covered, so a
+        # citation never points at the wrong row (e.g. approval vs human involvement).
+        names = [re.split(r" \| |: ", blocks[i].text, maxsplit=1)[0].strip() for i in idxs]
+        names = [n if len(n) <= 60 else n[:57] + "…" for n in names]
+        shown = "; ".join(names[:4]) + (f"; +{len(names) - 4}" if len(names) > 4 else "")
+        base += f" ({shown})"
     return base
 
 

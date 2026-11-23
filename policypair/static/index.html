@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PolicyPair</title>
+  <meta name="description" content="Bilingual (English/French) assistant over Government of Canada policy instruments, with clause-level citations.">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">EN<span>|</span>FR</span>
+        <div>
+          <h1>PolicyPair</h1>
+          <p class="tag" data-i18n="tagline">Bilingual answers from Treasury Board policy, cited to the clause.</p>
+        </div>
+      </div>
+      <button id="ui-lang" class="ghost" type="button" aria-label="Changer la langue de l’interface en français">Français</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="notice" data-i18n="notice">Unofficial prototype. Not a Government of Canada service. Answers are generated from public policy text and may be wrong; always confirm against the linked source.</p>
+
+    <form id="ask" class="ask" autocomplete="off">
+      <label for="q" class="sr" data-i18n="ask_label">Your question</label>
+      <textarea id="q" name="q" rows="3" maxlength="500" required
+        data-i18n-placeholder="placeholder"
+        placeholder="e.g. Who must approve a Level IV automated decision system?"></textarea>
+      <div class="controls">
+        <div class="seg" role="radiogroup" aria-label="Answer language" data-i18n-aria="answer_lang">
+          <label><input type="radio" name="lang" value="auto" checked><span data-i18n="auto">Auto</span></label>
+          <label><input type="radio" name="lang" value="en"><span>EN</span></label>
+          <label><input type="radio" name="lang" value="fr"><span>FR</span></label>
+        </div>
+        <label class="check"><input type="checkbox" id="compare"><span data-i18n="compare">Compare EN / FR answers</span></label>
+        <button id="go" class="primary" type="submit"><span data-i18n="ask">Ask</span></button>
+      </div>
+      <div id="examples" class="examples" aria-label="Example questions"></div>
+    </form>
+
+    <section id="status" class="status" aria-live="polite"></section>
+    <section id="results" aria-live="polite"></section>
+  </main>
+
+  <footer class="wrap foot">
+    <p id="meta"></p>
+    <p id="licence"></p>
+  </footer>
+
+  <template id="tpl-answer">
+    <article class="answer">
+      <header class="answer-head"><span class="pill lang"></span><h2></h2><span class="pill cached" hidden></span></header>
+      <p class="answer-text"></p>
+      <h3 class="src-h"></h3>
+      <ol class="sources"></ol>
+    </article>
+  </template>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

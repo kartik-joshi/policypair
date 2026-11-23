@@ -15,7 +15,7 @@
    "recall@pool": 1.0,
    "mrr": 0.958,
    "citation_hit": 0.983,
-   "citation_prec": 0.685,
+   "citation_prec": 0.699,
    "grounded": 1.0,
    "lang_ok": 1.0,
    "n": 60
@@ -39,7 +39,7 @@
    "recall@pool": 1.0,
    "mrr": 0.973,
    "citation_hit": 1.0,
-   "citation_prec": 0.698,
+   "citation_prec": 0.726,
    "grounded": 1.0,
    "lang_ok": 1.0,
    "n": 30
@@ -47,12 +47,12 @@
   "agreement": {
    "same_top1": 0.933,
    "retrieval_jaccard": 0.773,
-   "citation_jaccard": 0.619,
+   "citation_jaccard": 0.636,
    "both_correct": 0.967,
-   "answer_cosine": 0.72
+   "answer_cosine": 0.723
   },
   "n_pairs": 30,
-  "seconds": 574.3
+  "seconds": 140.6
  },
  "rows": [
   {
@@ -259,7 +259,7 @@
     "DADM 6.3.7–6.3.9",
     "DADM 6.3.1–6.3.3",
     "ADM Scope Guide — Ensuring compliance of modified systems",
-    "DADM — Appendix A - Definitions (administrative decision)",
+    "DADM — Appendix A - Definitions (administrative decision; algorithmic impact assessment; automated decision system)",
     "GenAI Guide — Does the Directive on Automated Decision-Making apply?"
    ],
    "retrieved_pairs": [
@@ -289,7 +289,7 @@
     "DADM 6.3.7–6.3.9",
     "DADM 6.3.1–6.3.3",
     "ADM Scope Guide — Ensuring compliance of modified systems",
-    "DADM — Appendix A - Definitions (administrative decision)",
+    "DADM — Appendix A - Definitions (administrative decision; algorithmic impact assessment; automated decision system)",
     "GenAI Guide — Does the Directive on Automated Decision-Making apply?"
    ],
    "cited_pairs": [
@@ -314,7 +314,7 @@
     "DPDA 6.1.1–6.1.3",
     "DPDA 6.3.7–6.3.9",
     "DPDA 6.3.1–6.3.3",
-    "DPDA — Annexe A – Définitions (Décision administrative)",
+    "DPDA — Annexe A – Définitions (Décision administrative; Évaluation de l’incidence algorithmique; Système décisionnel automatisé)",
     "Guide portée DPDA — Assurer la conformité des systèmes modifiés",
     "Guide IA générative — La Directive sur la prise de décisions automatisée s’applique-t-elle?"
    ],
@@ -339,7 +339,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
-   "answer": "Avant la mise en production d'un système décisionnel automatisé, il faut réaliser une évaluation de l'incidence algorithmique, en approuver les résultats définitifs et les publier dans un format accessible sur le Portail du gouvernement ouvert (voir Directive sur la prise de décisions automatisée, 6.1.1).\n\nIl faut aussi consulter les personnes possédant l'expertise requise pour examiner le système décisionnel automatisé, l'évaluation de l'incidence algorithmique et les documents à l'appui, et publier l'examen complet ou un résumé en langage clair (voir Directive sur la prise de décisions automatisée, 6.3.7).",
+   "answer": "Réaliser une évaluation de l’incidence algorithmique, en approuver les résultats définitifs et les publier dans un format accessible sur le Portail du gouvernement ouvert avant la production de tout système décisionnel automatisé (Directive sur la prise de décisions automatisée, 6.1.1).\n\nAppliquer les exigences appropriées qui sont décrites à l’annexe C en fonction des résultats de l’évaluation de l’incidence algorithmique (Directive sur la prise de décisions automatisée, 6.1.2).\n\nConsulter les personnes possédant l’expertise requise pour examiner le système décisionnel automatisé, l’évaluation de l’incidence algorithmique et les documents à l’appui, et publier l’examen complet ou un résumé en langage clair avant la mise en production du système décisionnel automatisé, conformément à l’annexe C (Directive sur la prise de décisions automatisée, 6.3.7).",
    "cited": [
     "DPDA 6.1.1–6.1.3",
     "DPDA 6.3.7–6.3.9"
@@ -470,10 +470,10 @@
    "type": "procedural",
    "retrieved": [
     "DADM 6.2.6",
-    "DADM — Appendix A - Definitions (human rights)",
+    "DADM — Appendix A - Definitions (human rights; production; proprietary)",
     "ADM Scope Guide — Introduction",
     "DADM 4.1–4.2",
-    "DADM — Appendix A - Definitions (administrative decision)",
+    "DADM — Appendix A - Definitions (administrative decision; algorithmic impact assessment; automated decision system)",
     "DADM 6.3.1–6.3.3"
    ],
    "retrieved_pairs": [
@@ -497,7 +497,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
-   "answer": "The Directive on Automated Decision-Making states that if a department uses a proprietary licence for an automated decision system, it must retain the right to access, test and monitor the automated decision system, including all released versions of proprietary software components, in case it is necessary for a specific audit, investigation, inspection, examination, enforcement action, or judicial proceeding, subject to safeguards against unauthorized disclosure.\n\nAs part of this access, the department must also retain the right to authorize external parties to review, test, monitor, and audit these components as necessary.",
+   "answer": "The department must retain the right to access, test and monitor the automated decision system, including all released versions of proprietary software components. This includes the right to authorise external parties to review, test, monitor, and audit these components as necessary.\n\nDirective on Automated Decision-Making, 6.2.6.1-6.2.6.2",
    "cited": [
     "DADM 6.2.6"
    ],
@@ -517,9 +517,9 @@
    "retrieved": [
     "DPDA 6.2.6",
     "Guide portée DPDA — Introduction",
-    "DPDA — Annexe A – Définitions (Décision administrative)",
+    "DPDA — Annexe A – Définitions (Décision administrative; Évaluation de l’incidence algorithmique; Système décisionnel automatisé)",
     "Guide portée DPDA — Objet de la directive",
-    "DPDA — Annexe A – Définitions (Droits de la personne)",
+    "DPDA — Annexe A – Définitions (Droits de la personne; En production; Propriétaire)",
     "DPDA 4.1–4.2"
    ],
    "retrieved_pairs": [
@@ -543,7 +543,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
-   "answer": "Si un ministère utilise une licence propriétaire pour un système décisionnel automatisé, il doit se réserver un droit d’accès à ce dernier, de même qu’à toutes les versions publiées des composants logiciels exclusifs, qui lui permette d’effectuer des essais et un suivi, si de telles mesures s’avèrent nécessaires à des fins d’audit, d’enquête, d’inspection, d’examen, d’application de la loi ou de procédure judiciaire, sous réserve de garanties contre une divulgation non autorisée (Directive sur la prise de décisions automatisée, 6.2.6.1).\n\nCe droit d’accès doit également permettre au ministère responsable du système décisionnel automatisé d’autoriser des tiers à examiner les composants, à les mettre à l’essai et à en faire le suivi, au besoin (Directive sur la prise de décisions automatisée, 6.2.6.2).",
+   "answer": "La Directive sur la prise de décisions automatisée stipule que si une licence exclusive est utilisée, le ministère responsable du système décisionnel automatisé doit se réserver un droit d’accès à ce dernier, de même qu’à toutes les versions publiées des composants logiciels exclusifs, qui lui permette d’effectuer des essais et un suivi, si de telles mesures s’avèrent nécessaires à des fins d’audit, d’enquête, d’inspection, d’examen, d’application de la loi ou de procédure judiciaire, sous réserve de garanties contre une divulgation non autorisée (6.2.6.1). Ce droit d’accès doit également permettre au ministère responsable du système décisionnel automatisé d’autoriser des tiers à examiner les composants, à les mettre à l’essai et à en faire le suivi, au besoin (6.2.6.2).",
    "cited": [
     "DPDA 6.2.6"
    ],
@@ -566,7 +566,7 @@
     "ADM Scope Guide — Ensuring compliance",
     "DADM 6.1.1–6.1.3",
     "DADM 6.3.7–6.3.9",
-    "DADM — Appendix A - Definitions (human rights)"
+    "DADM — Appendix A - Definitions (human rights; production; proprietary)"
    ],
    "retrieved_pairs": [
     "dadm:6.3.1-6.3.3",
@@ -589,7 +589,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
-   "answer": "The data, information, and underlying model must be tested for accuracy, unintended biases and all factors that may unintentionally or unfairly impact the outcomes or violate human rights and freedoms (Directive on Automated Decision-Making, 6.3.1).\n\nDepartments should also test the functionality, efficacy, security and validity of the system, as well as the mitigation measures that address risks identified from early AIAs, privacy impact assessments, security assessments, GBA Plus and so on (Guide on the Scope of the Directive on Automated Decision-Making, Ensuring compliance).",
+   "answer": "The following must be tested before an automated decision system is put into production:\n- Data\n- Information\n- Underlying model\n- Functionality\n- Efficacy\n- Security\n- Validity\n- Mitigation measures\n\nDirective on Automated Decision-Making, 6.3.1",
    "cited": [
     "DADM 6.3.1–6.3.3",
     "ADM Scope Guide — Ensuring compliance"
@@ -659,7 +659,7 @@
    "retrieved": [
     "DADM 6.3.1–6.3.3",
     "DADM 6.3.4–6.3.6",
-    "DADM — Appendix A - Definitions (human rights)",
+    "DADM — Appendix A - Definitions (human rights; production; proprietary)",
     "DADM 6.2.7",
     "DADM 6.2.6",
     "ADM Scope Guide — Purpose of the directive"
@@ -688,7 +688,7 @@
    "answer": "The testing and monitoring of automated decision systems must be consistent with the following laws when assessing human rights:\n- Canadian Charter of Rights and Freedoms\n- Canadian Human Rights Act\n- United Nations Declaration on the Rights of Indigenous Peoples Act\n\nDirective on Automated Decision-Making, 6.3.3",
    "cited": [
     "DADM 6.3.1–6.3.3",
-    "DADM — Appendix A - Definitions (human rights)"
+    "DADM — Appendix A - Definitions (human rights; production; proprietary)"
    ],
    "cited_pairs": [
     "dadm:6.3.1-6.3.3",
@@ -706,7 +706,7 @@
    "type": "factoid",
    "retrieved": [
     "DPDA 6.3.1–6.3.3",
-    "DPDA — Annexe A – Définitions (Droits de la personne)",
+    "DPDA — Annexe A – Définitions (Droits de la personne; En production; Propriétaire)",
     "DPDA 6.3.4–6.3.6",
     "DPDA 6.2.7",
     "DPDA 6.5.1–6.5.2",
@@ -736,7 +736,7 @@
    "answer": "La mise à l’essai et la surveillance des systèmes décisionnels automatisés doivent être conformes aux lois suivantes lorsqu’elles évaluent les droits de la personne :\n- Charte canadienne des droits et libertés\n- Loi canadienne sur les droits de la personne\n- Loi sur la Déclaration des Nations Unies sur les droits des peuples autochtones\n- Politique sur les services et le numérique\n- Loi sur la protection des renseignements personnels\n- Directive sur les services et le numérique\n- Directive sur les pratiques relatives à la protection de la vie privée\n- Directive sur la gestion de la sécurité",
    "cited": [
     "DPDA 6.3.1–6.3.3",
-    "DPDA — Annexe A – Définitions (Droits de la personne)",
+    "DPDA — Annexe A – Définitions (Droits de la personne; En production; Propriétaire)",
     "DPDA 6.3.4–6.3.6"
    ],
    "cited_pairs": [
@@ -854,7 +854,7 @@
    "type": "factoid",
    "retrieved": [
     "DADM 8.3",
-    "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13))",
+    "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13); Approval for the system to operate (section 6.3.14))",
     "DADM 6.3.14",
     "DADM 1.1–1.3",
     "DADM — 6. Requirements",
@@ -881,9 +881,9 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
-   "answer": "The Treasury Board must approve a Level IV automated decision system before it can operate. (DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13)) — Directive on Automated Decision-Making)",
+   "answer": "The Treasury Board must approve a Level IV automated decision system before it can operate. (DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13); Approval for the system to operate (section 6.3.14)) — Directive on Automated Decision-Making)",
    "cited": [
-    "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13))"
+    "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13); Approval for the system to operate (section 6.3.14))"
    ],
    "cited_pairs": [
     "dadm:appC.p83"
@@ -899,7 +899,7 @@
    "lang": "fr",
    "type": "factoid",
    "retrieved": [
-    "DPDA — Annexe C – Exigences par niveau d’incidence (Participation humaine (section 6.3.13))",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Participation humaine (section 6.3.13); Approbation de l’exploitation du système (section 6.3.14))",
     "DPDA 8.3",
     "DPDA 6.3.14",
     "DPDA — Annexe C – Exigences par niveau d’incidence (Explication (section 6.2.3))",
@@ -927,17 +927,19 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
-   "answer": "Le Conseil du Trésor doit approuver un système décisionnel automatisé de niveau IV avant qu’il puisse être utilisé.\n\nL'article 6.3.14 de la Directive sur la prise de décisions automatisée stipule que le niveau d'approbation approprié doit être obtenu avant de produire un système décisionnel automatisé, comme prescrit à l'annexe C. L'annexe C indique que l'approbation de l'exploitation du système de niveau IV doit être donnée par le Conseil du Trésor.",
+   "answer": "Le Conseil du Trésor doit approuver un système décisionnel automatisé de niveau IV avant qu’il puisse être utilisé (section 6.3.14 et annexe C).",
    "cited": [
-    "DPDA — Annexe C – Exigences par niveau d’incidence (Participation humaine (section 6.3.13))",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Participation humaine (section 6.3.13); Approbation de l’exploitation du système (section 6.3.14))",
+    "DPDA 8.3",
     "DPDA 6.3.14"
    ],
    "cited_pairs": [
     "dadm:appC.p83",
+    "dadm:8.3",
     "dadm:6.3.14"
    ],
    "citation_hit": 1,
-   "citation_prec": 0.5,
+   "citation_prec": 0.6666666666666666,
    "grounded": 1,
    "lang_ok": 1
   },
@@ -948,7 +950,7 @@
    "type": "comparative",
    "retrieved": [
     "DADM — Appendix C - Impact Level Requirements (Peer review (section 6.3.7))",
-    "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13))",
+    "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13); Approval for the system to operate (section 6.3.14))",
     "DADM — Appendix C - Impact Level Requirements (Explanation (section 6.2.3))",
     "DADM — Appendix C - Impact Level Requirements (Notice (sections 6.2.1–6.2.2))",
     "DADM — Appendix C - Impact Level Requirements (Training (section 6.3.9))",
@@ -975,7 +977,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
-   "answer": "Level II systems must consult at least one qualified expert, while Level IV systems must consult at least two qualified experts.\n\nBoth levels must publish the complete review or a plain language summary on a Government of Canada website.\n\nDirective on Automated Decision-Making, Appendix C - Impact Level Requirements (Peer review (section 6.3.7))",
+   "answer": "Level II systems must consult at least one qualified expert and publish the complete review or a plain language summary on a Government of Canada website. Level IV systems must consult at least two qualified experts and publish the complete review or a plain language summary on a Government of Canada website.\n\nDirective on Automated Decision-Making, Appendix C",
    "cited": [
     "DADM — Appendix C - Impact Level Requirements (Peer review (section 6.3.7))"
    ],
@@ -995,7 +997,7 @@
    "retrieved": [
     "DPDA — Annexe C – Exigences par niveau d’incidence (Examen par les pairs (section 6.3.7))",
     "DPDA — Annexe C – Exigences par niveau d’incidence (Explication (section 6.2.3))",
-    "DPDA — Annexe C – Exigences par niveau d’incidence (Participation humaine (section 6.3.13))",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Participation humaine (section 6.3.13); Approbation de l’exploitation du système (section 6.3.14))",
     "DPDA — Annexe C – Exigences par niveau d’incidence (Formation (section 6.3.9))",
     "DPDA — Annexe C – Exigences par niveau d’incidence (Avis (sections 6.2.1-6.2.2))",
     "DPDA — Annexe C – Exigences par niveau d’incidence (Analyse comparative entre les sexes plus (section 6.3.8))"
@@ -1021,7 +1023,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
-   "answer": "Les exigences d’examen par les pairs diffèrent entre les systèmes de niveau d’incidence II et de niveau IV comme suit :\n\n- **Niveau II** : consulter au moins l’un ou l’une des spécialistes ci-après et publier l’examen complet, ou un résumé de ce dernier, en langage clair sur un site Web du gouvernement du Canada : spécialistes d’une institution gouvernementale fédérale, provinciale, territoriale ou municipale; membres d’une faculté d’un établissement postsecondaire; membres de l’équipe de recherche d’une organisation non gouvernementale pertinente; prestataire de services sous contrat ayant une spécialisation pertinente; comité consultatif des données et d’automatisation désigné par le Secrétariat du Conseil du Trésor du Canada.\n- **Niveau IV** : consulter au moins deux des spécialistes ci-après et publier l’examen complet, ou un résumé de ce dernier, en langage clair sur un site Web du gouvernement du Canada : spécialistes du Conseil national de la recherche du Canada, de Statistique Canada, du Centre de la sécurité des télécommunications Canada ou de Services partagés Canada; membres d’une faculté d’un établissement postsecondaire; membres de l’équipe de recherche d’une organisation non gouvernementale pertinente; prestataire de services sous contrat ayant une spécialisation pertinente; comité consultatif des données et d’automatisation désigné par le Secrétariat du Conseil du Trésor du Canada.\n\n(Directive sur la prise de décisions automatisée, section 6.3.7)",
+   "answer": "Les exigences d’examen par les pairs diffèrent entre les systèmes de niveau d’incidence II et de niveau IV comme suit :\n\n- **Niveau II** : consulter au moins l’un ou l’une des spécialistes et publier l’examen complet, ou un résumé de ce dernier, en langage clair sur un site Web du gouvernement du Canada.\n- **Niveau IV** : consulter au moins deux des spécialistes et publier l’examen complet, ou un résumé de ce dernier, en langage clair sur un site Web du gouvernement du Canada.\n\nDirective sur la prise de décisions automatisée, 6.3.7.",
    "cited": [
     "DPDA — Annexe C – Exigences par niveau d’incidence (Examen par les pairs (section 6.3.7))"
    ],
@@ -1039,7 +1041,7 @@
    "lang": "en",
    "type": "factoid",
    "retrieved": [
-    "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13))",
+    "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13); Approval for the system to operate (section 6.3.14))",
     "ADM Scope Guide — Use within an administrative decision-making process",
     "ADM Scope Guide — How to know if a system is an automated decision system",
     "DADM — Appendix C - Impact Level Requirements (Explanation (section 6.2.3))",
@@ -1069,7 +1071,7 @@
    "recall@pool": 1,
    "answer": "No, at Impact Level III, the final decision must be made by a human. Decisions cannot be made without having clearly defined human involvement during the decision-making process. Humans review the decisions or recommendations made by the system for accuracy and appropriateness. Humans are to be involved in ongoing quality assurance and can intervene in the making of decisions and assessments made by the system. (Directive on Automated Decision-Making, 6.3.13)",
    "cited": [
-    "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13))"
+    "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13); Approval for the system to operate (section 6.3.14))"
    ],
    "cited_pairs": [
     "dadm:appC.p83"
@@ -1085,7 +1087,7 @@
    "lang": "fr",
    "type": "factoid",
    "retrieved": [
-    "DPDA — Annexe C – Exigences par niveau d’incidence (Participation humaine (section 6.3.13))",
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Participation humaine (section 6.3.13); Approbation de l’exploitation du système (section 6.3.14))",
     "DPDA — Annexe B – Niveaux de l’évaluation de l’incidence (III)",
     "Guide portée DPDA — Utilisation dans le cadre d’un processus décisionnel administratif",
     "DPDA — Annexe C – Exigences par niveau d’incidence (Explication (section 6.2.3))",
@@ -1113,9 +1115,9 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
-   "answer": "Non, au niveau d'incidence III, la décision finale doit être prise par le personnel. Les décisions ne peuvent être prises sans une participation clairement définie du personnel au cours du processus décisionnel. Le personnel examine les décisions ou les recommandations générées par le système pour vérifier qu’elles sont exactes et appropriées. Il doit prendre part à l’assurance qualité et peut intervenir dans le processus de décision et d’évaluation du système.",
+   "answer": "Non, au niveau d'incidence III, la décision finale doit être prise par le personnel. Les décisions ne peuvent être prises sans une participation clairement définie du personnel au cours du processus décisionnel. Le personnel examine les décisions ou les recommandations générées par le système pour vérifier qu’elles sont exactes et appropriées. (Directive sur la prise de décisions automatisée, 6.3.13).",
    "cited": [
-    "DPDA — Annexe C – Exigences par niveau d’incidence (Participation humaine (section 6.3.13))"
+    "DPDA — Annexe C – Exigences par niveau d’incidence (Participation humaine (section 6.3.13); Approbation de l’exploitation du système (section 6.3.14))"
    ],
    "cited_pairs": [
     "dadm:appC.p83"
@@ -1135,7 +1137,7 @@
     "DADM 6.2.1–6.2.5",
     "DADM — Appendix C - Impact Level Requirements (Explanation (section 6.2.3))",
     "DADM — Appendix C - Impact Level Requirements (Notice (sections 6.2.1–6.2.2))",
-    "DADM — Appendix A - Definitions (human rights)",
+    "DADM — Appendix A - Definitions (human rights; production; proprietary)",
     "DADM 4.1–4.2"
    ],
    "retrieved_pairs": [
@@ -1159,7 +1161,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
-   "answer": "Clients must be informed of recourse options to challenge the administrative decision. These options must be timely, effective, and easy to access. Where appropriate, explanations must also inform clients of relevant recourse options.\n\nDADM 6.4.1 — Directive on Automated Decision-Making",
+   "answer": "Clients must be told about recourse options to challenge a decision made with an automated decision system. These options must be timely, effective, and easy to access (DADM 6.4.1.1 — Directive on Automated Decision-Making).",
    "cited": [
     "DADM 6.4.1",
     "DADM — Appendix C - Impact Level Requirements (Explanation (section 6.2.3))"
@@ -1182,7 +1184,7 @@
     "DPDA 6.4.1",
     "DPDA — Annexe C – Exigences par niveau d’incidence (Explication (section 6.2.3))",
     "DPDA 6.2.1–6.2.5",
-    "DPDA — Annexe A – Définitions (Droits de la personne)",
+    "DPDA — Annexe A – Définitions (Droits de la personne; En production; Propriétaire)",
     "Guide portée DPDA — Utilisation dans le cadre d’un processus décisionnel administratif",
     "DPDA 6.3.4–6.3.6"
    ],
@@ -1207,12 +1209,12 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
-   "answer": "La Directive sur la prise de décisions automatisée exige que les clients soient informés des mécanismes de recours dont ils disposent pour contester une décision administrative (6.4.1). Ces mécanismes doivent être rapides, efficaces et faciles d'accès (6.4.1.1).\n\nLes clients doivent également recevoir une explication détaillée de la façon dont la décision a été prise et la raison pour laquelle elle l'a été (6.2.3). Cette explication doit être rédigée dans un langage clair et comprendre des renseignements sur les points suivants :\n- Le rôle du système dans le processus de décision ;\n- Les données d'entrée, leur source et leur méthode de collecte ;\n- Les critères utilisés pour l'évaluation des données d'entrée et des opérations visant leur traitement ;\n- Les résultats de tout examen ou audit ;\n- Le résultat produit par le système décisionnel automatisé et toute information nécessaire pour l'interpréter dans le contexte de la décision administrative ;\n- Les principaux facteurs à l'origine d'une décision.",
+   "answer": "La Directive sur la prise de décisions automatisée stipule qu'il faut informer la clientèle des mécanismes de recours dont elle dispose pour contester la décision administrative (6.4.1). Il faut veiller à ce que les mécanismes de recours soient rapides, efficaces et faciles d’accès (6.4.1.1).",
    "cited": [
     "DPDA 6.4.1",
     "DPDA — Annexe C – Exigences par niveau d’incidence (Explication (section 6.2.3))",
     "DPDA 6.2.1–6.2.5",
-    "DPDA — Annexe A – Définitions (Droits de la personne)",
+    "DPDA — Annexe A – Définitions (Droits de la personne; En production; Propriétaire)",
     "Guide portée DPDA — Utilisation dans le cadre d’un processus décisionnel administratif",
     "DPDA 6.3.4–6.3.6"
    ],
@@ -1381,7 +1383,7 @@
     "DPDA 6.1.1–6.1.3",
     "DPDA 6.5.1–6.5.2",
     "Guide IA générative — La Directive sur la prise de décisions automatisée s’applique-t-elle?",
-    "DPDA — Annexe A – Définitions (Décision administrative)",
+    "DPDA — Annexe A – Définitions (Décision administrative; Évaluation de l’incidence algorithmique; Système décisionnel automatisé)",
     "DPDA 6.3.7–6.3.9"
    ],
    "retrieved_pairs": [
@@ -1407,17 +1409,13 @@
    "recall@pool": 1,
    "answer": "Non, les agents du Parlement ne sont pas tenus de publier les renseignements liés à l’évaluation de l’incidence algorithmique (6.1.1) ou aux rapports sur le Portail gouvernemental ouvert (6.5.1 et 6.5.2).",
    "cited": [
-    "DPDA 8.3",
-    "DPDA 6.1.1–6.1.3",
-    "DPDA 6.5.1–6.5.2"
+    "DPDA 8.3"
    ],
    "cited_pairs": [
-    "dadm:8.3",
-    "dadm:6.1.1-6.1.3",
-    "dadm:6.5.1-6.5.2"
+    "dadm:8.3"
    ],
    "citation_hit": 1,
-   "citation_prec": 0.3333333333333333,
+   "citation_prec": 1.0,
    "grounded": 1,
    "lang_ok": 1
   },
@@ -1430,7 +1428,7 @@
     "ADM Scope Guide — Use within an administrative decision-making process",
     "ADM Scope Guide — Introduction",
     "DADM 4.1–4.2",
-    "DADM — Appendix A - Definitions (administrative decision)",
+    "DADM — Appendix A - Definitions (administrative decision; algorithmic impact assessment; automated decision system)",
     "ADM Scope Guide — How to know if a system is an automated decision system",
     "ADM Scope Guide — The directive applies to more than just artificial intelligence systems"
    ],
@@ -1460,7 +1458,7 @@
     "ADM Scope Guide — Use within an administrative decision-making process",
     "ADM Scope Guide — Introduction",
     "DADM 4.1–4.2",
-    "DADM — Appendix A - Definitions (administrative decision)",
+    "DADM — Appendix A - Definitions (administrative decision; algorithmic impact assessment; automated decision system)",
     "ADM Scope Guide — How to know if a system is an automated decision system",
     "ADM Scope Guide — The directive applies to more than just artificial intelligence systems"
    ],
@@ -1487,7 +1485,7 @@
     "DPDA 4.1–4.2",
     "Guide portée DPDA — Introduction",
     "Guide portée DPDA — Comment savoir si un système est un système décisionnel automatisé",
-    "DPDA — Annexe A – Définitions (Décision administrative)",
+    "DPDA — Annexe A – Définitions (Décision administrative; Évaluation de l’incidence algorithmique; Système décisionnel automatisé)",
     "DPDA 5.1–5.2"
    ],
    "retrieved_pairs": [
@@ -1517,7 +1515,7 @@
     "DPDA 4.1–4.2",
     "Guide portée DPDA — Introduction",
     "Guide portée DPDA — Comment savoir si un système est un système décisionnel automatisé",
-    "DPDA — Annexe A – Définitions (Décision administrative)",
+    "DPDA — Annexe A – Définitions (Décision administrative; Évaluation de l’incidence algorithmique; Système décisionnel automatisé)",
     "DPDA 5.1–5.2"
    ],
    "cited_pairs": [
@@ -1930,7 +1928,7 @@
    "type": "scenario",
    "retrieved": [
     "ADM Scope Guide — Deployment of systems in scope of the directive",
-    "DADM — Appendix A - Definitions (human rights)",
+    "DADM — Appendix A - Definitions (human rights; production; proprietary)",
     "DADM — Appendix A - Definitions (test environment)",
     "ADM Scope Guide — Deployment of systems outside the scope of the directive",
     "GenAI Guide — Frequently asked questions",
@@ -1957,14 +1955,14 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
-   "answer": "Yes, a pilot or beta test whose outputs affect real clients is considered to be in production.\n\nDirective on Automated Decision-Making, Appendix A defines production as when an automated decision system is in use and has impacts on real clients. This can include when it is in beta or user testing and producing outputs that impact clients.\n\nGuide on the Scope of the Directive on Automated Decision-Making, 0 also states that systems are considered in production when they are in use and have impacts on real clients. This can include when they are deployed in a production environment at a smaller scale, such as in a pilot (including beta testing and client experience testing) where outputs contribute to decisions that impact some clients.",
+   "answer": "Yes, a pilot or beta test whose outputs affect real clients is considered to be in production.\n\nADM Scope Guide — Deployment of systems in scope of the directive — Guide on the Scope of the Directive on Automated Decision-Making, Five key elements of the scope > Use in a production environment:\n> Systems are considered in production when they are in use and have impacts on real clients, such as when they are: [...] deployed in a production environment at a smaller scale, such as in a pilot (including beta testing and client experience testing) where outputs contribute to decisions that impact some clients.\n\nDADM — Appendix A - Definitions (human rights; production; proprietary) — Directive on Automated Decision-Making, Appendix A - Definitions:\n> production: An automated decision system is in production when it is in use and has impacts on real clients. This can include when it is in beta or user testing and producing outputs that impact clients.",
    "cited": [
-    "DADM — Appendix A - Definitions (human rights)",
-    "ADM Scope Guide — Deployment of systems in scope of the directive"
+    "ADM Scope Guide — Deployment of systems in scope of the directive",
+    "DADM — Appendix A - Definitions (human rights; production; proprietary)"
    ],
    "cited_pairs": [
-    "dadm:appA.p70",
-    "adm-scope:s19.p78"
+    "adm-scope:s19.p78",
+    "dadm:appA.p70"
    ],
    "citation_hit": 1,
    "citation_prec": 1.0,
@@ -1978,7 +1976,7 @@
    "type": "scenario",
    "retrieved": [
     "Guide portée DPDA — Déploiement des systèmes visés par la directive",
-    "DPDA — Annexe A – Définitions (Droits de la personne)",
+    "DPDA — Annexe A – Définitions (Droits de la personne; En production; Propriétaire)",
     "DPDA — Annexe A – Définitions (Environnement d’essai)",
     "Guide portée DPDA — Déploiement des systèmes qui ne relèvent pas de la directive",
     "DPDA 6.3.1–6.3.3",
@@ -2005,10 +2003,10 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
-   "answer": "Oui, un projet pilote ou un essai bêta dont les résultats touchent de vrais clients est considéré comme étant en production.\n\nGuide portée DPDA — Déploiement des systèmes visés par la directive — Guide sur la portée de la Directive sur la prise de décisions automatisée:\n> Les systèmes sont en production quand ils sont utilisés et ont une incidence sur la clientèle réelle par exemple, lorsqu’ils sont : déployés dans un environnement de production à plus petite échelle, comme dans un projet pilote (y compris les essais bêta et les essais relatifs à l’expérience client), où les résultats sont utilisés pour prendre des décisions ayant une incidence sur certains clients.\n\nDPDA — Annexe A – Définitions (Droits de la personne) — Directive sur la prise de décisions automatisée:\n> En production: Se dit d’un système décisionnel automatisé qui est utilisé et qui a une incidence sur la clientèle réelle. Il peut s’agir d’un système en version bêta ou d’un système testé par les personnes qui l’utilisent, qui produit des résultats ayant une incidence sur la clientèle.",
+   "answer": "Oui, un projet pilote ou un essai bêta dont les résultats touchent de vrais clients est considéré comme étant en production.\n\nGuide portée DPDA — Déploiement des systèmes visés par la directive — Guide sur la portée de la Directive sur la prise de décisions automatisée:\n> Les systèmes sont en production quand ils sont utilisés et ont une incidence sur la clientèle réelle par exemple, lorsqu’ils sont : déployés dans un environnement de production à plus petite échelle, comme dans un projet pilote (y compris les essais bêta et les essais relatifs à l’expérience client), où les résultats sont utilisés pour prendre des décisions ayant une incidence sur certains clients.\n\nDPDA — Annexe A – Définitions (Droits de la personne; En production; Propriétaire) — Directive sur la prise de décisions automatisée:\n> En production: Se dit d’un système décisionnel automatisé qui est utilisé et qui a une incidence sur la clientèle réelle. Il peut s’agir d’un système en version bêta ou d’un système testé par les personnes qui l’utilisent, qui produit des résultats ayant une incidence sur la clientèle.",
    "cited": [
     "Guide portée DPDA — Déploiement des systèmes visés par la directive",
-    "DPDA — Annexe A – Définitions (Droits de la personne)"
+    "DPDA — Annexe A – Définitions (Droits de la personne; En production; Propriétaire)"
    ],
    "cited_pairs": [
     "adm-scope:s19.p78",
@@ -2818,7 +2816,7 @@
    "type": "procedural",
    "retrieved": [
     "PPP 4.2.4–4.2.9",
-    "PPP — Appendix A: Definitions (Privacy Commissioner (commissaire à la protection de la vie )",
+    "PPP — Appendix A: Definitions (Privacy Commissioner (commissaire à la protection de la v…; privacy impact assessment (évaluation des facteurs relati…; privacy implementation notice (avis de mise en œuvre de l…)",
     "PPP — Appendix A: Definitions (Info Source (Info Source))",
     "DADM 8.3",
     "GenAI Guide — Privacy considerations",
@@ -2845,7 +2843,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
-   "answer": "Heads of government institutions or their delegates are responsible for ensuring that privacy impact assessments are developed, maintained and their summaries published, as per PPP 4.2.8 — Policy on Privacy Protection.",
+   "answer": "Heads of government institutions or their delegates are responsible for ensuring that privacy impact assessments are developed, maintained and their summaries published. (PPP 4.2.8)",
    "cited": [
     "PPP 4.2.4–4.2.9"
    ],
@@ -2864,11 +2862,11 @@
    "type": "procedural",
    "retrieved": [
     "PPVP 4.2.4–4.2.9",
-    "PPVP — Annexe A. Définitions (commissaire à la protection de la vie privée (Privacy Commis)",
+    "PPVP — Annexe A. Définitions (commissaire à la protection de la vie privée (Privacy Com…; évaluation des facteurs relatifs à la vie privée (privacy…; avis de mise en œuvre sur la protection des renseignement…)",
     "PPVP — Annexe A. Définitions (Info Source (Info Source))",
     "Guide IA générative — Considérations relatives à la protection de la vie privée",
     "PPVP 5.2.4–5.2.9",
-    "PPVP — Annexe A. Définitions (évaluation des facteurs relatifs à la vie privée multi-insti)"
+    "PPVP — Annexe A. Définitions (évaluation des facteurs relatifs à la vie privée multi-in…; nouvel usage compatible (new consistent use); fins non administratives (non-administrative purpose); renseignements personnels (personal information))"
    ],
    "retrieved_pairs": [
     "ppp:4.2.4-4.2.9",
@@ -2891,7 +2889,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
-   "answer": "Le responsable d'une institution ou son délégué est chargé de veiller à ce que les évaluations des facteurs relatifs à la vie privée soient élaborées et que leurs résumés soient publiés.\n\nPolitique sur la protection de la vie privée, 4.2.8",
+   "answer": "Le responsable d'une institution ou son délégué est chargé de veiller à la réalisation, la mise à jour et la publication des résumés des évaluations des facteurs relatifs à la vie privée, notamment les évaluations des facteurs relatifs à la vie privée multi-institutionnelles (PPVP 4.2.8).",
    "cited": [
     "PPVP 4.2.4–4.2.9"
    ],
@@ -3023,7 +3021,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 0.3333333333333333,
    "both_correct": 1,
-   "answer_cosine": 0.7315
+   "answer_cosine": 0.7633
   },
   {
    "pair": "p04",
@@ -3039,7 +3037,7 @@
    "retrieval_jaccard": 0.5,
    "citation_jaccard": 1.0,
    "both_correct": 1,
-   "answer_cosine": 0.7657
+   "answer_cosine": 0.7153
   },
   {
    "pair": "p06",
@@ -3047,7 +3045,7 @@
    "retrieval_jaccard": 0.5,
    "citation_jaccard": 0.3333333333333333,
    "both_correct": 1,
-   "answer_cosine": 0.6305
+   "answer_cosine": 0.6826
   },
   {
    "pair": "p07",
@@ -3069,9 +3067,9 @@
    "pair": "p09",
    "same_top1": 0,
    "retrieval_jaccard": 1.0,
-   "citation_jaccard": 0.5,
+   "citation_jaccard": 0.3333333333333333,
    "both_correct": 1,
-   "answer_cosine": 0.7648
+   "answer_cosine": 0.7312
   },
   {
    "pair": "p10",
@@ -3079,7 +3077,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 1.0,
    "both_correct": 1,
-   "answer_cosine": 0.7015
+   "answer_cosine": 0.701
   },
   {
    "pair": "p11",
@@ -3087,7 +3085,7 @@
    "retrieval_jaccard": 0.5,
    "citation_jaccard": 1.0,
    "both_correct": 1,
-   "answer_cosine": 0.7079
+   "answer_cosine": 0.7497
   },
   {
    "pair": "p12",
@@ -3095,7 +3093,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 0.3333333333333333,
    "both_correct": 1,
-   "answer_cosine": 0.6709
+   "answer_cosine": 0.7205
   },
   {
    "pair": "p13",
@@ -3109,7 +3107,7 @@
    "pair": "p14",
    "same_top1": 1,
    "retrieval_jaccard": 1.0,
-   "citation_jaccard": 0.3333333333333333,
+   "citation_jaccard": 1.0,
    "both_correct": 1,
    "answer_cosine": 0.728
   },
@@ -3159,7 +3157,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 1.0,
    "both_correct": 1,
-   "answer_cosine": 0.7908
+   "answer_cosine": 0.7911
   },
   {
    "pair": "p21",
@@ -3231,7 +3229,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 1.0,
    "both_correct": 1,
-   "answer_cosine": 0.6386
+   "answer_cosine": 0.6338
   },
   {
    "pair": "p30",

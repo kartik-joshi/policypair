@@ -10,7 +10,7 @@ Models: {'embed': 'embed-v4.0', 'rerank': 'rerank-v3.5', 'chat': 'command-a-03-2
 | recall@pool | 1.0 | 1.0 | 1.0 |
 | mrr | 0.958 | 0.942 | 0.973 |
 | citation_hit | 0.983 | 0.967 | 1.0 |
-| citation_prec | 0.685 | 0.673 | 0.698 |
+| citation_prec | 0.699 | 0.673 | 0.726 |
 | grounded | 1.0 | 1.0 | 1.0 |
 | lang_ok | 1.0 | 1.0 | 1.0 |
 
@@ -18,8 +18,8 @@ Models: {'embed': 'embed-v4.0', 'rerank': 'rerank-v3.5', 'chat': 'command-a-03-2
 
 - same_top1: 0.933
 - retrieval_jaccard: 0.773
-- citation_jaccard: 0.619
+- citation_jaccard: 0.636
 - both_correct: 0.967
-- answer_cosine: 0.72
+- answer_cosine: 0.723
 
 **Retrieval misses (1):** p16-en
