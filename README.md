@@ -6,8 +6,8 @@ Automated Decision-Making and related Treasury Board instruments in either offic
 language. Every answer cites the exact clause it relies on (e.g. *DADM 6.3.12*) and links to
 that clause in **both** the English and French versions.
 
-> Status: **stage 1** (corpus, ingestion, retrieval and generation, eval, tests) done, plus the
-> **stage 2 UI**. Deployment and write-up are next.
+> Status: **stage 1** (corpus, ingestion, retrieval and generation, eval, tests) is done, plus
+> the **stage 2 UI** and a **deployable container** ([DEPLOY.md](DEPLOY.md)). The write-up is next.
 
 ## Why it's built this way
 
@@ -38,7 +38,7 @@ The Directive on Privacy Impact Assessment was left out because it was rescinded
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/python -m policypair.ingest                 # HTML -> data/processed/chunks.jsonl
-.venv/bin/python -m pytest                            # 67 tests, no network, no key
+.venv/bin/python -m pytest                            # 77 tests, no network, no key
 .venv/bin/python -m policypair.ask "Who approves a Level IV automated decision system?"
 .venv/bin/python -m policypair.server                 # web UI at http://127.0.0.1:8000
 ```
@@ -59,8 +59,17 @@ python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 - Labelled as an unofficial prototype, with no Government of Canada branding. Light and
   dark themes, usable at phone width. All model text is inserted with `textContent`.
 
-API: `GET /api/health`, `GET /api/examples`, `POST /api/ask {question, lang, compare}`,
-`GET /api/usage`. On a trial key, set `PP_CALLS_PER_MIN=9`. Requests are serialised
+API: `GET /api/health`, `GET /api/examples`, `POST /api/ask {question, lang, compare}`, and
+`GET /api/usage` (hidden unless `PP_EXPOSE_USAGE=1`).
+
+## Deployment
+
+`docker build -t policypair .` produces a non-root container with a prebuilt embedding
+index, so cold starts make no embed calls. The Cohere key is injected at runtime. Public-demo
+guards: per-IP rate limit, a daily budget on billed answers, optional HTTP Basic auth, a
+strict CSP and other security headers, and logs that never contain question text. See
+[DEPLOY.md](DEPLOY.md) for Cloud Run (Montréal) and Azure Container Apps (Canada Central),
+configuration, spend caps and data-residency notes. On a trial key, set `PP_CALLS_PER_MIN=9`. Requests are serialised
 server-side, so the UI waits instead of failing.
 
 With a Cohere key, copy `.env.example` to `.env`, set `COHERE_API_KEY`, then:
@@ -86,6 +95,8 @@ policypair/
   evaluate.py   hit@k / MRR, citation accuracy, EN/FR agreement, language fidelity
   ask.py        CLI (answer, --estimate, --usage)     fetch.py  re-download the corpus
   server.py     FastAPI app: /api/ask (+ compare), /api/health, /api/examples; serves static/
+  guard.py      rate limit, daily budget, optional Basic auth, security headers
+  index.py      prebuilt embedding index (data/index/embeddings.npz) for fast cold starts
   static/       index.html, app.js, app.css (bilingual UI, no build step)
 eval/
   build_questions.py   30 matched EN/FR question pairs + expected sections (source of truth)

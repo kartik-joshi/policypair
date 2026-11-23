@@ -1,0 +1,15 @@
+# never in the image
+.env
+.env.*
+.git
+.venv
+.claude
+**/__pycache__
+.pytest_cache
+data/cache
+data/raw
+eval/results
+eval/build_*.py
+tests
+*.md
+!README.md

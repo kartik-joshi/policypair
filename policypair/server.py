@@ -12,11 +12,13 @@ Endpoints
 """
 from __future__ import annotations
 
+import logging
 import os
 import threading
+import time
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -25,11 +27,20 @@ from . import __version__, usage
 from .backends import get_backend
 from .config import EVAL_DIR, settings as load_settings
 from .evaluate import load_questions
+from .guard import BasicAuth, DailyBudget, RateLimiter, SecurityHeaders, client_ip, too_many
 from .ingest import Chunk, load_chunks, load_sources
 from .pipeline import Answer, PolicyPair, detect_lang
 
 STATIC = Path(__file__).parent / "static"
 MAX_QUESTION = 500
+log = logging.getLogger("policypair")
+
+
+def _env_int(name: str, default: int) -> int:
+    try:
+        return int(os.getenv(name, default))
+    except ValueError:
+        return default
 
 
 class AskRequest(BaseModel):
@@ -67,15 +78,25 @@ def answer_view(a: Answer, pp: PolicyPair) -> dict:
     }
 
 
-def create_app(backend=None, chunks: list[Chunk] | None = None) -> FastAPI:
+def create_app(backend=None, chunks: list[Chunk] | None = None, *, limiter: RateLimiter | None = None,
+               budget: DailyBudget | None = None) -> FastAPI:
     s = load_settings()
     be = backend or get_backend(os.getenv("PP_BACKEND", "auto"), s)
     chunks = chunks or load_chunks()
     pp = PolicyPair(chunks, be, s)
     lock = threading.Lock()          # one generation at a time keeps us under rate limits
     sources = load_sources()
+    limiter = limiter or RateLimiter(_env_int("PP_RATE_PER_MIN", 8))
+    budget = budget or DailyBudget(_env_int("PP_DAILY_BUDGET", 200))
+    trust_proxy = os.getenv("PP_TRUST_PROXY", "0") == "1"
+    expose_usage = os.getenv("PP_EXPOSE_USAGE", "0") == "1"
 
-    app = FastAPI(title="PolicyPair", version=__version__)
+    app = FastAPI(title="PolicyPair", version=__version__, docs_url=None, redoc_url=None,
+                  openapi_url=None)
+    app.add_middleware(SecurityHeaders)
+    user, pw = os.getenv("PP_DEMO_USER"), os.getenv("PP_DEMO_PASSWORD")
+    if user and pw:
+        app.add_middleware(BasicAuth, user=user, password=pw)
 
     @app.get("/api/health")
     def health():
@@ -83,7 +104,7 @@ def create_app(backend=None, chunks: list[Chunk] | None = None) -> FastAPI:
                   if be.name == "cohere" else {"embed": "offline", "rerank": "offline",
                                                "chat": "extractive"})
         return {"ok": True, "backend": be.name, "models": models,
-                "chunks": len(chunks), "pairs": len(pp.pairs),
+                "chunks": len(chunks), "pairs": len(pp.pairs), "index": pp.index_source,
                 "documents": [{"doc_id": d["doc_id"], "title": d["title"], "url": d["url"]}
                               for d in sources["documents"]],
                 "licence": sources["licence"], "version": __version__}
@@ -100,10 +121,17 @@ def create_app(backend=None, chunks: list[Chunk] | None = None) -> FastAPI:
         return out
 
     @app.post("/api/ask")
-    def ask(req: AskRequest):
+    def ask(req: AskRequest, request: Request):
         q = req.question.strip()
         if len(q) < 3:
             raise HTTPException(422, "question too short")
+        ok, retry = limiter.allow(client_ip(request, trust_proxy))
+        if not ok:
+            return too_many(retry, "Too many questions from this address; please wait a minute.")
+        if not budget.available():
+            return too_many(3600, "This demo has reached its daily question budget; "
+                                  "please try again tomorrow.")
+        t0 = time.monotonic()
         lang = detect_lang(q) if req.lang == "auto" else req.lang
         langs = [lang, "fr" if lang == "en" else "en"] if req.compare else [lang]
         try:
@@ -114,6 +142,12 @@ def create_app(backend=None, chunks: list[Chunk] | None = None) -> FastAPI:
             if status == 429:
                 raise HTTPException(429, "Rate limit reached on the model API; try again in a minute.")
             raise HTTPException(502, f"Model backend error: {type(e).__name__}")
+        billed = sum(1 for a in answers.values() if not a.cached)
+        if billed:
+            budget.spend(billed)
+        # Log metadata only, never the question text (it may contain personal information).
+        log.info("ask lang=%s compare=%s billed=%d sources=%s ms=%d", lang, req.compare, billed,
+                 [len(a.cited) for a in answers.values()], (time.monotonic() - t0) * 1000)
         views = {L: answer_view(a, pp) for L, a in answers.items()}
         out = {"question": q, "detected_lang": lang, "answers": views}
         if req.compare:
@@ -125,9 +159,11 @@ def create_app(backend=None, chunks: list[Chunk] | None = None) -> FastAPI:
 
     @app.get("/api/usage")
     def usage_summary():
-        return usage.summarize(s)
+        if not expose_usage:
+            raise HTTPException(404, "Not Found")
+        return {**usage.summarize(s), "budget": budget.status()}
 
-    @app.get("/")
+    @app.api_route("/", methods=["GET", "HEAD"])
     def index():
         return FileResponse(STATIC / "index.html")
 
@@ -137,8 +173,10 @@ def create_app(backend=None, chunks: list[Chunk] | None = None) -> FastAPI:
 
 def main() -> None:
     import uvicorn
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     port = int(os.getenv("PORT", "8000"))
-    uvicorn.run(create_app(), host=os.getenv("HOST", "127.0.0.1"), port=port)
+    uvicorn.run(create_app(), host=os.getenv("HOST", "127.0.0.1"), port=port,
+                proxy_headers=os.getenv("PP_TRUST_PROXY", "0") == "1", forwarded_allow_ips="*")
 
 
 if __name__ == "__main__":

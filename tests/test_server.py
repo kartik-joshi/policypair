@@ -7,7 +7,8 @@ from policypair.server import create_app
 
 @pytest.fixture(scope="module")
 def client(chunks):
-    return TestClient(create_app(backend=OfflineBackend(), chunks=chunks))
+    from policypair.guard import RateLimiter
+    return TestClient(create_app(backend=OfflineBackend(), chunks=chunks, limiter=RateLimiter(0)))
 
 
 def test_health_and_examples(client):

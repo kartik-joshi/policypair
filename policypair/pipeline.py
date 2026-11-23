@@ -104,7 +104,13 @@ class PolicyPair:
         self.pairs: dict[str, dict[str, Chunk]] = {}
         for c in chunks:
             self.pairs.setdefault(c.pair_id, {})[c.lang] = c
-        self.matrix = backend.embed([c.embed_text for c in chunks], "search_document")
+        self.matrix = None
+        if backend.name == "cohere":                 # prebuilt index: no embed calls at startup
+            from .index import load_index
+            self.matrix = load_index(chunks, settings.embed_model)
+        self.index_source = "prebuilt" if self.matrix is not None else "embedded"
+        if self.matrix is None:
+            self.matrix = backend.embed([c.embed_text for c in chunks], "search_document")
 
     # ---------------------------------------------------------------- retrieval
 
