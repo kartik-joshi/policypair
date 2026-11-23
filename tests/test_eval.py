@@ -69,3 +69,46 @@ def test_run_offline_smoke(chunks):
 
 def test_jaccard():
     assert _jacc([], []) == 1.0 and _jacc(["a"], ["b"]) == 0.0 and _jacc(["a", "b"], ["a"]) == 0.5
+
+
+# ---------------------------------------------------------------- hard set scoring
+
+import pytest
+
+from policypair.config import EVAL_DIR
+from policypair.evaluate import is_abstention, key_terms_ok
+
+
+@pytest.mark.parametrize("text,n,want", [
+    ("The provided excerpts do not specify a per diem rate.", 2, True),
+    ("Les extraits fournis ne précisent pas l’indemnité quotidienne.", 1, True),
+    ("Aucune information sur ce sujet ne figure dans les extraits.", 1, True),
+    ("Treasury Board must approve a Level IV system.", 1, False),
+    ("Le Conseil du Trésor doit approuver le système.", 2, False),
+    ("Anything at all.", 0, True),                      # nothing cited = abstained
+    ("I'm sorry, I couldn't find any information about meal per diems.", 2, True),
+    ("Je n'ai pas trouvé d'information sur l'échelle salariale.", 2, True),
+    ("Je suis désolé, je ne peux pas répondre à votre question.", 2, True),
+])
+def test_abstention_detection(text, n, want):
+    assert is_abstention(text, n) is want
+
+
+def test_key_terms_and_of_ors():
+    groups = [["human"], ["deputy head", "administrateur général"]]
+    assert key_terms_ok("A human makes the final decision; the Deputy Head approves.", groups)
+    assert not key_terms_ok("A human makes the final decision.", groups)
+    assert key_terms_ok("Les sociétés d’État sont visées.", [["société d'État", "sociétés d'État"]])
+    assert key_terms_ok("anything", []) is None
+
+
+def test_hard_set_shape_and_gold(chunks):
+    qs = load_questions(EVAL_DIR / "hard_questions.jsonl")
+    assert len(qs) == 48 and Counter(q["lang"] for q in qs) == {"en": 24, "fr": 24}
+    types = Counter(q["type"] for q in qs if q["lang"] == "en")
+    assert types == {"paraphrase": 10, "multihop": 5, "unanswerable": 5, "false_premise": 4}
+    gold = Gold(chunks)
+    for q in qs:
+        assert q["answerable"] == bool(q["expected"]), q["id"]
+        assert q["answerable"] == bool(q["must_mention"]) or q["type"] == "unanswerable"
+        assert not gold.unresolved([Spec.parse(s) for s in q["expected"]]), q["id"]

@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import statistics
 import time
 import unicodedata
@@ -83,6 +84,33 @@ class Gold:
                                             for c in self.chunks)]
 
 
+_ABSTAIN = re.compile("|".join([
+    # EN
+    r"\b(?:do|does|did) not (?:contain|provide|include|address|mention|specify|say|cover|state|answer|discuss)",
+    r"\bno (?:information|mention|details?|reference)\b", r"\bnot (?:covered|addressed|mentioned|specified|provided|stated)\b",
+    r"\bcannot (?:answer|determine|find)\b", r"\bunable to (?:answer|determine|find)\b",
+    r"\b(?:could not|couldn't|did not|didn't) find (?:any )?(?:relevant )?information\b",
+    # FR
+    r"\bne (?:contiennent|contient|fournissent|fournit|précisent|précise|mentionnent|mentionne|traitent|traite|"
+    r"répondent|répond|abordent|aborde|indiquent|indique|permettent|permet|donnent|donne)\s+pas\b",
+    r"\baucune? (?:information|renseignement|mention|précision|donnée)", r"\bpas (?:précisé|mentionné|indiqué|abordé)",
+    r"\bn'ai pas trouvé\b", r"\bne (?:peux|puis) pas répondre\b",
+]), re.I)
+
+
+def is_abstention(text: str, n_cited: int) -> bool:
+    """The answer declines: nothing cited, or an explicit 'the excerpts don't cover this'."""
+    return n_cited == 0 or bool(_ABSTAIN.search(_norm(text)))
+
+
+def key_terms_ok(text: str, groups: list[list[str]]) -> bool | None:
+    """Every group needs at least one alternative present (AND of ORs). None if no groups."""
+    if not groups:
+        return None
+    t = _norm(text)
+    return all(any(_norm(alt) in t for alt in g) for g in groups)
+
+
 def load_questions(path: Path = EVAL_DIR / "questions.jsonl") -> list[dict]:
     return [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
 
@@ -103,6 +131,7 @@ def run(backend, questions: list[dict] | None = None, chunks: list[Chunk] | None
     rows = []
     for qi, q in enumerate(questions):
         specs = [Spec.parse(x) for x in q["expected"]]
+        answerable = q.get("answerable", True)
         cands = pp.search(q["question"], q["lang"])
         recall_pool = any(gold.is_relevant(specs, h.chunk) for h in cands)
         if with_answers:
@@ -112,32 +141,43 @@ def run(backend, questions: list[dict] | None = None, chunks: list[Chunk] | None
             ans, hits = None, pp.retrieve(q["question"], q["lang"])
         rel = [gold.is_relevant(specs, h.chunk) for h in hits]
         first = next((i for i, r in enumerate(rel) if r), None)
+        R = (lambda v: v) if answerable else (lambda v: None)   # retrieval metrics: answerable only
         row = {
             "id": q["id"], "pair": q["pair"], "lang": q["lang"], "type": q["type"],
+            "answerable": answerable,
             "retrieved": [h.chunk.label for h in hits],
             "retrieved_pairs": [h.pair_id for h in hits],
             "matched_lang": [h.matched_lang for h in hits],
-            "hit@1": int(first == 0), "hit@3": int(first is not None and first < 3),
-            "hit@k": int(first is not None), "rr": 0.0 if first is None else 1.0 / (first + 1),
-            "recall@pool": int(recall_pool),
+            "top_rerank": round(hits[0].rerank_score, 4) if hits else 0.0,
+            "hit@1": R(int(first == 0)), "hit@3": R(int(first is not None and first < 3)),
+            "hit@k": R(int(first is not None)), "rr": R(0.0 if first is None else 1.0 / (first + 1)),
+            "recall@pool": R(int(recall_pool)),
         }
         if ans is not None:
             supplied = {h.chunk.chunk_id for h in hits}
             cited = ans.cited
             good = [gold.is_relevant(specs, c) for c in cited]
+            abstained = is_abstention(ans.text, len(cited))
+            kt = key_terms_ok(ans.text, q.get("must_mention", []))
+            cit_hit = int(any(good))
             row.update({
                 "answer": ans.text,
                 "cited": [c.label for c in cited],
                 "cited_pairs": [c.pair_id for c in cited],
-                "citation_hit": int(any(good)),
-                "citation_prec": (sum(good) / len(good)) if cited else 0.0,
+                "citation_hit": R(cit_hit),
+                "citation_prec": R((sum(good) / len(good)) if cited else 0.0),
                 "grounded": int(all(c.chunk_id in supplied for c in cited)),
                 "lang_ok": int(detect_lang(ans.text) == q["lang"]),
+                "abstained": int(abstained),
+                "key_terms": None if kt is None else int(kt),
+                # the behaviour we want: grounded correct answer, or a refusal when out of scope
+                "correct": int(abstained) if not answerable
+                else int(bool(cit_hit) and kt is not False and not (abstained and not cit_hit)),
             })
         rows.append(row)
         if progress:
             print(f"  [{qi + 1:2d}/{len(questions)}] {q['id']} hit@k={row['hit@k']}"
-                  + (f" cite={row['citation_hit']}" if ans else ""), flush=True)
+                  + (f" correct={row['correct']}" if ans else ""), flush=True)
 
     # ------------------------------------------------------------ pair agreement
     by_pair: dict[str, dict] = {}
@@ -154,7 +194,8 @@ def run(backend, questions: list[dict] | None = None, chunks: list[Chunk] | None
              "retrieval_jaccard": _jacc(en["retrieved_pairs"][:3], fr["retrieved_pairs"][:3])}
         if with_answers:
             a["citation_jaccard"] = _jacc(en["cited_pairs"], fr["cited_pairs"])
-            a["both_correct"] = int(en["citation_hit"] and fr["citation_hit"])
+            a["both_correct"] = int(en["correct"] and fr["correct"])
+            a["same_behaviour"] = int(en["abstained"] == fr["abstained"])
             sem_inputs.append((pid, en["answer"], fr["answer"]))
         agree.append(a)
     if with_answers and getattr(backend, "cross_lingual", False) and sem_inputs:
@@ -168,10 +209,26 @@ def run(backend, questions: list[dict] | None = None, chunks: list[Chunk] | None
         out = {k: _mean([r[k] for r in rs]) for k in ("hit@1", "hit@3", "hit@k", "rr", "recall@pool")}
         out["mrr"] = out.pop("rr")
         if with_answers:
-            for k in ("citation_hit", "citation_prec", "grounded", "lang_ok"):
+            for k in ("citation_hit", "citation_prec", "grounded", "lang_ok", "key_terms", "correct"):
                 out[k] = _mean([r[k] for r in rs])
+            ans_rows = [r for r in rs if r["answerable"]]
+            una_rows = [r for r in rs if not r["answerable"]]
+            if una_rows:
+                out["abstain_when_unanswerable"] = _mean([r["abstained"] for r in una_rows])
+                out["false_abstain"] = _mean([int(r["abstained"] and not r["citation_hit"]) for r in ans_rows])
         out["n"] = len(rs)
         return out
+
+    by_type = {}
+    if with_answers:
+        for t in sorted({r["type"] for r in rows}):
+            rs = [r for r in rows if r["type"] == t]
+            by_type[t] = {"n": len(rs), "correct": _mean([r["correct"] for r in rs]),
+                          "hit@k": _mean([r["hit@k"] for r in rs]),
+                          "key_terms": _mean([r["key_terms"] for r in rs]),
+                          "abstained": _mean([r["abstained"] for r in rs])}
+    tops = {"answerable": sorted(r["top_rerank"] for r in rows if r["answerable"]),
+            "unanswerable": sorted(r["top_rerank"] for r in rows if not r["answerable"])}
 
     summary = {
         "backend": backend.name, "models": _models(backend, s),
@@ -179,8 +236,11 @@ def run(backend, questions: list[dict] | None = None, chunks: list[Chunk] | None
         "overall": agg(), "en": agg("en"), "fr": agg("fr"),
         "agreement": {k: _mean([a.get(k) for a in agree])
                       for k in ("same_top1", "retrieval_jaccard", "citation_jaccard",
-                                "both_correct", "answer_cosine")},
+                                "both_correct", "same_behaviour", "answer_cosine")},
         "n_pairs": len(agree),
+        "by_type": by_type,
+        "top_rerank": {k: {"min": min(v), "median": statistics.median(v), "max": max(v)} if v else None
+                       for k, v in tops.items()},
     }
     return {"summary": summary, "rows": rows, "pairs": agree}
 
@@ -198,17 +258,27 @@ def _models(backend, s) -> dict:
 
 def to_markdown(res: dict) -> str:
     s = res["summary"]
-    L = [f"# PolicyPair eval — backend `{s['backend']}`", "",
+    L = [f"# PolicyPair eval — backend `{s['backend']}`, set `{s.get('set', 'main')}`", "",
          f"Models: {s['models']}  ·  evidence k={s['k']}  ·  candidate pool={s['pool']}", "",
          "| metric | overall | EN | FR |", "|---|---|---|---|"]
     for k in s["overall"]:
-        if k == "n":
+        if k == "n" or s["overall"][k] is None:
             continue
         L.append(f"| {k} | {s['overall'][k]} | {s['en'][k]} | {s['fr'][k]} |")
     L += ["", f"**EN/FR agreement** over {s['n_pairs']} pairs:", ""]
     for k, v in s["agreement"].items():
         L.append(f"- {k}: {v if v is not None else 'n/a'}")
-    misses = [r for r in res["rows"] if not r["hit@k"]]
+    if s.get("by_type"):
+        L += ["", "| type | n | correct | hit@k | key terms | abstained |", "|---|---|---|---|---|---|"]
+        for t, v in s["by_type"].items():
+            L.append(f"| {t} | {v['n']} | {v['correct']} | {v['hit@k']} | {v['key_terms']} | {v['abstained']} |")
+    if s.get("top_rerank", {}).get("unanswerable"):
+        L += ["", "Top rerank score — answerable: " + json.dumps(s["top_rerank"]["answerable"])
+              + " · unanswerable: " + json.dumps(s["top_rerank"]["unanswerable"])]
+    wrong = [r for r in res["rows"] if r.get("correct") == 0]
+    if wrong:
+        L += ["", f"**Incorrect behaviour ({len(wrong)}):** " + ", ".join(r["id"] for r in wrong)]
+    misses = [r for r in res["rows"] if r["hit@k"] == 0]
     if misses:
         L += ["", f"**Retrieval misses ({len(misses)}):** " + ", ".join(r["id"] for r in misses)]
     return "\n".join(L) + "\n"
@@ -220,16 +290,21 @@ def main(argv=None) -> None:
     ap.add_argument("--backend", default="auto", choices=["auto", "offline", "cohere"])
     ap.add_argument("--retrieval-only", action="store_true")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--set", default="main", choices=["main", "hard"])
     a = ap.parse_args(argv)
     be = get_backend(a.backend)
     t0 = time.time()
-    res = run(be, with_answers=not a.retrieval_only, progress=not a.quiet)
+    qfile = EVAL_DIR / ("questions.jsonl" if a.set == "main" else "hard_questions.jsonl")
+    res = run(be, questions=load_questions(qfile), with_answers=not a.retrieval_only,
+              progress=not a.quiet)
+    res["summary"]["set"] = a.set
     res["summary"]["seconds"] = round(time.time() - t0, 1)
     out = EVAL_DIR / "results"
     out.mkdir(parents=True, exist_ok=True)
-    (out / f"{be.name}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    stem = be.name if a.set == "main" else f"{be.name}-{a.set}"
+    (out / f"{stem}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     md = to_markdown(res)
-    (out / f"{be.name}.md").write_text(md, encoding="utf-8")
+    (out / f"{stem}.md").write_text(md, encoding="utf-8")
     print(md)
     if be.name == "cohere":
         from . import usage

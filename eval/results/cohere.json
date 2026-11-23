@@ -18,6 +18,8 @@
    "citation_prec": 0.699,
    "grounded": 1.0,
    "lang_ok": 1.0,
+   "key_terms": null,
+   "correct": 0.983,
    "n": 60
   },
   "en": {
@@ -30,6 +32,8 @@
    "citation_prec": 0.673,
    "grounded": 1.0,
    "lang_ok": 1.0,
+   "key_terms": null,
+   "correct": 0.967,
    "n": 30
   },
   "fr": {
@@ -42,6 +46,8 @@
    "citation_prec": 0.726,
    "grounded": 1.0,
    "lang_ok": 1.0,
+   "key_terms": null,
+   "correct": 1.0,
    "n": 30
   },
   "agreement": {
@@ -49,10 +55,57 @@
    "retrieval_jaccard": 0.773,
    "citation_jaccard": 0.636,
    "both_correct": 0.967,
+   "same_behaviour": 1.0,
    "answer_cosine": 0.723
   },
   "n_pairs": 30,
-  "seconds": 140.6
+  "by_type": {
+   "comparative": {
+    "n": 4,
+    "correct": 1.0,
+    "hit@k": 1.0,
+    "key_terms": null,
+    "abstained": 0.0
+   },
+   "definition": {
+    "n": 2,
+    "correct": 1.0,
+    "hit@k": 1.0,
+    "key_terms": null,
+    "abstained": 0.0
+   },
+   "factoid": {
+    "n": 20,
+    "correct": 0.95,
+    "hit@k": 0.95,
+    "key_terms": null,
+    "abstained": 0.0
+   },
+   "procedural": {
+    "n": 24,
+    "correct": 1.0,
+    "hit@k": 1.0,
+    "key_terms": null,
+    "abstained": 0.0
+   },
+   "scenario": {
+    "n": 10,
+    "correct": 1.0,
+    "hit@k": 1.0,
+    "key_terms": null,
+    "abstained": 0.0
+   }
+  },
+  "top_rerank": {
+   "answerable": {
+    "min": 0.6639,
+    "median": 0.92085,
+    "max": 0.9604
+   },
+   "unanswerable": null
+  },
+  "set": "main",
+  "seconds": 0.1
  },
  "rows": [
   {
@@ -60,6 +113,7 @@
    "pair": "p01",
    "lang": "en",
    "type": "factoid",
+   "answerable": true,
    "retrieved": [
     "DADM 1.1–1.3",
     "ADM Scope Guide — Introduction",
@@ -84,6 +138,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.9433,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -99,13 +154,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p01-fr",
    "pair": "p01",
    "lang": "fr",
    "type": "factoid",
+   "answerable": true,
    "retrieved": [
     "DPDA 1.1–1.3",
     "Guide portée DPDA — Introduction",
@@ -130,6 +189,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.9401,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -155,13 +215,17 @@
    "citation_hit": 1,
    "citation_prec": 0.16666666666666666,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p02-en",
    "pair": "p02",
    "lang": "en",
    "type": "factoid",
+   "answerable": true,
    "retrieved": [
     "DADM 1.1–1.3",
     "ADM Scope Guide — Ensuring compliance of modified systems",
@@ -186,6 +250,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.9479,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -201,13 +266,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p02-fr",
    "pair": "p02",
    "lang": "fr",
    "type": "factoid",
+   "answerable": true,
    "retrieved": [
     "DPDA 1.1–1.3",
     "Guide portée DPDA — Développé après le 1er avril 2020",
@@ -232,6 +301,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.9497,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -247,13 +317,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p03-en",
    "pair": "p03",
    "lang": "en",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "DADM 6.1.1–6.1.3",
     "DADM 6.3.7–6.3.9",
@@ -278,6 +352,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.9351,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -303,13 +378,17 @@
    "citation_hit": 1,
    "citation_prec": 0.16666666666666666,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p03-fr",
    "pair": "p03",
    "lang": "fr",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "DPDA 6.1.1–6.1.3",
     "DPDA 6.3.7–6.3.9",
@@ -334,6 +413,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.9457,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -351,13 +431,17 @@
    "citation_hit": 1,
    "citation_prec": 0.5,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p04-en",
    "pair": "p04",
    "lang": "en",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "DADM 6.2.1–6.2.5",
     "DADM — Appendix C - Impact Level Requirements (Notice (sections 6.2.1–6.2.2))",
@@ -382,6 +466,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.9201,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -405,13 +490,17 @@
    "citation_hit": 1,
    "citation_prec": 0.4,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p04-fr",
    "pair": "p04",
    "lang": "fr",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "DPDA 6.2.1–6.2.5",
     "DPDA — Annexe C – Exigences par niveau d’incidence (Avis (sections 6.2.1-6.2.2))",
@@ -436,6 +525,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.8574,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -461,13 +551,17 @@
    "citation_hit": 1,
    "citation_prec": 0.3333333333333333,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p05-en",
    "pair": "p05",
    "lang": "en",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "DADM 6.2.6",
     "DADM — Appendix A - Definitions (human rights; production; proprietary)",
@@ -492,6 +586,7 @@
     "en",
     "fr"
    ],
+   "top_rerank": 0.9332,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -507,13 +602,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p05-fr",
    "pair": "p05",
    "lang": "fr",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "DPDA 6.2.6",
     "Guide portée DPDA — Introduction",
@@ -538,6 +637,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.8993,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -553,13 +653,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p06-en",
    "pair": "p06",
    "lang": "en",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "DADM 6.3.1–6.3.3",
     "DADM 6.3.14",
@@ -584,6 +688,7 @@
     "fr",
     "en"
    ],
+   "top_rerank": 0.9295,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -601,13 +706,17 @@
    "citation_hit": 1,
    "citation_prec": 0.5,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p06-fr",
    "pair": "p06",
    "lang": "fr",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "DPDA 6.3.1–6.3.3",
     "Guide portée DPDA — Assurer la conformité",
@@ -632,6 +741,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.9458,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -649,13 +759,17 @@
    "citation_hit": 1,
    "citation_prec": 0.5,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p07-en",
    "pair": "p07",
    "lang": "en",
    "type": "factoid",
+   "answerable": true,
    "retrieved": [
     "DADM 6.3.1–6.3.3",
     "DADM 6.3.4–6.3.6",
@@ -680,6 +794,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.9313,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -697,13 +812,17 @@
    "citation_hit": 1,
    "citation_prec": 0.5,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p07-fr",
    "pair": "p07",
    "lang": "fr",
    "type": "factoid",
+   "answerable": true,
    "retrieved": [
     "DPDA 6.3.1–6.3.3",
     "DPDA — Annexe A – Définitions (Droits de la personne; En production; Propriétaire)",
@@ -728,6 +847,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.9025,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -747,13 +867,17 @@
    "citation_hit": 1,
    "citation_prec": 0.3333333333333333,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p08-en",
    "pair": "p08",
    "lang": "en",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "DADM 6.3.10–6.3.13",
     "GenAI Guide — Does the Directive on Automated Decision-Making apply?",
@@ -778,6 +902,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.8099,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -797,13 +922,17 @@
    "citation_hit": 1,
    "citation_prec": 0.3333333333333333,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p08-fr",
    "pair": "p08",
    "lang": "fr",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "DPDA 6.3.10–6.3.13",
     "Guide IA générative — La Directive sur la prise de décisions automatisée s’applique-t-elle?",
@@ -828,6 +957,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.8452,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -845,13 +975,17 @@
    "citation_hit": 1,
    "citation_prec": 0.5,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p09-en",
    "pair": "p09",
    "lang": "en",
    "type": "factoid",
+   "answerable": true,
    "retrieved": [
     "DADM 8.3",
     "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13); Approval for the system to operate (section 6.3.14))",
@@ -876,6 +1010,7 @@
     "en",
     "fr"
    ],
+   "top_rerank": 0.6639,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -891,13 +1026,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p09-fr",
    "pair": "p09",
    "lang": "fr",
    "type": "factoid",
+   "answerable": true,
    "retrieved": [
     "DPDA — Annexe C – Exigences par niveau d’incidence (Participation humaine (section 6.3.13); Approbation de l’exploitation du système (section 6.3.14))",
     "DPDA 8.3",
@@ -922,6 +1061,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.689,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -941,13 +1081,17 @@
    "citation_hit": 1,
    "citation_prec": 0.6666666666666666,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p10-en",
    "pair": "p10",
    "lang": "en",
    "type": "comparative",
+   "answerable": true,
    "retrieved": [
     "DADM — Appendix C - Impact Level Requirements (Peer review (section 6.3.7))",
     "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13); Approval for the system to operate (section 6.3.14))",
@@ -972,6 +1116,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.7295,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -987,13 +1132,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p10-fr",
    "pair": "p10",
    "lang": "fr",
    "type": "comparative",
+   "answerable": true,
    "retrieved": [
     "DPDA — Annexe C – Exigences par niveau d’incidence (Examen par les pairs (section 6.3.7))",
     "DPDA — Annexe C – Exigences par niveau d’incidence (Explication (section 6.2.3))",
@@ -1018,6 +1167,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.7875,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -1033,13 +1183,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p11-en",
    "pair": "p11",
    "lang": "en",
    "type": "factoid",
+   "answerable": true,
    "retrieved": [
     "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13); Approval for the system to operate (section 6.3.14))",
     "ADM Scope Guide — Use within an administrative decision-making process",
@@ -1064,6 +1218,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.8861,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -1079,13 +1234,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p11-fr",
    "pair": "p11",
    "lang": "fr",
    "type": "factoid",
+   "answerable": true,
    "retrieved": [
     "DPDA — Annexe C – Exigences par niveau d’incidence (Participation humaine (section 6.3.13); Approbation de l’exploitation du système (section 6.3.14))",
     "DPDA — Annexe B – Niveaux de l’évaluation de l’incidence (III)",
@@ -1110,6 +1269,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.8462,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -1125,13 +1285,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p12-en",
    "pair": "p12",
    "lang": "en",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "DADM 6.4.1",
     "DADM 6.2.1–6.2.5",
@@ -1156,6 +1320,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.7714,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -1173,13 +1338,17 @@
    "citation_hit": 1,
    "citation_prec": 0.5,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p12-fr",
    "pair": "p12",
    "lang": "fr",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "DPDA 6.4.1",
     "DPDA — Annexe C – Exigences par niveau d’incidence (Explication (section 6.2.3))",
@@ -1204,6 +1373,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.7557,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -1229,13 +1399,17 @@
    "citation_hit": 1,
    "citation_prec": 0.16666666666666666,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p13-en",
    "pair": "p13",
    "lang": "en",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "DADM 6.5.1–6.5.2",
     "DADM 6.1.1–6.1.3",
@@ -1260,6 +1434,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.9301,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -1277,13 +1452,17 @@
    "citation_hit": 1,
    "citation_prec": 0.5,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p13-fr",
    "pair": "p13",
    "lang": "fr",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "DPDA 6.5.1–6.5.2",
     "DPDA 6.1.1–6.1.3",
@@ -1308,6 +1487,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.9265,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -1325,13 +1505,17 @@
    "citation_hit": 1,
    "citation_prec": 0.5,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p14-en",
    "pair": "p14",
    "lang": "en",
    "type": "factoid",
+   "answerable": true,
    "retrieved": [
     "DADM 8.3",
     "DADM 6.1.1–6.1.3",
@@ -1356,6 +1540,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.9364,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -1371,13 +1556,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p14-fr",
    "pair": "p14",
    "lang": "fr",
    "type": "factoid",
+   "answerable": true,
    "retrieved": [
     "DPDA 8.3",
     "DPDA 6.1.1–6.1.3",
@@ -1402,6 +1591,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.8528,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -1417,13 +1607,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p15-en",
    "pair": "p15",
    "lang": "en",
    "type": "definition",
+   "answerable": true,
    "retrieved": [
     "ADM Scope Guide — Use within an administrative decision-making process",
     "ADM Scope Guide — Introduction",
@@ -1448,6 +1642,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.9043,
    "hit@1": 0,
    "hit@3": 0,
    "hit@k": 1,
@@ -1473,13 +1668,17 @@
    "citation_hit": 1,
    "citation_prec": 0.16666666666666666,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p15-fr",
    "pair": "p15",
    "lang": "fr",
    "type": "definition",
+   "answerable": true,
    "retrieved": [
     "Guide portée DPDA — Utilisation dans le cadre d’un processus décisionnel administratif",
     "DPDA 4.1–4.2",
@@ -1504,6 +1703,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.9123,
    "hit@1": 0,
    "hit@3": 0,
    "hit@k": 1,
@@ -1529,13 +1729,17 @@
    "citation_hit": 1,
    "citation_prec": 0.16666666666666666,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p16-en",
    "pair": "p16",
    "lang": "en",
    "type": "factoid",
+   "answerable": true,
    "retrieved": [
     "ADM Scope Guide — The directive applies to more than just artificial intelligence systems",
     "ADM Scope Guide — Ensuring compliance",
@@ -1560,6 +1764,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.9195,
    "hit@1": 0,
    "hit@3": 0,
    "hit@k": 0,
@@ -1585,13 +1790,17 @@
    "citation_hit": 0,
    "citation_prec": 0.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 0
   },
   {
    "id": "p16-fr",
    "pair": "p16",
    "lang": "fr",
    "type": "factoid",
+   "answerable": true,
    "retrieved": [
     "Guide portée DPDA — Pour déterminer si un système est visé par la directive, il doit répondre aux cinq critères suivants :",
     "Guide portée DPDA — Comment savoir si un système est un système décisionnel automatisé",
@@ -1616,6 +1825,7 @@
     "en",
     "fr"
    ],
+   "top_rerank": 0.8937,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -1631,13 +1841,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p17-en",
    "pair": "p17",
    "lang": "en",
    "type": "factoid",
+   "answerable": true,
    "retrieved": [
     "ADM Scope Guide — Excluded institutions",
     "DADM 4.1–4.2",
@@ -1662,6 +1876,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.9091,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -1677,13 +1892,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p17-fr",
    "pair": "p17",
    "lang": "fr",
    "type": "factoid",
+   "answerable": true,
    "retrieved": [
     "Guide portée DPDA — Institutions exclues",
     "Guide portée DPDA — Introduction",
@@ -1708,6 +1927,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.9112,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -1723,13 +1943,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p18-en",
    "pair": "p18",
    "lang": "en",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "ADM Scope Guide — Modifications to systems that have already been deployed",
     "ADM Scope Guide — Developed after April 1, 2020",
@@ -1754,6 +1978,7 @@
     "en",
     "fr"
    ],
+   "top_rerank": 0.9293,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -1779,13 +2004,17 @@
    "citation_hit": 1,
    "citation_prec": 0.3333333333333333,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p18-fr",
    "pair": "p18",
    "lang": "fr",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "Guide portée DPDA — Modifications apportées aux systèmes déjà déployés",
     "Guide portée DPDA — Développé après le 1er avril 2020",
@@ -1810,6 +2039,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.9438,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -1827,13 +2057,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p19-en",
    "pair": "p19",
    "lang": "en",
    "type": "scenario",
+   "answerable": true,
    "retrieved": [
     "ADM Scope Guide — How to know if a system is an automated decision system",
     "ADM Scope Guide — Examples of system activities that are in or out of scope of the directive",
@@ -1858,6 +2092,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.869,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -1873,13 +2108,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p19-fr",
    "pair": "p19",
    "lang": "fr",
    "type": "scenario",
+   "answerable": true,
    "retrieved": [
     "Guide portée DPDA — Comment savoir si un système est un système décisionnel automatisé",
     "Guide portée DPDA — Pour déterminer si un système est visé par la directive, il doit répondre aux cinq critères suivants :",
@@ -1904,6 +2143,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.9344,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -1919,13 +2159,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p20-en",
    "pair": "p20",
    "lang": "en",
    "type": "scenario",
+   "answerable": true,
    "retrieved": [
     "ADM Scope Guide — Deployment of systems in scope of the directive",
     "DADM — Appendix A - Definitions (human rights; production; proprietary)",
@@ -1950,6 +2194,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.8571,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -1967,13 +2212,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p20-fr",
    "pair": "p20",
    "lang": "fr",
    "type": "scenario",
+   "answerable": true,
    "retrieved": [
     "Guide portée DPDA — Déploiement des systèmes visés par la directive",
     "DPDA — Annexe A – Définitions (Droits de la personne; En production; Propriétaire)",
@@ -1998,6 +2247,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.8135,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -2015,13 +2265,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p21-en",
    "pair": "p21",
    "lang": "en",
    "type": "comparative",
+   "answerable": true,
    "retrieved": [
     "ADM Scope Guide — Approach to national security",
     "PSD 6.1–6.3",
@@ -2046,6 +2300,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.9371,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -2065,13 +2320,17 @@
    "citation_hit": 1,
    "citation_prec": 0.6666666666666666,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p21-fr",
    "pair": "p21",
    "lang": "fr",
    "type": "comparative",
+   "answerable": true,
    "retrieved": [
     "Guide portée DPDA — Approche en matière de sécurité nationale",
     "PSN 6.1–6.3",
@@ -2096,6 +2355,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.9449,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -2119,13 +2379,17 @@
    "citation_hit": 1,
    "citation_prec": 0.6,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p22-en",
    "pair": "p22",
    "lang": "en",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "GenAI Guide — Privacy considerations",
     "GenAI Guide — Challenges and opportunities",
@@ -2150,6 +2414,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.9604,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -2165,13 +2430,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p22-fr",
    "pair": "p22",
    "lang": "fr",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "Guide IA générative — Considérations relatives à la protection de la vie privée",
     "Guide IA générative — Défis et possibilités",
@@ -2196,6 +2465,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.9586,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -2213,13 +2483,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p23-en",
    "pair": "p23",
    "lang": "en",
    "type": "scenario",
+   "answerable": true,
    "retrieved": [
     "GenAI Guide — Does the Directive on Automated Decision-Making apply?",
     "GenAI Guide — Does the Directive on Automated Decision-Making apply?",
@@ -2244,6 +2518,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.952,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -2269,13 +2544,17 @@
    "citation_hit": 1,
    "citation_prec": 0.8333333333333334,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p23-fr",
    "pair": "p23",
    "lang": "fr",
    "type": "scenario",
+   "answerable": true,
    "retrieved": [
     "Guide IA générative — La Directive sur la prise de décisions automatisée s’applique-t-elle?",
     "Guide IA générative — La Directive sur la prise de décisions automatisée s’applique-t-elle?",
@@ -2300,6 +2579,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.9531,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -2321,13 +2601,17 @@
    "citation_hit": 1,
    "citation_prec": 0.5,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p24-en",
    "pair": "p24",
    "lang": "en",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "GenAI Guide — a. Protection of information",
     "GenAI Guide — a. Protection of information",
@@ -2352,6 +2636,7 @@
     "en",
     "fr"
    ],
+   "top_rerank": 0.9448,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -2373,13 +2658,17 @@
    "citation_hit": 1,
    "citation_prec": 0.75,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p24-fr",
    "pair": "p24",
    "lang": "fr",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "Guide IA générative — a. Protection des renseignements",
     "Guide IA générative — a. Protection des renseignements",
@@ -2404,6 +2693,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.9275,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -2421,13 +2711,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p25-en",
    "pair": "p25",
    "lang": "en",
    "type": "factoid",
+   "answerable": true,
    "retrieved": [
     "GenAI Guide — Recommended approach",
     "GenAI Guide — e. Legal risks",
@@ -2452,6 +2746,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.9319,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -2469,13 +2764,17 @@
    "citation_hit": 1,
    "citation_prec": 0.5,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p25-fr",
    "pair": "p25",
    "lang": "fr",
    "type": "factoid",
+   "answerable": true,
    "retrieved": [
     "Guide IA générative — Approche recommandée",
     "Guide IA générative — e. Risques juridiques",
@@ -2500,6 +2799,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.9411,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -2517,13 +2817,17 @@
    "citation_hit": 1,
    "citation_prec": 0.5,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p26-en",
    "pair": "p26",
    "lang": "en",
    "type": "scenario",
+   "answerable": true,
    "retrieved": [
     "GenAI Guide — Frequently asked questions",
     "GenAI Guide — Frequently asked questions",
@@ -2548,6 +2852,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.9461,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -2571,13 +2876,17 @@
    "citation_hit": 1,
    "citation_prec": 0.2,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p26-fr",
    "pair": "p26",
    "lang": "fr",
    "type": "scenario",
+   "answerable": true,
    "retrieved": [
     "Guide IA générative — Foire aux questions",
     "Guide IA générative — Foire aux questions",
@@ -2602,6 +2911,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.949,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -2617,13 +2927,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p27-en",
    "pair": "p27",
    "lang": "en",
    "type": "scenario",
+   "answerable": true,
    "retrieved": [
     "GenAI Guide — Frequently asked questions",
     "GenAI Guide — Frequently asked questions",
@@ -2648,6 +2962,7 @@
     "en",
     "fr"
    ],
+   "top_rerank": 0.8849,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -2665,13 +2980,17 @@
    "citation_hit": 1,
    "citation_prec": 0.5,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p27-fr",
    "pair": "p27",
    "lang": "fr",
    "type": "scenario",
+   "answerable": true,
    "retrieved": [
     "Guide IA générative — Foire aux questions",
     "Guide IA générative — Foire aux questions",
@@ -2696,6 +3015,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.9047,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -2715,13 +3035,17 @@
    "citation_hit": 1,
    "citation_prec": 0.3333333333333333,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p28-en",
    "pair": "p28",
    "lang": "en",
    "type": "factoid",
+   "answerable": true,
    "retrieved": [
     "PPP 6.1–6.2",
     "PPP 3.1",
@@ -2746,6 +3070,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.9211,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -2761,13 +3086,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p28-fr",
    "pair": "p28",
    "lang": "fr",
    "type": "factoid",
+   "answerable": true,
    "retrieved": [
     "PPVP 6.1–6.2",
     "PPVP 3.1",
@@ -2792,6 +3121,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.9283,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -2807,13 +3137,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p29-en",
    "pair": "p29",
    "lang": "en",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "PPP 4.2.4–4.2.9",
     "PPP — Appendix A: Definitions (Privacy Commissioner (commissaire à la protection de la v…; privacy impact assessment (évaluation des facteurs relati…; privacy implementation notice (avis de mise en œuvre de l…)",
@@ -2838,6 +3172,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.8092,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -2853,13 +3188,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p29-fr",
    "pair": "p29",
    "lang": "fr",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "PPVP 4.2.4–4.2.9",
     "PPVP — Annexe A. Définitions (commissaire à la protection de la vie privée (Privacy Com…; évaluation des facteurs relatifs à la vie privée (privacy…; avis de mise en œuvre sur la protection des renseignement…)",
@@ -2884,6 +3223,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.8003,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -2899,13 +3239,17 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p30-en",
    "pair": "p30",
    "lang": "en",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "DSD 4.3.1",
     "DSD 4.3.5",
@@ -2930,6 +3274,7 @@
     "en",
     "en"
    ],
+   "top_rerank": 0.9206,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -2949,13 +3294,17 @@
    "citation_hit": 1,
    "citation_prec": 0.3333333333333333,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   },
   {
    "id": "p30-fr",
    "pair": "p30",
    "lang": "fr",
    "type": "procedural",
+   "answerable": true,
    "retrieved": [
     "DSN 4.3.1",
     "PSN 4.4.4–4.4.5",
@@ -2980,6 +3329,7 @@
     "fr",
     "fr"
    ],
+   "top_rerank": 0.9073,
    "hit@1": 1,
    "hit@3": 1,
    "hit@k": 1,
@@ -2995,7 +3345,10 @@
    "citation_hit": 1,
    "citation_prec": 1.0,
    "grounded": 1,
-   "lang_ok": 1
+   "lang_ok": 1,
+   "abstained": 0,
+   "key_terms": null,
+   "correct": 1
   }
  ],
  "pairs": [
@@ -3005,6 +3358,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 0.16666666666666666,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.8128
   },
   {
@@ -3013,6 +3367,7 @@
    "retrieval_jaccard": 0.5,
    "citation_jaccard": 1.0,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.8206
   },
   {
@@ -3021,6 +3376,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 0.3333333333333333,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.7633
   },
   {
@@ -3029,6 +3385,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 0.375,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.7325
   },
   {
@@ -3037,6 +3394,7 @@
    "retrieval_jaccard": 0.5,
    "citation_jaccard": 1.0,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.7153
   },
   {
@@ -3045,6 +3403,7 @@
    "retrieval_jaccard": 0.5,
    "citation_jaccard": 0.3333333333333333,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.6826
   },
   {
@@ -3053,6 +3412,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 0.6666666666666666,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.7094
   },
   {
@@ -3061,6 +3421,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 0.25,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.6262
   },
   {
@@ -3069,6 +3430,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 0.3333333333333333,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.7312
   },
   {
@@ -3077,6 +3439,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 1.0,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.701
   },
   {
@@ -3085,6 +3448,7 @@
    "retrieval_jaccard": 0.5,
    "citation_jaccard": 1.0,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.7497
   },
   {
@@ -3093,6 +3457,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 0.3333333333333333,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.7205
   },
   {
@@ -3101,6 +3466,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 1.0,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.715
   },
   {
@@ -3109,6 +3475,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 1.0,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.728
   },
   {
@@ -3117,6 +3484,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 0.7142857142857143,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.8464
   },
   {
@@ -3125,6 +3493,7 @@
    "retrieval_jaccard": 0.2,
    "citation_jaccard": 0.0,
    "both_correct": 0,
+   "same_behaviour": 1,
    "answer_cosine": 0.7768
   },
   {
@@ -3133,6 +3502,7 @@
    "retrieval_jaccard": 0.5,
    "citation_jaccard": 1.0,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.7498
   },
   {
@@ -3141,6 +3511,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 0.3333333333333333,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.7079
   },
   {
@@ -3149,6 +3520,7 @@
    "retrieval_jaccard": 0.5,
    "citation_jaccard": 1.0,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.7472
   },
   {
@@ -3157,6 +3529,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 1.0,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.7911
   },
   {
@@ -3165,6 +3538,7 @@
    "retrieval_jaccard": 0.5,
    "citation_jaccard": 0.6,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.6758
   },
   {
@@ -3173,6 +3547,7 @@
    "retrieval_jaccard": 0.5,
    "citation_jaccard": 0.5,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.6751
   },
   {
@@ -3181,6 +3556,7 @@
    "retrieval_jaccard": 0.5,
    "citation_jaccard": 0.42857142857142855,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.7381
   },
   {
@@ -3189,6 +3565,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 0.5,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.6948
   },
   {
@@ -3197,6 +3574,7 @@
    "retrieval_jaccard": 0.5,
    "citation_jaccard": 1.0,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.8107
   },
   {
@@ -3205,6 +3583,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 0.2,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.6402
   },
   {
@@ -3213,6 +3592,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 0.6666666666666666,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.6745
   },
   {
@@ -3221,6 +3601,7 @@
    "retrieval_jaccard": 0.5,
    "citation_jaccard": 1.0,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.7534
   },
   {
@@ -3229,6 +3610,7 @@
    "retrieval_jaccard": 1.0,
    "citation_jaccard": 1.0,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.6338
   },
   {
@@ -3237,6 +3619,7 @@
    "retrieval_jaccard": 0.5,
    "citation_jaccard": 0.3333333333333333,
    "both_correct": 1,
+   "same_behaviour": 1,
    "answer_cosine": 0.5749
   }
  ]

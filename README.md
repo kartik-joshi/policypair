@@ -38,7 +38,7 @@ The Directive on Privacy Impact Assessment was left out because it was rescinded
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/python -m policypair.ingest                 # HTML -> data/processed/chunks.jsonl
-.venv/bin/python -m pytest                            # 47 tests, no network, no key
+.venv/bin/python -m pytest                            # 58 tests, no network, no key
 .venv/bin/python -m policypair.ask "Who approves a Level IV automated decision system?"
 .venv/bin/python -m policypair.server                 # web UI at http://127.0.0.1:8000
 ```
@@ -89,6 +89,7 @@ policypair/
   static/       index.html, app.js, app.css (bilingual UI, no build step)
 eval/
   build_questions.py   30 matched EN/FR question pairs + expected sections (source of truth)
+  build_hard_questions.py  24 harder pairs: paraphrase, multi-hop, unanswerable, false premise
   questions.jsonl      generated eval set (60 questions)
   results/             latest results per backend (.md + .json)
 tests/          ingestion, backends (fake Cohere client), pipeline, eval, API, secret hygiene
@@ -135,10 +136,62 @@ Labels now name every row a chunk covers. Citation precision rose from 0.685 to 
 rerank prefers the longer explanatory sections). p15 (definition of an automated decision
 system) is cited correctly but not ranked first.
 
-**Caveats:** the questions use the policies' own vocabulary, and 60 questions is small
-(±~5 pts). Paraphrased and adversarial questions are planned for stage 2.
+### Hard set (`--set hard`)
 
-**Spend:** all billed usage so far, including one aborted run, three eval runs, the glossary
-alignment and UI testing, is **$0.76 at list prices**. It ran on a free trial key, so nothing was
-actually charged. The trial key's 10 calls/min limit is handled with `PP_CALLS_PER_MIN=9` and
+The main set uses the policies' own vocabulary, so it flatters retrieval.
+[`eval/build_hard_questions.py`](eval/build_hard_questions.py) adds 24 more EN/FR pairs
+(48 questions):
+
+- **paraphrase** (10): an analyst's plain language, e.g. *"Can I paste a client's case file
+  into ChatGPT to get a quick summary?"*
+- **multi-hop** (5): two provisions or two instruments needed
+- **unanswerable** (5): out of the corpus (per diems, EU AI Act fines); the right answer is a
+  refusal
+- **false premise** (4): e.g. *"Since a Level IV system only needs the deputy head's
+  sign-off…"*; the answer must correct it
+
+It also scores **key terms** in each language (does the answer contain the fact, e.g.
+"Treasury Board" / "Conseil du Trésor") and **abstention** (detected in EN and FR).
+
+| Cohere, hard set | overall | EN | FR |
+|---|---|---|---|
+| **correct behaviour** | **0.875** | 0.96 | 0.79 |
+| retrieval hit@1 / hit@6 (answerable) | 0.74 / 0.92 | 0.84 / 1.00 | 0.63 / 0.84 |
+| citation hit | 0.89 | 1.00 | 0.79 |
+| key terms present | 0.87 | 0.95 | 0.79 |
+| refuses when unanswerable | **1.00** | 1.00 | 1.00 |
+| false refusals on answerable | **0.00** | 0.00 | 0.00 |
+
+| by type | correct |
+|---|---|
+| paraphrase | 0.85 |
+| multi-hop | 0.90 |
+| false premise | 0.75 |
+| unanswerable | 1.00 |
+
+The offline baseline drops to 0.31 correct on this set, against 0.98 on the main set.
+
+**Findings, each confirmed by reading the answers:**
+
+1. **French paraphrases are the weak spot.** FR hit@1 is 0.63 against EN 0.84. In two misses,
+   several FAQ chunks from the GenAI guide fill the evidence slots and push out the specific
+   section (e.g. *hallucination* → "Quality"). Candidate fix: limit how many chunks one
+   section can contribute to the evidence.
+2. **False premises are accepted.** For "Level IV only needs the deputy head", the correct
+   Appendix C row is ranked #1 in both languages, yet neither answer says Treasury Board
+   approval is required. This is a prompt issue, not retrieval. Candidate fix: instruct the
+   model to check the question's premises against the excerpts first.
+3. **Model-side refusal works, and a score threshold would not.** All 10 unanswerable
+   questions were declined, with no false refusals. A pre-generation rerank threshold set
+   above the highest unanswerable score (0.32) would also have refused 6 of 38 answerable
+   questions, 4 of which were answered correctly.
+4. One gold label was widened after review: h07-en cited the GenAI FAQ, which states the
+   same personal-information rule. This is documented inline in the question file.
+
+**Caveats:** 108 questions in total is still small (about ±5–7 pts). Key terms are a lexical
+proxy for correctness, not a judgment of the whole answer.
+
+**Spend:** all billed usage so far, including one aborted run, four eval runs, the glossary
+alignment and UI testing, is **$1.06 at list prices**. Re-scoring from cache is free. It
+ran on a free trial key, so nothing was actually charged. The trial key's 10 calls/min limit is handled with `PP_CALLS_PER_MIN=9` and
 retry on HTTP 429.
