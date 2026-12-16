@@ -8,7 +8,6 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
     HOST=0.0.0.0 \
     PORT=8080 \
-    PP_BACKEND=cohere \
     PP_CACHE_DIR=/tmp/policypair-cache \
     PP_TRUST_PROXY=1
 
@@ -28,7 +27,8 @@ COPY policypair ./policypair
 COPY data/sources.json ./data/sources.json
 COPY data/processed ./data/processed
 COPY data/index ./data/index
-COPY eval/questions.jsonl ./eval/questions.jsonl
+COPY data/demo ./data/demo
+COPY eval/questions.jsonl eval/hard_questions.jsonl ./eval/
 
 RUN useradd --create-home --uid 10001 app && chown -R app /app
 USER app

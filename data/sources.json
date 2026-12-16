@@ -1,11 +1,14 @@
 {
   "licence": {
-    "name": "Open Government Licence – Canada",
-    "name_fr": "Licence du gouvernement ouvert – Canada",
-    "url": "https://open.canada.ca/en/open-government-licence-canada",
-    "url_fr": "https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada",
-    "attribution": "Contains information licensed under the Open Government Licence – Canada.",
-    "attribution_fr": "Contient des informations visées par la Licence du gouvernement ouvert – Canada."
+    "name": "Canada.ca Terms and Conditions (non-commercial reproduction)",
+    "name_fr": "Avis de Canada.ca (reproduction à des fins non commerciales)",
+    "url": "https://www.canada.ca/en/transparency/terms.html",
+    "url_fr": "https://www.canada.ca/fr/transparence/avis.html",
+    "author": "Treasury Board of Canada Secretariat",
+    "author_fr": "Secrétariat du Conseil du Trésor du Canada",
+    "retrieved": "2026-11-18",
+    "attribution": "Policy text: Treasury Board of Canada Secretariat, copied from the linked official pages on 2026-11-18 for non-commercial use. Not affiliated with or endorsed by the Government of Canada.",
+    "attribution_fr": "Texte des politiques : Secrétariat du Conseil du Trésor du Canada, copié des pages officielles liées le 2026-11-18 à des fins non commerciales. Sans affiliation avec le gouvernement du Canada ni approbation de celui-ci."
   },
   "documents": [
     {

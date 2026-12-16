@@ -106,7 +106,8 @@
   },
   "set": "main",
   "seconds": 0.3,
-  "section_cap": 0
+  "section_cap": 0,
+  "query_rewrite": false
  },
  "rows": [
   {
@@ -145,6 +146,7 @@
    "hit@k": 1,
    "rr": 0.5,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "They should become aware of the requirements of the directive and take steps to meet them. 1.1 This directive takes effect on April 1, 2019, with compliance required by no later than April 1, 2020. 6.4.1 Informing clients of recourse options to challenge the administrative decision.",
    "cited": [
     "ADM Scope Guide — Ensuring compliance",
@@ -200,6 +202,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "1.1 La présente directive entre en vigueur le 1er avril 2019, et la conformité à celle-ci devient obligatoire le 1er avril 2020. L’automatisation partielle peut être réalisée à n’importe quelle étape du processus de prise de décision, pas seulement lors de la décision finale. le résultat produit par le système décisionnel automatisé et toute information nécessaire pour l’interpréter dans le contexte de la décision administrative;",
    "cited": [
     "DPDA 1.1–1.3",
@@ -255,6 +258,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "1.2.1 Existing automated decision systems developed or procured prior to June 24, 2025, will have until June 24, 2026 to comply with the new or updated requirements. to automated decision systems developed or procured after April 1, 2020. For systems developed or procured after April 1, 2020, that undergo significant modifications, departments must verify that the new system is compliant with the directive.",
    "cited": [
     "DADM 1.1–1.3",
@@ -310,6 +314,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "1.2.1 Les systèmes de décision automatisés existants, développés ou acquis avant le 24 juin 2025, devront être conformes aux exigences nouvelles ou mises à jour au plus tard le 24 juin 2026. Concrètement, cette vérification consiste à faire une nouvelle évaluation de l’incidence algorithmique (EIA) ou de la mettre à jour afin de déterminer si de nouvelles exigences sont nécessaires. 6.3.7 Consulter les personnes possédant l’expertise requise pour examiner le système décisionnel automatisé, l’évaluation de l’incidence algorithmique et les documents à l’appui, et publier l’examen complet ou un résumé en langage clair avant la mise en production du système décisionnel automatisé, conformément à l’annexe C.",
    "cited": [
     "DPDA 1.1–1.3",
@@ -365,6 +370,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "6.1.1 Completing, approving and publishing the final results of an algorithmic impact assessment in an accessible format on the Open Government Portal prior to the production of any automated decision system. 6.3.4 Documenting client feedback, unexpected impacts, human overrides of the decision or assessment made by the system and other system failures as appropriate. 6.3.1 Before an automated decision system is in production, testing the data, information, and underlying model for accuracy, unintended biases and all factors that may unintentionally or unfairly impact the outcomes or violate human rights and freedoms.",
    "cited": [
     "DADM 6.1.1–6.1.3",
@@ -420,6 +426,7 @@
    "hit@k": 1,
    "rr": 0.5,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "6.3.7 Consulter les personnes possédant l’expertise requise pour examiner le système décisionnel automatisé, l’évaluation de l’incidence algorithmique et les documents à l’appui, et publier l’examen complet ou un résumé en langage clair avant la mise en production du système décisionnel automatisé, conformément à l’annexe C. 6.1.1 Réaliser une évaluation de l’incidence algorithmique, en approuver les résultats définitifs et les publier dans un format accessible sur le Portail du gouvernement ouvert avant la production de tout système décisionnel automatisé. Utiliser des outils de sensibilisation au carbone pour estimer l’empreinte carbone des systèmes avant la formation ou la production.",
    "cited": [
     "DPDA 6.3.7–6.3.9",
@@ -475,6 +482,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "6.2.1 Providing notice through all service delivery channels in use that the decision will be made or assisted by an automated decision system, as prescribed in Appendix C. A decision is fully automated when the system makes the decision on its own about a client. 6.2.7 Documenting the decisions and assessments made or assisted by automated decision systems in accordance with the Directive on Service and Digital, and in support of the testing (6.3.1), monitoring (6.3.2), data governance (6.3.6) and reporting requirements (6.5.1 and 6.5.2).",
    "cited": [
     "DADM 6.2.1–6.2.5",
@@ -530,6 +538,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "6.2.1 Fournir, par l’entremise de tous les modes de prestation de services utilisés, un avis précisant que le processus décisionnel est exécuté ou assisté par un système décisionnel automatisé, conformément à l’annexe C. Pour déterminer si un système est bel et bien un système décisionnel automatisé selon la définition de l’annexe A de la directive, il faut se demander si le système a pour objectif de remplacer ou d’aider le jugement, le discernement ou la pensée critique d’un humain. La Directive sur la prise de décisions automatisée s’applique aux systèmes automatisés utilisés pour appuyer ou prendre des décisions administratives, y compris les systèmes qui s’appuient sur l’IA.",
    "cited": [
     "DPDA 6.2.1–6.2.5",
@@ -585,6 +594,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "6.2.6.1 The department responsible for the automated decision system retains the right to access, test and monitor the automated decision system, including all released versions of proprietary software components, in case it is necessary for a specific audit, investigation, inspection, examination, enforcement action, or judicial proceeding, subject to safeguards against unauthorized disclosure. An automated decision system is in production when it is in use and has impacts on real clients. The Directive on Automated Decision-Making applies to automated systems that are used to support or make administrative decisions, including systems that rely on AI.",
    "cited": [
     "DADM 6.2.6",
@@ -640,6 +650,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "6.2.6.1 le ministère responsable du système décisionnel automatisé se réserve un droit d’accès à ce dernier, de même qu’à toutes les versions publiées des composants logiciels exclusifs, qui lui permette d’effectuer des essais et un suivi, si de telles mesures s’avèrent nécessaires à des fins d’audit, d’enquête, d’inspection, d’examen, d’application de la loi ou de procédure judiciaire, sous réserve de garanties contre une divulgation non autorisée; Consultez les services juridiques de votre ministère si vous avez besoin d’aide pour déterminer si une décision est de nature administrative. Utilisation dans le cadre d’un processus décisionnel administratif.",
    "cited": [
     "DPDA 6.2.6",
@@ -695,6 +706,7 @@
    "hit@k": 1,
    "rr": 0.5,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "6.3.5 Validating that the data used to train the automated decision system and the data input into the system are relevant, accurate, up-to-date, and in accordance with the Policy on Service and Digital and the Privacy Act. 6.3.1 Before an automated decision system is in production, testing the data, information, and underlying model for accuracy, unintended biases and all factors that may unintentionally or unfairly impact the outcomes or violate human rights and freedoms. to automated decision systems developed or procured after April 1, 2020.",
    "cited": [
     "DADM 6.3.4–6.3.6",
@@ -750,6 +762,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "6.3.1 Avant la mise en production d’un système décisionnel automatisé, mettre à l’essai les données, les renseignements et le modèle sous-jacent pour en vérifier l’exactitude et déceler tout biais involontaire ou tout facteur susceptible d’avoir une incidence involontaire ou injuste sur les résultats ou de porter atteinte aux droits et libertés de la personne. Par exemple, les ministères devraient mettre à l’essai non seulement la fonctionnalité, l’efficacité, la sécurité et la validité du système, mais aussi les mesures d’atténuation concernant les risques ciblés lors des premières évaluations (évaluations de l’incidence algorithmique, évaluations des facteurs relatifs à la vie privée, évaluations de la sécurité, Analyse comparative entre les sexes Plus, etc.). 6.1.1 Réaliser une évaluation de l’incidence algorithmique, en approuver les résultats définitifs et les publier dans un format accessible sur le Portail du gouvernement ouvert avant la production de tout système décisionnel automatisé.",
    "cited": [
     "DPDA 6.3.1–6.3.3",
@@ -805,6 +818,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "6.3.1 Before an automated decision system is in production, testing the data, information, and underlying model for accuracy, unintended biases and all factors that may unintentionally or unfairly impact the outcomes or violate human rights and freedoms. 6.3.4 Documenting client feedback, unexpected impacts, human overrides of the decision or assessment made by the system and other system failures as appropriate. An automated decision system is in production when it is in use and has impacts on real clients.",
    "cited": [
     "DADM 6.3.1–6.3.3",
@@ -860,6 +874,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "6.3.1 Avant la mise en production d’un système décisionnel automatisé, mettre à l’essai les données, les renseignements et le modèle sous-jacent pour en vérifier l’exactitude et déceler tout biais involontaire ou tout facteur susceptible d’avoir une incidence involontaire ou injuste sur les résultats ou de porter atteinte aux droits et libertés de la personne. Par exemple, un système qui limite l’admissibilité d’un programme aux personnes de 18 ans ou plus, lorsqu’il s’agit d’une exigence claire au titre du règlement, n’est pas visé par la directive. Loi canadienne sur les droits de la personne.",
    "cited": [
     "DPDA 6.3.1–6.3.3",
@@ -915,6 +930,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "6.3.12 Consulting with the department’s legal services from the concept stage of an automation project to ensure that the use of the automated decision system is compliant with applicable legal requirements. Similarly, Google prohibits use of their generative AI services from making “automated decisions in domains that affect material or individual rights or well-being.” These limitations underscore the importance of complying with the directive’s requirement to consult legal services during the design phase of an automation project. Consult your institution’s legal services about the legal risks of deploying generative AI tools or using them in service delivery.",
    "cited": [
     "DADM 6.3.10–6.3.13",
@@ -970,6 +986,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "6.3.12 Consulter l’unité des services juridiques de votre ministère, dès la phase de conception d’un projet d’automatisation, afin de veiller à ce que l’exploitation du système décisionnel automatisé soit conforme aux exigences juridiques applicables. Ces limites soulignent l’importance de se conformer à l’exigence de la Directive de consulter des services juridiques pendant la phase de conception d’un projet d’automatisation. Consulter les services juridiques de votre institution sur les risques juridiques liés au déploiement d’outils d’IA générative ou à leur utilisation dans la prestation de services.",
    "cited": [
     "DPDA 6.3.10–6.3.13",
@@ -1025,6 +1042,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Approval for the system to operate (section 6.3.14) — Level I: 6.3.14 Obtaining the appropriate level of approvals prior to the production of an automated decision system, as prescribed in Appendix C. the role of the system in the decision-making process input data, its source and method of collection the criteria used to evaluate input data and the operations applied to process it results of any reviews or audits the output produced by the automated decision system and any relevant information needed to interpret it in the context of the administrative decision the principal factors behind a decision This explanation must be made on a discoverable departmental website and linked in the algorithmic impact assessment.",
    "cited": [
     "DADM — Appendix C - Impact Level Requirements (Approval for the system to operate (section 6.3.14))",
@@ -1080,6 +1098,7 @@
    "hit@k": 0,
    "rr": 0.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "6.1.1 Réaliser une évaluation de l’incidence algorithmique, en approuver les résultats définitifs et les publier dans un format accessible sur le Portail du gouvernement ouvert avant la production de tout système décisionnel automatisé. Le personnel examine les décisions ou les recommandations générées par le système pour vérifier qu’elles sont exactes et appropriées. la manière dont les résultats du système décisionnel automatisé ont été utilisés par le personnel.",
    "cited": [
     "DPDA 6.1.1–6.1.3",
@@ -1135,6 +1154,7 @@
    "hit@k": 1,
    "rr": 0.5,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "An assessment of how the automation project might impact different population groups. Peer review (section 6.3.7) — Level I: Approval for the system to operate (section 6.3.14) — Level I:",
    "cited": [
     "DADM — Appendix C - Impact Level Requirements (Gender-based Analysis Plus (section 6.3.8))",
@@ -1190,6 +1210,7 @@
    "hit@k": 1,
    "rr": 0.5,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Analyse comparative entre les sexes plus (section 6.3.8) — Niveau I: Examen par les pairs (section 6.3.7) — Niveau I: 6.3.7 Consulter les personnes possédant l’expertise requise pour examiner le système décisionnel automatisé, l’évaluation de l’incidence algorithmique et les documents à l’appui, et publier l’examen complet ou un résumé en langage clair avant la mise en production du système décisionnel automatisé, conformément à l’annexe C.",
    "cited": [
     "DPDA — Annexe C – Exigences par niveau d’incidence (Analyse comparative entre les sexes plus (section 6.3.8))",
@@ -1245,6 +1266,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "The system may make decisions and assessments without direct human involvement. the technical aspects of the automated decision system to ensure an up-to-date understanding of the how the system works potential impacts of the automated decision system on privacy, fairness, and human rights and how to detect them how to evaluate and, if necessary, override decisions Training must be recurring.; This includes consideration of the impacts of the automated decision system and data used in the project, as well as the likely impact of the final decision.",
    "cited": [
     "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13))",
@@ -1300,6 +1322,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Il doit prendre part à l’assurance qualité et peut intervenir dans le processus de décision et d’évaluation du système.; Celle-ci s’applique aux décisions fondées complètement ou en partie sur un traitement automatique, y compris dans les cas où un humain intervient ou un agent prend la décision finale. L’évaluation doit notamment prendre en considération l’incidence du système décisionnel automatisé, des données utilisées dans le cadre du projet et des effets probables de la décision définitive.",
    "cited": [
     "DPDA — Annexe C – Exigences par niveau d’incidence (Participation humaine (section 6.3.13))",
@@ -1355,6 +1378,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "6.4.1 Informing clients of recourse options to challenge the administrative decision. A decision is fully automated when the system makes the decision on its own about a client. 5.1 This directive applies to any automated decision system in production used to make an administrative decision or a related assessment about a client.",
    "cited": [
     "DADM 6.4.1",
@@ -1410,6 +1434,7 @@
    "hit@k": 0,
    "rr": 0.0,
    "recall@pool": 0,
+   "rewrite": null,
    "answer": "La directive vise à garantir que les ministères sont transparents, responsables et justes dans la prise de décisions automatisée. Se dit d’un système décisionnel automatisé qui est utilisé et qui a une incidence sur la clientèle réelle. Pour déterminer si un système est bel et bien un système décisionnel automatisé selon la définition de l’annexe A de la directive, il faut se demander si le système a pour objectif de remplacer ou d’aider le jugement, le discernement ou la pensée critique d’un humain.",
    "cited": [
     "Guide portée DPDA — Objet de la directive",
@@ -1465,6 +1490,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "6.5.1 Publishing information on the effectiveness and efficiency of the automated decision system in meeting program objectives on the Open Government Portal. 6.1.1 Completing, approving and publishing the final results of an algorithmic impact assessment in an accessible format on the Open Government Portal prior to the production of any automated decision system. 4.1.22 Maximizing the release of departmental information and data as an open resource, discoverable through the Government of Canada open government portal designated by the Treasury Board of Canada Secretariat, while respecting information security, privacy and legal considerations;",
    "cited": [
     "DADM 6.5.1–6.5.2",
@@ -1520,6 +1546,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "6.5.1 Publier les renseignements sur l’efficacité et l’efficience des systèmes décisionnels automatisés par rapport aux objectifs du programme sur le Portail du gouvernement ouvert. 4.1.22 Maximiser la diffusion de l’information et des données du ministère en tant que ressources ouvertes et repérables par l’entremise du portail du gouvernement ouvert du gouvernement du Canada désigné par le Secrétariat du Conseil du Trésor du Canada, tout en respectant la sécurité de l’information, la protection des renseignements personnels et les considérations juridiques. 6.1.1 Réaliser une évaluation de l’incidence algorithmique, en approuver les résultats définitifs et les publier dans un format accessible sur le Portail du gouvernement ouvert avant la production de tout système décisionnel automatisé.",
    "cited": [
     "DPDA 6.5.1–6.5.2",
@@ -1575,6 +1602,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "8.3.4 Agents of Parliament are not required to publish the algorithmic impact assessment (6.1.1) or reporting information on the Open Government Portal (6.5.1 and 6.5.2). 6.1.1 Completing, approving and publishing the final results of an algorithmic impact assessment in an accessible format on the Open Government Portal prior to the production of any automated decision system. 6.5.1 Publishing information on the effectiveness and efficiency of the automated decision system in meeting program objectives on the Open Government Portal.",
    "cited": [
     "DADM 8.3",
@@ -1630,6 +1658,7 @@
    "hit@k": 1,
    "rr": 0.5,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "6.1.1 Réaliser une évaluation de l’incidence algorithmique, en approuver les résultats définitifs et les publier dans un format accessible sur le Portail du gouvernement ouvert avant la production de tout système décisionnel automatisé. 8.3.4 Les organisations mandataires du Parlement ne sont pas tenues de publier les renseignements liés à l’évaluation de l’incidence algorithmique (6.1.1) ou aux rapports sur le Portail gouvernemental ouvert (6.5.1 et 6.5.2). Par exemple, les ministères devraient mettre à l’essai non seulement la fonctionnalité, l’efficacité, la sécurité et la validité du système, mais aussi les mesures d’atténuation concernant les risques ciblés lors des premières évaluations (évaluations de l’incidence algorithmique, évaluations des facteurs relatifs à la vie privée, évaluations de la sécurité, Analyse comparative entre les sexes Plus, etc.).",
    "cited": [
     "DPDA 6.1.1–6.1.3",
@@ -1685,6 +1714,7 @@
    "hit@k": 0,
    "rr": 0.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Systems are not within scope when they: The directive applies to departments as defined in section 2 of the Financial Administration Act : An automated decision system is within the scope of the directive if it makes or supports decisions at any point in the decision-making process.",
    "cited": [
     "ADM Scope Guide — How to know if a system is an automated decision system",
@@ -1740,6 +1770,7 @@
    "hit@k": 1,
    "rr": 0.25,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "3.1 Les définitions servant à l’interprétation de la présente directive sont présentées à l’ annexe A. Les systèmes ne relèvent pas de la directive lorsqu’ils : Le système peut rendre des décisions et procéder à des évaluations sans aucune participation directe du personnel.",
    "cited": [
     "DPDA 3.1",
@@ -1795,6 +1826,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Use within an administrative decision-making process. Systems are not within scope when they: When departments develop and test systems that will fall within the scope of the directive, they must plan for compliance with the directive.",
    "cited": [
     "ADM Scope Guide — The five key elements that must be met for a system to fall within scope",
@@ -1850,6 +1882,7 @@
    "hit@k": 1,
    "rr": 0.25,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "En plus, veiller à ce qu’une explication plus détaillée, utile et rédigée en langage clair soit fournie à la clientèle visée par une décision entraînant le refus d’une prestation ou d’un service, ou prévoyant la prise d’une mesure réglementaire. envoyer un courriel automatiquement à un employé ou à une boîte de réception en fonction de mots-clés définis; Autrement dit, un système existant doit être considéré comme un nouveau système et se conformer à la directive si son champ d’application ou son fonctionnement est modifié de sorte qu’il pourrait avoir une incidence sur les décisions.",
    "cited": [
     "DPDA — Annexe C – Exigences par niveau d’incidence (Explication (section 6.2.3))",
@@ -1905,6 +1938,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Some institutions are excluded by virtue of their enabling legislation, such as the Canada Revenue Agency (subsection 30(2) of the Canada Revenue Agency Act) and Invest in Canada Hub (subsection 8(2) of the Invest in Canada Act). 8.1 This directive applies to all institutions subject to the Policy on Service and Digital. Not all uses of generative AI are subject to the directive.",
    "cited": [
     "ADM Scope Guide — Excluded institutions",
@@ -1960,6 +1994,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Certaines institutions sont exclues au titre de leur loi habilitante, comme l’Agence du revenu du Canada (paragraphe 30(2) de la Loi sur l’Agence du revenu du Canada) et Investir au Canada (paragraphe 8(2) de la Loi sur Investir au Canada). 8.1 La présente directive s’applique à toutes les institutions assujetties à la Politique sur les services et le numérique. Les systèmes servant à la recherche et à l’expérimentation ne sont pas assujettis à la directive, car ses exigences pourraient imposer un fardeau indu aux chercheurs ou décourager l’exploration des capacités technologiques au sein du gouvernement fédéral.",
    "cited": [
     "Guide portée DPDA — Institutions exclues",
@@ -2015,6 +2050,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Modifications that would require an existing system to comply with the directive include but are not limited to: In other words, an existing system with modifications to its scope or functionality that could impact the decision is to be treated as a new system and must comply with the directive. For systems developed or procured after April 1, 2020, that undergo significant modifications, departments must verify that the new system is compliant with the directive.",
    "cited": [
     "ADM Scope Guide — Modifications to systems that have already been deployed",
@@ -2070,6 +2106,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Les modifications qui n’obligeraient pas un système existant à se conformer à la directive comprennent, mais ne sont pas limitées à apportées : Pour les systèmes développés ou acquis après le 1er avril 2020 et auxquels d’importantes modifications sont apportées, les ministères doivent vérifier que les nouveaux systèmes sont conformes à la directive. Autrement dit, un système existant doit être considéré comme un nouveau système et se conformer à la directive si son champ d’application ou son fonctionnement est modifié de sorte qu’il pourrait avoir une incidence sur les décisions.",
    "cited": [
     "Guide portée DPDA — Modifications apportées aux systèmes déjà déployés",
@@ -2125,6 +2162,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "An example of a system that does not fall in scope is one that limits eligibility of a program to those 18 years of age or above when this is a clear requirement under the regulation. identify, assess and mitigate the risks of automated decision systems to people and departments. Generating a summary of relevant client information for officers to determine eligibility to a program.",
    "cited": [
     "ADM Scope Guide — How to know if a system is an automated decision system",
@@ -2180,6 +2218,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Par exemple, un système qui limite l’admissibilité d’un programme aux personnes de 18 ans ou plus, lorsqu’il s’agit d’une exigence claire au titre du règlement, n’est pas visé par la directive. générer un résumé des renseignements pertinents sur le client pour aider les agents à déterminer l’admissibilité à un programme; En plus, veiller à ce qu’une explication plus détaillée, utile et rédigée en langage clair soit fournie à la clientèle visée par une décision entraînant le refus d’une prestation ou d’un service, ou prévoyant la prise d’une mesure réglementaire.",
    "cited": [
     "Guide portée DPDA — Comment savoir si un système est un système décisionnel automatisé",
@@ -2235,6 +2274,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "deployed in a production environment at a smaller scale, such as in a pilot (including beta testing and client experience testing) where outputs contribute to decisions that impact some clients. A system in a test environment may mimic a production environment but does not impact real clients. This can include when it is in beta or user testing and producing outputs that impact clients.",
    "cited": [
     "ADM Scope Guide — Deployment of systems in scope of the directive",
@@ -2290,6 +2330,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "déployés dans un environnement de production à plus petite échelle, comme dans un projet pilote (y compris les essais bêta et les essais relatifs à l’expérience client), où les résultats sont utilisés pour prendre des décisions ayant une incidence sur certains clients. à l’étude dans un environnement d’essai, un bac à sable ou un laboratoire de recherche, où les résultats ne servent pas à prendre des décisions ayant une incidence sur les clients réels. Le déploiement d’un système dans un environnement d’essai permet de simuler son fonctionnement dans un environnement de production sans incidence sur la clientèle réelle.",
    "cited": [
     "Guide portée DPDA — Déploiement des systèmes visés par la directive",
@@ -2345,6 +2386,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "TBS’s direction on how to apply the directive to National Security Systems (NSSs) is evolving. Departments can perform case-by-case evaluations of automated decision systems in national security contexts to understand their policy implications. Directive on Service and Digital.",
    "cited": [
     "ADM Scope Guide — Approach to national security",
@@ -2400,6 +2442,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "L’approche du SCT sur la façon d’appliquer la directive aux systèmes de sécurité nationale (SSN) est en constante évolution. Les ministères peuvent évaluer au cas par cas les systèmes décisionnels automatisés dans des contextes de sécurité nationale afin de comprendre les répercussions des politiques sur ceux-ci. 6.3 La présente politique ne s’applique pas aux systèmes de sécurité nationale, sauf dans les cas où le dirigeant principal de l’information du Canada est identifié comme le propriétaire fonctionnel du système.",
    "cited": [
     "Guide portée DPDA — Approche en matière de sécurité nationale",
@@ -2455,6 +2498,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Public servants must not input personal information into publicly available online generative AI tools. Don’t enter sensitive or personal information into any tools not managed by the GC. To support public servants considering the use of these tools in their daily work, a concise summary of this guide offering do’s and don’ts is also available.",
    "cited": [
     "GenAI Guide — Privacy considerations",
@@ -2510,6 +2554,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Les fonctionnaires ne doivent pas entrer de renseignements personnels dans des outils d’IA générative accessibles au public en ligne. Ne pas saisir de renseignements sensibles ou personnels dans des outils qui ne sont pas gérés par le GC. Les risques pour la protection de la vie privée dépendront de la façon dont le système d’IA générative est utilisé, de la façon dont il traite les informations sur les personnes et s’il est accessible au public en ligne ou s’il est déployé sur le réseau sécurisé du gouvernement.",
    "cited": [
     "Guide IA générative — Considérations relatives à la protection de la vie privée",
@@ -2565,6 +2610,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "The Directive on Automated Decision-Making applies to automated systems that are used to support or make administrative decisions, including systems that rely on AI. Not all uses of generative AI are subject to the directive. The directive applies to generative AI systems when they are used to make or inform administrative decisions.",
    "cited": [
     "GenAI Guide — Does the Directive on Automated Decision-Making apply?",
@@ -2620,6 +2666,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "La Directive sur la prise de décisions automatisée s’applique aux systèmes automatisés utilisés pour appuyer ou prendre des décisions administratives, y compris les systèmes qui s’appuient sur l’IA. Toutefois, l’IA générative n’est peut-être pas adaptée à la prise de décisions administratives. La Directive s’applique aux systèmes d’IA générative lorsqu’ils sont utilisés pour prendre ou éclairer des décisions administratives.",
    "cited": [
     "Guide IA générative — La Directive sur la prise de décisions automatisée s’applique-t-elle?",
@@ -2675,6 +2722,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Seek the approval of the institutional chief security officer before using, procuring or deploying generative AI for protected or other sensitive information. The protection of personal, classified, protected and proprietary information is critical when using generative AI systems. Ask legal services, the institutional chief security officer, and the privacy team to review a supplier’s terms of use, privacy policy and other legal documents before using any system to process sensitive or proprietary information.",
    "cited": [
     "GenAI Guide — a. Protection of information",
@@ -2730,6 +2778,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Obtenir l’approbation du (de la) dirigeant(e) principal(e) de la sécurité de l’institution avant d’utiliser, d’acquérir ou de déployer une IA générative pour traiter des renseignements protégés ou d’autres renseignements sensibles. 4.1.21 Veiller à ce que les renseignements de nature délicate sous le contrôle du ministère soient protégés conformément à la Politique sur la sécurité du gouvernement et à toute autre loi, politique ou entente pertinente. Demander aux services juridiques, au bureau principal de la sécurité de l’institution et à l’équipe responsable de la protection de la vie privée d’examiner les conditions d’utilisation, la politique sur la protection de la vie privée et les autres documents juridiques d’un fournisseur avant d’utiliser un système pour traiter des informations sensibles ou de nature exclusive.",
    "cited": [
     "Guide IA générative — a. Protection des renseignements",
@@ -2785,6 +2834,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Federal institutions should experiment with low-risk uses before they consider higher‑risk uses. Federal institutions should explore how they could use generative AI tools to support their operations and improve outcomes for Canadians. Not all uses of generative AI are subject to the directive.",
    "cited": [
     "GenAI Guide — Recommended approach",
@@ -2840,6 +2890,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Les institutions fédérales devraient expérimenter des utilisations à faible risque avant d’envisager des utilisations à risque plus élevé. consulter les intervenants comme les utilisateurs finaux, les groupes de représentants des clients et les agents négociateurs avant les déploiements à risque plus élevé. Les risques pour la protection de la vie privée dépendront de la façon dont le système d’IA générative est utilisé, de la façon dont il traite les informations sur les personnes et s’il est accessible au public en ligne ou s’il est déployé sur le réseau sécurisé du gouvernement.",
    "cited": [
     "Guide IA générative — Approche recommandée",
@@ -2895,6 +2946,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Don’t use generative AI tools to recommend, make or interpret policy. enabling access to online generative AI tools, in alignment with the Policy on Service and Digital (requirement 4.4.2.5) and the Directive on Service and Digital Appendix A: Use the “opt-out” feature, where possible, to ensure that prompts are not used to train or further develop an AI system.",
    "cited": [
     "GenAI Guide — Frequently asked questions",
@@ -2950,6 +3002,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "N’utilisez pas d’outils d’IA générative pour recommander, élaborer ou interpréter une politique. Puis-je utiliser l’IA générative au moment d’élaborer des politiques?. Puis-je utiliser l’IA générative pour élaborer du contenu pour les communications publiques (par exemple, des publications Web, les médias sociaux)?.",
    "cited": [
     "Guide IA générative — Foire aux questions",
@@ -3005,6 +3058,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Using a generative AI tool to summarize information for your director to prepare them for a meeting — Information you could provide: Using a generative AI tool to summarize articles for a monthly newsletter posted on a collaborative site — Information you could provide: Ask legal services, the institutional chief security officer, and the privacy team to review a supplier’s terms of use, privacy policy and other legal documents before using any system to process sensitive or proprietary information.",
    "cited": [
     "GenAI Guide — Frequently asked questions",
@@ -3060,6 +3114,7 @@
    "hit@k": 1,
    "rr": 0.5,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Dois-je enregistrer mon utilisation des outils d’IA générative?. Utiliser un outil d’IA générative pour résumer les renseignements destinés à votre directeur afin de le préparer à une réunion. Pratiques exemplaires pour tous les utilisateurs de l’IA générative dans les institutions fédérales.",
    "cited": [
     "Guide IA générative — Foire aux questions",
@@ -3115,6 +3170,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "6.2 This policy does not apply to the Bank of Canada. 6.3 This policy does not apply to national security systems, except where the Chief Information Officer of Canada is identified as the system business owner. exempt bank (fichier inconsultable):",
    "cited": [
     "PPP 6.1–6.2",
@@ -3170,6 +3226,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "6.2 La présente politique ne s’applique pas à la Banque du Canada. Bureau du vérificateur général Bureau du directeur général des élections Commissariat au lobbying du Canada Commissariat aux langues officielles Commissariat à l’information du Canada Commissariat à la protection de la vie privée du Canada Commissariat à l’intégrité du secteur public du Canada 6.5.2 Les sections suivantes ne s’appliquent pas aux agents du Parlement : Bureau du vérificateur général du Canada Bureau du directeur général des élections du Canada Commissariat au lobbying du Canada Commissariat aux langues officielles Commissariat à l’information du Canada Commissariat à la protection de la vie privée du Canada Commissariat à l’intégrité du secteur public du Canada 6.4.2 Les agents du Parlement sont les uniques responsables de la surveillance et de veiller à la conformité à la politique au sein de leur organisation ainsi qu’aux mesures à prendre en cas de non-conformité, conformément aux instruments du Conseil du Trésor du Canada servant à gérer la conformité.",
    "cited": [
     "PPVP 6.1–6.2",
@@ -3225,6 +3282,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "4.2.8 Ensuring that, when applicable, privacy impact assessments and multi-institutional privacy impact assessments are developed, maintained and summaries published; 6.1.1 Completing, approving and publishing the final results of an algorithmic impact assessment in an accessible format on the Open Government Portal prior to the production of any automated decision system. When institutions are considering procuring, developing or deploying a generative AI tool, privacy officials must be consulted to determine whether a Privacy Impact Assessment is needed to identify and mitigate privacy risks ahead of deployment.",
    "cited": [
     "PPP 4.2.4–4.2.9",
@@ -3280,6 +3338,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "4.2.8 S’il y a lieu, veiller à la réalisation, la mise à jour et la publication des résumés des évaluations des facteurs relatifs à la vie privée, notamment les évaluations des facteurs relatifs à la vie privée multi-institutionnelles. Les activités de couplage des données, l’usage du numéro d’assurance sociale et toutes les activités pour lesquelles des évaluations des facteurs relatifs à la vie privée ont été effectuées doivent être mentionnés dans les fichiers de renseignements personnels, le cas échéant. évaluation des facteurs relatifs à la vie privée (privacy impact assessment):",
    "cited": [
     "PPVP 4.2.4–4.2.9",
@@ -3335,6 +3394,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "4.3.1 Chairing a departmental architecture review board that is mandated to review and approve the architecture of all departmental digital initiatives and ensure their alignment with enterprise architectures and standards; Under subsections 4.1.1.2 and 4.1.1.2.3 of the Directive on Service and Digital, exceptions to requirements under directives in the service and digital policy suite must be sought through the Government of Canada’s Enterprise Architecture Review Board (GC EARB). 4.3.4 Ensuring that proposals to the GC Enterprise Architecture Review Board are submitted after review of concept cases for digital projects according to the “Mandatory Procedures for Concept Cases for Digitally Enabled Projects” and before the development of a Treasury Board submission or departmental business case;",
    "cited": [
     "DSD 4.3.1",
@@ -3390,6 +3450,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "4.3.1 Présider un conseil d’examen de l’architecture ministériel dont le mandat est de revoir et d’approuver l’architecture de toutes les initiatives numériques ministérielles et d’assurer leur harmonisation avec les architectures et normes intégrées. 4.4.13 Offrir des conseils au président du Conseil du Trésor du Canada afin d’appuyer l’examen par le Conseil du Trésor du plan d’investissement de SPC, pour veiller à ce qu’il soit harmonisé avec l’orientation stratégique et les priorités pangouvernementales, et pour évaluer les progrès réalisés. … 4.3.2 Présenter au conseil d’examen de l’architecture intégrée du gouvernement du Canada des propositions liées à la conception, à l’élaboration, à l’installation et à la mise en œuvre d’initiatives numériques :",
    "cited": [
     "DSN 4.3.1",

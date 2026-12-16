@@ -3,13 +3,14 @@
     python -m policypair.fetch            # skip files that already exist
     python -m policypair.fetch --force
 
-Pages are public Government of Canada content under the Open Government
-Licence – Canada. Requests are sequential and spaced out to be polite
+Pages are public Government of Canada content, reproduced here for
+non-commercial use under the Canada.ca terms (see NOTICE.md). Requests are sequential and spaced out to be polite
 (tbs-sct.canada.ca rate-limits bursts).
 """
 from __future__ import annotations
 
 import argparse
+import re
 import time
 import urllib.request
 
@@ -32,6 +33,8 @@ def fetch(force: bool = False, delay: float = 3.0) -> None:
                 html = r.read().decode("utf-8")
             if "<title>Request Rejected" in html:
                 raise RuntimeError(f"rate-limited on {d['url'][lang]}; retry later")
+            # Analytics and site scripts are not policy text; do not keep or republish them.
+            html = re.sub(r"<script\b.*?</script\s*>", "", html, flags=re.S | re.I)
             out.write_text(html, encoding="utf-8")
             print(f"saved {out.name} ({len(html):,} chars)")
             time.sleep(delay)

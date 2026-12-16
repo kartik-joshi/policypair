@@ -103,7 +103,8 @@ def test_long_clauses_split_identically_in_both_languages(chunks):
 
 def test_sources_manifest_records_urls_and_licence():
     s = load_sources()
-    assert "Open Government Licence" in s["licence"]["name"]
+    assert s["licence"]["url"].startswith("https://www.canada.ca/") and s["licence"]["retrieved"]
+    assert "non-commercial" in s["licence"]["attribution"]
     for d in s["documents"]:
         assert d["url"]["en"].startswith("https://") and d["url"]["fr"].startswith("https://")
         assert set(d["title"]) == {"en", "fr"}

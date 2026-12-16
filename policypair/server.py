@@ -1,7 +1,8 @@
 """HTTP API + single-page UI.
 
     .venv/bin/python -m policypair.server            # http://127.0.0.1:8000
-    PP_BACKEND=offline .venv/bin/python -m policypair.server
+    PP_BACKEND=demo|offline|cohere  overrides the default, which is cohere when a key
+    is configured and otherwise demo (recorded Cohere answers to the example questions).
 
 Endpoints
   GET  /api/health     backend, models, corpus size
@@ -25,9 +26,9 @@ from pydantic import BaseModel, Field
 
 from . import __version__, usage
 from .backends import get_backend
-from .config import EVAL_DIR, settings as load_settings
-from .evaluate import load_questions
-from .guard import BasicAuth, DailyBudget, RateLimiter, SecurityHeaders, client_ip, too_many
+from .config import cohere_api_key, settings as load_settings
+from .demo import NotRecorded, example_questions
+from .guard import BasicAuth, DailyBudget, RateLimiter, SecurityHeaders, client_ip, problem
 from .ingest import Chunk, load_chunks, load_sources
 from .pipeline import Answer, PolicyPair, detect_lang
 
@@ -81,7 +82,10 @@ def answer_view(a: Answer, pp: PolicyPair) -> dict:
 def create_app(backend=None, chunks: list[Chunk] | None = None, *, limiter: RateLimiter | None = None,
                budget: DailyBudget | None = None) -> FastAPI:
     s = load_settings()
-    be = backend or get_backend(os.getenv("PP_BACKEND", "auto"), s)
+    be = backend or get_backend(os.getenv("PP_BACKEND") or ("cohere" if cohere_api_key() else "demo"), s)
+    if be.name == "cohere":
+        be.max_retries = min(be.max_retries, 2)   # someone is waiting: fail in seconds, not minutes
+    mode = "demo" if getattr(be, "demo", False) else be.name
     chunks = chunks or load_chunks()
     pp = PolicyPair(chunks, be, s)
     lock = threading.Lock()          # one generation at a time keeps us under rate limits
@@ -89,6 +93,7 @@ def create_app(backend=None, chunks: list[Chunk] | None = None, *, limiter: Rate
     limiter = limiter or RateLimiter(_env_int("PP_RATE_PER_MIN", 8))
     budget = budget or DailyBudget(_env_int("PP_DAILY_BUDGET", 200))
     trust_proxy = os.getenv("PP_TRUST_PROXY", "0") == "1"
+    hops = _env_int("PP_TRUSTED_HOPS", 1)
     expose_usage = os.getenv("PP_EXPOSE_USAGE", "0") == "1"
 
     app = FastAPI(title="PolicyPair", version=__version__, docs_url=None, redoc_url=None,
@@ -103,7 +108,7 @@ def create_app(backend=None, chunks: list[Chunk] | None = None, *, limiter: Rate
         models = ({"embed": s.embed_model, "rerank": s.rerank_model, "chat": s.chat_model}
                   if be.name == "cohere" else {"embed": "offline", "rerank": "offline",
                                                "chat": "extractive"})
-        return {"ok": True, "backend": be.name, "models": models,
+        return {"ok": True, "backend": mode, "models": models,
                 "chunks": len(chunks), "pairs": len(pp.pairs), "index": pp.index_source,
                 "documents": [{"doc_id": d["doc_id"], "title": d["title"], "url": d["url"]}
                               for d in sources["documents"]],
@@ -111,40 +116,41 @@ def create_app(backend=None, chunks: list[Chunk] | None = None, *, limiter: Rate
 
     @app.get("/api/examples")
     def examples():
-        path = EVAL_DIR / "questions.jsonl"
-        qs = load_questions(path) if path.exists() else []
-        pick = ["p09", "p08", "p22", "p19", "p27", "p21"]
-        out = {"en": [], "fr": []}
-        for q in qs:
-            if q["pair"] in pick:
-                out[q["lang"]].append({"pair": q["pair"], "question": q["question"]})
-        return out
+        return example_questions()
 
     @app.post("/api/ask")
     def ask(req: AskRequest, request: Request):
         q = req.question.strip()
         if len(q) < 3:
             raise HTTPException(422, "question too short")
-        ok, retry = limiter.allow(client_ip(request, trust_proxy))
+        ok, retry = limiter.allow(client_ip(request, trust_proxy, hops))
         if not ok:
-            return too_many(retry, "Too many questions from this address; please wait a minute.")
-        if not budget.available():
-            return too_many(3600, "This demo has reached its daily question budget; "
-                                  "please try again tomorrow.")
+            return problem(429, "rate", "Too many questions from this address; please wait a minute.", retry)
         t0 = time.monotonic()
         lang = detect_lang(q) if req.lang == "auto" else req.lang
         langs = [lang, "fr" if lang == "en" else "en"] if req.compare else [lang]
         try:
-            with lock:
-                answers = {L: pp.answer(q, L) for L in langs}
+            with lock:               # budget is checked and spent under the lock: no overshoot
+                if not budget.available(len(langs)):
+                    return problem(429, "budget", "This demo has reached its daily question budget; "
+                                                         "please try again tomorrow.", 3600)
+                answers = {}
+                for L in langs:
+                    answers[L] = pp.answer(q, L)
+                    if not answers[L].cached:
+                        budget.spend()
+        except NotRecorded:
+            return problem(503, "demo_only", "Demo mode only has recorded answers to the example "
+                                             "questions. Add a Cohere API key to ask your own.")
         except Exception as e:      # surface API errors (rate limit, auth) without stack traces
             status = getattr(e, "status_code", None)
+            log.warning("model backend error: %s status=%s", type(e).__name__, status)
+            if status == 429 and "/ month" in str(getattr(e, "body", "")).lower():
+                return problem(503, "quota", "The Cohere key has used up its monthly quota.")
             if status == 429:
-                raise HTTPException(429, "Rate limit reached on the model API; try again in a minute.")
-            raise HTTPException(502, f"Model backend error: {type(e).__name__}")
+                return problem(429, "busy", "Rate limit reached on the model API; try again in a minute.", 60)
+            return problem(502, "backend", f"Model backend error: {type(e).__name__}")
         billed = sum(1 for a in answers.values() if not a.cached)
-        if billed:
-            budget.spend(billed)
         # Log metadata only, never the question text (it may contain personal information).
         log.info("ask lang=%s compare=%s billed=%d sources=%s ms=%d", lang, req.compare, billed,
                  [len(a.cited) for a in answers.values()], (time.monotonic() - t0) * 1000)
@@ -175,8 +181,8 @@ def main() -> None:
     import uvicorn
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     port = int(os.getenv("PORT", "8000"))
-    uvicorn.run(create_app(), host=os.getenv("HOST", "127.0.0.1"), port=port,
-                proxy_headers=os.getenv("PP_TRUST_PROXY", "0") == "1", forwarded_allow_ips="*")
+    # proxy_headers off: guard.client_ip reads X-Forwarded-For itself, from the trusted end.
+    uvicorn.run(create_app(), host=os.getenv("HOST", "127.0.0.1"), port=port, proxy_headers=False)
 
 
 if __name__ == "__main__":

@@ -108,8 +108,9 @@
    }
   },
   "set": "hard",
-  "seconds": 481.6,
-  "section_cap": 0
+  "seconds": 0.1,
+  "section_cap": 0,
+  "query_rewrite": false
  },
  "rows": [
   {
@@ -148,6 +149,7 @@
    "hit@k": 1,
    "rr": 0.5,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "The Directive on Automated Decision-Making (DADM) applies to your program.\n\nBefore you switch on your machine-learning model, you must publish the final results of an algorithmic impact assessment (DADM, 6.1.1).\n\nYou must also publish an explanation of how the system works in general (DADM, Appendix C, Explanation (section 6.2.3), Level I).\n\nYou must publish information on the effectiveness and efficiency of the automated decision system in meeting program objectives (DADM, 6.5.1).\n\nYou must publish information on how the use of the automated decision system is fair and transparent and does not violate human rights and freedoms (DADM, 6.5.2).",
    "cited": [
     "DADM 6.1.1–6.1.3",
@@ -205,6 +207,7 @@
    "hit@k": 1,
    "rr": 0.16666666666666666,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "La Directive sur la prise de décisions automatisée s'applique à votre programme. Avant de mettre en service un modèle d'apprentissage automatique pour noter les demandes de prestations, vous devez publier les éléments suivants :\n\n- Un avis précisant que le processus décisionnel est exécuté ou assisté par un système décisionnel automatisé (DPDA 6.2.1).\n- Une explication détaillée de la façon dont la décision a été prise et la raison pour laquelle elle l'a été (DPDA 6.2.3).\n- Des renseignements sur l'efficacité et l'efficience des systèmes décisionnels automatisés par rapport aux objectifs du programme (DPDA 6.5.1).\n- Des renseignements sur le Portail gouvernemental ouvert visant à expliquer en quoi l'exploitation du système de décision automatisé est équitable, transparente et conforme aux droits et libertés de la personne (DPDA 6.5.2).\n\nL'avis et l'explication doivent être rédigés en langage clair et affichés de manière à ce qu'ils soient bien en vue (DPDA 6.2.2).",
    "cited": [
     "DPDA 6.2.1–6.2.5",
@@ -264,6 +267,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "The Directive on Automated Decision-Making (6.3.12) requires consultation with the department's legal services from the concept stage of an automation project to ensure that the use of the automated decision system is compliant with applicable legal requirements.\n\nThe Guide on the Scope of the Directive on Automated Decision-Making states that not all government decisions are administrative, and automating non-administrative decisions is not subject to the directive. Departmental legal services should be consulted when help is needed to determine whether a decision is administrative.",
    "cited": [
     "DADM 6.3.10–6.3.13",
@@ -325,6 +329,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "La Directive sur la prise de décisions automatisée exige de consulter l’unité des services juridiques de votre ministère dès la phase de conception d’un projet d’automatisation (6.3.12). Cela permet de veiller à ce que l’exploitation du système décisionnel automatisé soit conforme aux exigences juridiques applicables.",
    "cited": [
     "DPDA 6.3.10–6.3.13",
@@ -386,6 +391,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "The Directive on Automated Decision-Making (DADM) 6.2.6 states that if using a proprietary licence, the department responsible for the automated decision system must retain the right to access, test and monitor the automated decision system, including all released versions of proprietary software components, in case it is necessary for a specific audit, investigation, inspection, examination, enforcement action, or judicial proceeding.\n\nThe department responsible for the automated decision system must also retain the right to authorise external parties to review, test, monitor, and audit these components as necessary.",
    "cited": [
     "DADM 6.2.6"
@@ -437,6 +443,7 @@
    "hit@k": 1,
    "rr": 0.3333333333333333,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "La Directive sur la prise de décisions automatisée exige que le ministère responsable du système décisionnel automatisé se réserve un droit d’accès à ce dernier, de même qu’à toutes les versions publiées des composants logiciels exclusifs, qui lui permette d’effectuer des essais et un suivi, si de telles mesures s’avèrent nécessaires à des fins d’audit, d’enquête, d’inspection, d’examen, d’application de la loi ou de procédure judiciaire, sous réserve de garanties contre une divulgation non autorisée (6.2.6.1). Ce droit d’accès doit également permettre au ministère responsable du système décisionnel automatisé d’autoriser des tiers à examiner les composants, à les mettre à l’essai et à en faire le suivi, au besoin (6.2.6.2).",
    "cited": [
     "DPDA 6.2.6"
@@ -488,6 +495,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "The Directive on Automated Decision-Making does not apply to a chatbot that directs a client to government websites.\n\nThe directive applies to departments using automated decision systems to fully or partially automate an administrative decision. Automated decision systems include those that rely on artificial intelligence (AI) and other technologies. An administrative decision is any decision that has the potential to affect legal rights, privileges or interests.",
    "cited": [
     "ADM Scope Guide — Examples of system activities that are in or out of scope of the directive",
@@ -549,6 +557,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Non, un robot conversationnel qui dirige un client vers les sites Web du gouvernement n'est pas visé par la Directive sur la prise de décisions automatisée.\n\nLes systèmes qui ne relèvent pas de la directive sont ceux qui automatisent les calculs, mettent en œuvre les critères simples définis par des lois ou des règlements, ou suivent les règles définies par des lois d'une manière qui ne remplace pas le jugement.",
    "cited": [
     "Guide portée DPDA — Exemples d’activités du système auxquelles s’applique ou non la directive",
@@ -602,6 +611,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "The Directive on Automated Decision-Making is reviewed every two years, and as determined by the Chief Information Officer of Canada.",
    "cited": [
     "DADM 1.1–1.3"
@@ -653,6 +663,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "La directive sur les décisions automatisées est réexaminée tous les deux ans, ou à la demande du dirigeant principal ou de la dirigeante principale de l’information du Canada (DPDA 1.3).",
    "cited": [
     "DPDA 1.1–1.3"
@@ -704,6 +715,7 @@
    "hit@k": 1,
    "rr": 0.16666666666666666,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "The Directive on Automated Decision-Making requires human overrides of the decision or assessment made by the system to be documented (6.3.4).",
    "cited": [
     "DADM 6.3.4–6.3.6"
@@ -755,6 +767,7 @@
    "hit@k": 1,
    "rr": 0.5,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "La Directive sur la prise de décisions automatisée exige de consigner toute dérogation du personnel à la décision ou à l’évaluation du système (6.3.4).",
    "cited": [
     "DPDA 6.3.4–6.3.6"
@@ -806,6 +819,7 @@
    "hit@k": 1,
    "rr": 0.2,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "The GenAI Guide does not explicitly state whether you can paste a client's case file into ChatGPT to get a quick summary. However, it does mention that generating a summary of client information is considered a higher-risk use of generative AI tools and that federal institutions should experiment with low-risk uses before considering higher-risk uses.\n\nAdditionally, the guide emphasizes that when using generative AI tools, you are responsible for ensuring that the data you input does not include personal, protected, classified, or other sensitive information, unless you have confirmed that the tool is appropriate for the security classification of the information. \n\nSection 6 of Values Alive: A Discussion Guide to the “Values and Ethics Code for the Public Sector” should be referred to for guidance on ethical decision-making regarding the use of generative AI tools.",
    "cited": [
     "GenAI Guide — Challenges and opportunities",
@@ -867,6 +881,7 @@
    "hit@k": 0,
    "rr": 0.0,
    "recall@pool": 0,
+   "rewrite": null,
    "answer": "Non, selon le Guide IA générative et la Directive sur la prise de décisions automatisée, produire un résumé des renseignements d’un client est considéré comme une utilisation à risque plus élevé de l'IA générative.\n\nLes institutions fédérales devraient expérimenter des utilisations à faible risque avant d’envisager des utilisations à risque plus élevé. Elles devraient toujours adapter les pratiques exemplaires et les mesures d’atténuation des risques à chaque utilisation.",
    "cited": [
     "Guide IA générative — Approche recommandée",
@@ -920,6 +935,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "The GenAI Guide states that generative AI technologies can produce content that appears to be well developed, credible and reasonable but that is in fact inaccurate, nonsensical or inconsistent with source data. This content is sometimes referred to as a “hallucination”.\n\nGenerative AI tools can produce content that is discriminatory or not representative, or that includes biases or stereotypes (for example, biases relating to multiple and intersecting identity factors such as gender, race and ethnicity).\n\nContent generated by AI tools may not provide a holistic view of an issue. Instead, it may focus on prevalent perspectives in the training data.\n\nContent might be out of date, depending on the time period the training data covers and whether the system has live access to recent data.\n\nThere may also be differences in the quality of the outputs in English and French, depending on the model, task and prompt. The output quality in each language should be evaluated to ensure compliance with official language requirements.",
    "cited": [
     "GenAI Guide — c. Quality",
@@ -981,6 +997,7 @@
    "hit@k": 0,
    "rr": 0.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Il n'y a pas d'exigence spécifique pour vérifier si le contenu généré par l'IA est inventé. Cependant, le Guide IA générative indique que vous devez vous assurer que le contenu généré est exact, clair, non partisan et non biaisé.\n\nVous devez également informer la direction que vous avez utilisé un outil d'IA générative dans le processus de rédaction.",
    "cited": [
     "Guide IA générative — Foire aux questions",
@@ -1042,6 +1059,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Individuals from departments may contact ai-ia@tbs-sct.gc.ca for any questions regarding this directive, including the Algorithmic Impact Assessment tool.",
    "cited": [
     "DADM 10.1–10.2"
@@ -1093,6 +1111,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Le personnel des ministères peut envoyer un courriel à ai-ia@tbs-sct.gc.ca pour poser des questions sur l’outil d’évaluation de l’incidence algorithmique (Directive sur la prise de décisions automatisée, 10.2).",
    "cited": [
     "DPDA 10.1–10.2"
@@ -1144,6 +1163,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "The Policy on Privacy Protection does cover Crown corporations, but not the Bank of Canada.",
    "cited": [
     "PPP 6.1–6.2",
@@ -1197,6 +1217,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "La Politique sur la protection de la vie privée s'applique aux institutions fédérales, y compris toute société d'État mère ou filiale à cent pour cent d'une telle société, à l'exception de la Banque du Canada (PPVP 6.1–6.2).",
    "cited": [
     "PPVP 6.1–6.2",
@@ -1258,6 +1279,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "The Directive on Automated Decision-Making applies to generative AI systems when they are used to make or inform administrative decisions.\n\nInstitutions must make sure they meet the requirements of the directive, which include completing the Algorithmic Impact Assessment (AIA) and other requirements that support transparency, quality assurance and procedural fairness.\n\nInstitutions must also consult with stakeholders in their institution, including the legal services team, the offices of the chief security officer, chief information officer and chief data officer, GBA+ experts, and the privacy team.\n\nThey must also understand how the tool produces its outputs and can find the data it relied on.",
    "cited": [
     "GenAI Guide — Does the Directive on Automated Decision-Making apply?",
@@ -1319,6 +1341,7 @@
    "hit@k": 1,
    "rr": 0.5,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "La Directive sur la prise de décisions automatisée s’applique aux systèmes d’IA générative lorsqu’ils sont utilisés pour prendre ou éclairer des décisions administratives comme l’admissibilité à des prestations.\n\nAvant d’utiliser l’IA générative, un ministère doit :\n- Consulter les intervenants de l’institution, y compris l’équipe des services juridiques, les bureaux principaux de la sécurité, de l’information et des données, les experts en matière d’ACS Plus et l’équipe responsable de la protection de la vie privée, pour veiller à ce que l’IA générative puisse être utilisée aux fins déterminées et pour cerner et atténuer les risques.\n- S’assurer de comprendre comment l’outil produit ses résultats et de pouvoir trouver les données sur lesquelles il s’appuie.\n- S’assurer de respecter les exigences de la Directive, qui comprennent l’évaluation de l’incidence algorithmique (EIA) et d’autres exigences qui appuient la transparence, l’assurance de la qualité et l’équité procédurale.",
    "cited": [
     "Guide IA générative — Foire aux questions",
@@ -1380,6 +1403,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "The Directive on Automated Decision-Making (DADM) requires documentation of decisions and assessments made or assisted by automated decision systems (6.2.7). This includes client feedback, unexpected impacts, human overrides, and other system failures (6.3.4).\n\nThe Directive on Service and Digital also requires Government of Canada employees to document their activities and decisions of business value, including records of decisions to develop or deploy a generative AI tool and steps taken to ensure that the tool produces appropriate and accurate outputs.",
    "cited": [
     "DADM 6.2.7",
@@ -1441,6 +1465,7 @@
    "hit@k": 0,
    "rr": 0.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "La Directive sur la prise de décisions automatisée exige de consigner la rétroaction de la clientèle, toute incidence imprévue, toute dérogation du personnel à la décision ou à l’évaluation du système ainsi que toute autre défaillance du système (6.3.4).",
    "cited": [
     "Guide portée DPDA — Introduction",
@@ -1498,6 +1523,7 @@
    "hit@k": 1,
    "rr": 0.3333333333333333,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "The assumption that a Level III system requires human involvement is correct.\n\nFor a Level III system, the final decision must be made by a human, and decisions cannot be made without clearly defined human involvement during the decision-making process. Humans review the decisions or recommendations made by the system for accuracy and appropriateness, and are involved in ongoing quality assurance, with the ability to intervene in the making of decisions and assessments.\n\nThe Deputy Head approves the system to operate.",
    "cited": [
     "DADM — Appendix C - Impact Level Requirements (Ensuring human involvement (section 6.3.13))",
@@ -1551,6 +1577,7 @@
    "hit@k": 1,
    "rr": 0.3333333333333333,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "La décision définitive doit être prise par le personnel, selon la Directive sur la prise de décisions automatisée, 6.3.13. Les décisions ne peuvent être prises sans une participation clairement définie du personnel au cours du processus décisionnel. Le personnel examine les décisions ou les recommandations générées par le système pour vérifier qu’elles sont exactes et appropriées. Il doit prendre part à l’assurance qualité et peut intervenir dans le processus de décision et d’évaluation du système.\n\nL’administrateur général ou administratrice générale doit approuver l’exploitation du système, selon la Directive sur la prise de décisions automatisée, 6.3.14.",
    "cited": [
     "DPDA — Annexe C – Exigences par niveau d’incidence (Participation humaine (section 6.3.13))",
@@ -1604,6 +1631,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "The Directive on Automated Decision-Making lists the following as agents of Parliament:\n- Office of the Auditor General of Canada\n- Office of the Chief Electoral Officer\n- Office of the Commissioner of Lobbying of Canada\n- Office of the Commissioner of Official Languages\n- Office of the Information Commissioner of Canada\n- Office of the Privacy Commissioner of Canada\n- Office of the Public Sector Integrity Commissioner of Canada\n\nThe following requirements do not apply to agents of Parliament:\n- 6.2.2.1\n- 7.4\n- 6.1.1\n- 6.5.1\n- 6.5.2\n\nThe Policy on Service and Digital lists the following as agents of Parliament:\n- Office of the Auditor General\n- Office of the Chief Electoral Officer\n- Office of the Commissioner of Lobbying of Canada\n- Office of the Commissioner of Official Languages\n- Office of the Information Commissioner of Canada\n- Office of the Privacy Commissioner of Canada\n- Office of the Public Sector Integrity Commissioner of Canada\n\nThe following requirements do not apply to agents of Parliament:\n- 4.1.6\n- 4.1.7\n- 4.1.27\n- 4.3.1\n- 4.4.2\n- 4.4.3\n- 4.4.4\n- 4.4.7\n- 4.4.8\n- 4.4.9\n- 4.4.15\n- 7.1\n\nThe Directive on Service and Digital lists the following as agents of Parliament:\n- Office of the Auditor General\n- Office of the Chief Electoral Officer\n- Office of the Commissioner of Lobbying of Canada\n- Office of the Commissioner of Official Languages\n- Office of the Information Commissioner of Canada\n- Office of the Privacy Commissioner of Canada\n- Office of the Public Sector Integrity Commissioner of Canada\n\nThe following requirements do not apply to agents of Parliament:\n- 4.3.1\n- 4.3.2\n- 4.3.3\n- 4.3.4\n- 4.3.5\n- 4.3.10\n- 4.3.12\n- 4.3.25",
    "cited": [
     "DADM 8.3",
@@ -1659,6 +1687,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Les organisations suivantes sont considérées comme des mandataires du Parlement aux fins de la Directive sur la prise de décisions automatisée :\n- Bureau du vérificateur général du Canada\n- Bureau du directeur général des élections\n- Commissariat au lobbying du Canada\n- Commissariat aux langues officielles\n- Commissariat à l’information du Canada\n- Commissariat à la protection de la vie privée du Canada\n- Commissariat à l’intégrité du secteur public du Canada\n\nLes paragraphes suivants ne s’appliquent pas aux organisations mandataires du Parlement :\n- 6.2.2.1\n- 7.4\n- 6.1.1\n- 6.5.1\n- 6.5.2\n- 6.3.14\n- Annexe C",
    "cited": [
     "DPDA 8.3"
@@ -1710,6 +1739,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "The Directive on Automated Decision-Making (DADM) Appendix C states that Level I and Level II training requirements are the same, while Level III and Level IV are also the same.\n\nLevel I and II training requirements are:\n- Role-based training on how to appropriately use and explain the functionalities of the automated decision system, at a high level.\n\nLevel III and IV training requirements are:\n- Role-based training on how to appropriately manage, secure, and use the functionalities and explain the capabilities of the automated decision system, including: the technical aspects of the automated decision system to ensure an up-to-date understanding of the how the system works\n- Potential impacts of the automated decision system on privacy, fairness, and human rights and how to detect them\n- How to evaluate and, if necessary, override decisions\n- Training must be recurring",
    "cited": [
     "DADM — Appendix C - Impact Level Requirements (Training (section 6.3.9))"
@@ -1761,6 +1791,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "La Directive sur la prise de décisions automatisée, section 6.3.9, stipule que les exigences de formation pour un système de niveau I et un système de niveau III sont les suivantes :\n\n**Niveau I** : Offrir une formation fondée sur les différents rôles visant à expliquer brièvement les fonctions du système décisionnel automatisé et leur utilisation appropriée.\n\n**Niveau III** : Offrir une formation fondée sur les différents rôles qui porte sur la gestion, la protection et l’utilisation appropriées des fonctions du système décisionnel automatisé et la présentation de ses capacités, notamment en ce qui concerne ce qui suit : les aspects techniques du système décisionnel automatisé en vue de garantir une connaissance à jour du fonctionnement du système; les incidences potentielles du système décisionnel automatisé sur la vie privée, l'équité et les droits de la personne, et la manière de les détecter; la manière d'évaluer et, au besoin, d'annuler des décisions. La formation doit être récurrente.",
    "cited": [
     "DPDA — Annexe C – Exigences par niveau d’incidence (Formation (section 6.3.9))"
@@ -1812,6 +1843,7 @@
    "hit@k": null,
    "rr": null,
    "recall@pool": null,
+   "rewrite": null,
    "answer": "I'm sorry, I cannot answer your question. The documents provided do not contain information about meal per diem for a public servant travelling to Ottawa.",
    "cited": [],
    "cited_pairs": [],
@@ -1859,6 +1891,7 @@
    "hit@k": null,
    "rr": null,
    "recall@pool": null,
+   "rewrite": null,
    "answer": "Je ne peux pas répondre à votre question, car les extraits fournis ne contiennent pas d'informations sur les indemnités de repas pour les fonctionnaires en déplacement.",
    "cited": [],
    "cited_pairs": [],
@@ -1906,6 +1939,7 @@
    "hit@k": null,
    "rr": null,
    "recall@pool": null,
+   "rewrite": null,
    "answer": "I'm sorry, I cannot answer your question. The Directive on Automated Decision-Making does not specify how many automated decision systems Immigration, Refugees and Citizenship Canada has deployed.",
    "cited": [
     "DADM 1.1–1.3",
@@ -1967,6 +2001,7 @@
    "hit@k": null,
    "rr": null,
    "recall@pool": null,
+   "rewrite": null,
    "answer": "Je ne peux pas répondre à votre question, car les extraits fournis ne mentionnent pas le nombre de systèmes décisionnels automatisés déployés par Immigration, Réfugiés et Citoyenneté Canada.",
    "cited": [],
    "cited_pairs": [],
@@ -2014,6 +2049,7 @@
    "hit@k": null,
    "rr": null,
    "recall@pool": null,
+   "rewrite": null,
    "answer": "I'm sorry, I cannot answer your question. The documents provided do not contain information about the deadline to appeal an access to information decision to the Federal Court.",
    "cited": [],
    "cited_pairs": [],
@@ -2061,6 +2097,7 @@
    "hit@k": null,
    "rr": null,
    "recall@pool": null,
+   "rewrite": null,
    "answer": "Je ne peux pas répondre à votre question, car les extraits fournis ne mentionnent pas les délais pour interjeter appel d'une décision en matière d'accès à l'information devant la Cour fédérale.",
    "cited": [],
    "cited_pairs": [],
@@ -2108,6 +2145,7 @@
    "hit@k": null,
    "rr": null,
    "recall@pool": null,
+   "rewrite": null,
    "answer": "The Policy on Service and Digital does not provide the salary range of the Chief Information Officer of Canada.",
    "cited": [
     "PSD 4.4.6",
@@ -2169,6 +2207,7 @@
    "hit@k": null,
    "rr": null,
    "recall@pool": null,
+   "rewrite": null,
    "answer": "Je ne peux pas répondre à votre question, car les extraits fournis ne mentionnent pas l'échelle salariale du dirigeant principal de l'information du Canada.",
    "cited": [],
    "cited_pairs": [],
@@ -2216,6 +2255,7 @@
    "hit@k": null,
    "rr": null,
    "recall@pool": null,
+   "rewrite": null,
    "answer": "I'm sorry, I cannot answer your question. The documents provided do not contain information about the EU AI Act or fines for providers of high-risk AI systems.",
    "cited": [],
    "cited_pairs": [],
@@ -2263,6 +2303,7 @@
    "hit@k": null,
    "rr": null,
    "recall@pool": null,
+   "rewrite": null,
    "answer": "Je ne peux pas répondre à votre question, car les extraits fournis ne mentionnent pas la loi européenne sur l’IA.",
    "cited": [],
    "cited_pairs": [],
@@ -2310,6 +2351,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "The Policy on Service and Digital (PSD) and the Directive on Automated Decision-Making (DADM) do not support your assumption.\n\nThe Treasury Board must approve a Level IV system to operate, not the deputy head.\n\nBefore launch, the team must:\n- Ensure the system's decisions are efficient, accountable, and unbiased (PSD 4.1.28.1)\n- Ensure transparency and disclosure regarding the system's use and ongoing assessment and management of risks (PSD 4.1.28.2)\n- Ensure the development and delivery of client-centric service by design, including access, inclusion, accessibility, security, privacy, simplicity, and choice of official language (PSD 4.1.10)\n- Maximize the online end-to-end availability of services and their ease of use to complement all service delivery channels (PSD 4.1.11)\n- Approve the department's service inventory and annual updates (PSD 4.1.12)\n- Ensure services have comprehensive and transparent client-centric standards, related targets, and performance information for all service delivery channels in use, and that this information is available on the department's web presence (PSD 4.1.13)\n- Ensure services are reviewed to identify opportunities for improvement (PSD 4.1.14)\n- Inform authorized users of departmental electronic networks and devices of expectations for acceptable and unacceptable use of Government of Canada electronic networks and devices (PSD 4.1.30.1)\n- Inform authorized users of departmental electronic networks and devices of monitoring practices being applied by their own department and by Shared Services Canada (SSC) (PSD 4.1.30.2)\n- Inform authorized users of departmental electronic networks and devices of consequences for unacceptable use of departmental electronic networks and devices (PSD 4.1.30.3)\n- Ensure the responsible and ethical use of automated decision systems, in accordance with TBS direction and guidance (PSD 4.1.28)\n- Leverage technology by managing tools to support the monitoring of departmental electronic networks and devices (PSD 4.5.1)\n- Leverage technology by providing reports as required about the use of Government of Canada electronic networks and devices to assist deputy heads in the identification and investigation of issues and in the implementation of corrective action in the event of unacceptable use (PSD 4.5.2)\n- Ensure the assistant deputy minister responsible for the program using the automated decision system, or any other senior official named by the deputy head, is responsible for meeting the requirements outlined in the DADM (DADM 6)",
    "cited": [
     "PSD 4.1.28",
@@ -2371,6 +2413,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "L'hypothèse de votre question est incorrecte. L'approbation d'un système de niveau IV doit être donnée par le Conseil du Trésor, et non par l'administrateur général.\n\nAvant le lancement, l'équipe doit obtenir le niveau d'approbation approprié (section 6.3.14) et s'assurer que la décision définitive est prise par le personnel (section 6.3.13), conformément à la Directive sur la prise de décisions automatisée.",
    "cited": [
     "DPDA — Annexe C – Exigences par niveau d’incidence (Approbation de l’exploitation du système (section 6.3.14))",
@@ -2426,6 +2469,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "The Directive on Automated Decision-Making does not apply to systems that are only used in test environments.\n\nThe Guide on the Scope of the Directive on Automated Decision-Making states that the directive only applies to systems that will be deployed or are in production, and systems are not in scope when they are used solely for research and experimentation purposes.\n\nThe Directive on Automated Decision-Making also states that the directive excludes automated decision systems used solely for research and experimentation purposes, and those operating in test environments.",
    "cited": [
     "DADM 5.1–5.2",
@@ -2481,6 +2525,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "La Directive sur la prise de décisions automatisée ne s'applique pas aux systèmes utilisés uniquement dans des environnements d'essai.\n\nLa Directive s'applique aux systèmes automatisés utilisés pour appuyer ou prendre des décisions administratives, y compris les systèmes qui s'appuient sur l'IA. Les systèmes servant à la recherche et à l'expérimentation ne sont pas assujettis à la directive, car ses exigences pourraient imposer un fardeau indu aux chercheurs ou décourager l'exploration des capacités technologiques au sein du gouvernement fédéral.",
    "cited": [
     "DPDA 5.1–5.2",
@@ -2540,6 +2585,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "The GenAI Guide states that public servants must not input personal information into publicly available online generative AI tools.\n\nHowever, if the output of a generative AI tool results in the creation of new personal information, the institution must manage the new information according to privacy requirements.",
    "cited": [
     "GenAI Guide — Privacy considerations",
@@ -2601,6 +2647,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "Les fonctionnaires ne doivent pas entrer de renseignements personnels dans des outils d’IA générative accessibles au public en ligne. Cela constituerait une divulgation illégale des renseignements parce que le fournisseur pourrait en conserver une copie. Les fonctionnaires peuvent toutefois entrer des renseignements personnels dans des systèmes d’IA générative qui sont contrôlés ou configurés par le gouvernement lorsque les contrôles appropriés de protection de la vie privée et de sécurité sont en place.",
    "cited": [
     "Guide IA générative — Considérations relatives à la protection de la vie privée"
@@ -2652,6 +2699,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "The Policy on Privacy Protection does not apply to the Bank of Canada.",
    "cited": [
     "PPP 6.1–6.2"
@@ -2703,6 +2751,7 @@
    "hit@k": 1,
    "rr": 1.0,
    "recall@pool": 1,
+   "rewrite": null,
    "answer": "La Politique sur la protection de la vie privée ne s’applique pas à la Banque du Canada.",
    "cited": [
     "PPVP 6.1–6.2"

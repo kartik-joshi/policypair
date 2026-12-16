@@ -14,7 +14,7 @@ def client(chunks):
 def test_health_and_examples(client):
     h = client.get("/api/health").json()
     assert h["ok"] and h["backend"] == "offline" and h["pairs"] > 300
-    assert "Open Government Licence" in h["licence"]["name"]
+    assert "non-commercial" in h["licence"]["attribution"]
     ex = client.get("/api/examples").json()
     assert len(ex["en"]) == len(ex["fr"]) > 0
     assert {e["pair"] for e in ex["en"]} == {e["pair"] for e in ex["fr"]}

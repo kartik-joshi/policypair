@@ -1,13 +1,26 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "policypair"
 version = "0.1.0"
 description = "Bilingual (EN/FR) RAG assistant over Government of Canada policy instruments, built on Cohere Embed, Rerank and Command A."
-requires-python = ">=3.10"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Kartik Joshi" }]
+requires-python = ">=3.11"
 dependencies = ["beautifulsoup4>=4.12", "lxml>=5", "numpy>=1.26", "cohere>=5.13", "python-dotenv>=1.0"]
 
 [project.optional-dependencies]
 ui = ["fastapi>=0.115", "uvicorn>=0.30"]
 dev = ["pytest>=8", "httpx>=0.27", "fastapi>=0.115", "uvicorn>=0.30"]
+
+[tool.setuptools]
+packages = ["policypair"]
+
+[tool.setuptools.package-data]
+policypair = ["static/*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

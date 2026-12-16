@@ -1,0 +1,31 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: { python: ["3.11", "3.12", "3.13"] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}", cache: pip, cache-dependency-path: pyproject.toml }
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Processed corpus is reproducible from the raw pages
+        run: python -m policypair.ingest && git diff --exit-code -- data/processed
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t policypair .
+      - name: Keyless demo answers an example question
+        run: |
+          docker run -d --name pp -p 8080:8080 policypair
+          for i in $(seq 1 30); do curl -sf localhost:8080/api/health && break; sleep 1; done
+          curl -sf localhost:8080/api/ask -H 'Content-Type: application/json' \
+            -d '{"question":"Who must approve a Level IV automated decision system before it can operate?"}' \
+            | grep -q "Treasury Board" || { docker logs pp; exit 1; }

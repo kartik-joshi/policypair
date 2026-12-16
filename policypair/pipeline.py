@@ -59,8 +59,7 @@ class Answer:
             out.append(self.text[last:e] + marks)
             last = e
         out.append(self.text[last:])
-        head = "Sources" if self.lang == "en" else "Sources"
-        lines = ["".join(out).strip(), "", head + ":"]
+        lines = ["".join(out).strip(), "", "Sources:"]
         by_id = {h.chunk.chunk_id: h for h in self.hits}
         for c in self.cited:
             other = by_id[c.chunk_id].other if c.chunk_id in by_id else None

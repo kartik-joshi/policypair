@@ -21,7 +21,15 @@
       agree_full: "Both answers rest on the same provisions.",
       agree_partial: "The answers partly differ in what they cite. Compare the sources.",
       meta: (h) => `Backend: ${h.backend} (${Object.values(h.models).join(" · ")}) · ${h.documents.length} instruments · ${h.pairs} paired provisions`,
-      examples: "Try:", err: "Something went wrong: ", toggle: "Français", toggle_aria: "Changer la langue de l’interface en français",
+      examples: "Try:", err: "Something went wrong: ",
+      demo: "Demo mode: no API key is configured, so only the example questions below work. Their answers are real recorded Cohere responses.",
+      errors: {
+        rate: "Too many questions in a row. Please wait a minute.", budget: "This demo has reached its daily question budget. Please try again tomorrow.",
+        demo_only: "Demo mode only has recorded answers to the example questions. Add a Cohere API key to ask your own.",
+        quota: "The Cohere API key has used up its monthly quota.", busy: "The model service is busy. Please try again in a minute.",
+        backend: "The model service returned an error. Please try again.",
+      },
+      toggle: "Français", toggle_aria: "Changer la langue de l’interface en français",
     },
     fr: {
       tagline: "Des réponses bilingues tirées des politiques du Conseil du Trésor, citées à l’article près.",
@@ -40,7 +48,15 @@
       agree_full: "Les deux réponses reposent sur les mêmes dispositions.",
       agree_partial: "Les réponses diffèrent en partie dans leurs citations. Comparez les sources.",
       meta: (h) => `Moteur : ${h.backend} (${Object.values(h.models).join(" · ")}) · ${h.documents.length} instruments · ${h.pairs} dispositions appariées`,
-      examples: "Essayez :", err: "Une erreur s’est produite : ", toggle: "English", toggle_aria: "Change the interface language to English",
+      examples: "Essayez :", err: "Une erreur s’est produite : ",
+      demo: "Mode démo : aucune clé d’API n’est configurée; seules les questions d’exemple ci-dessous fonctionnent. Leurs réponses sont de vraies réponses de Cohere enregistrées.",
+      errors: {
+        rate: "Trop de questions de suite. Veuillez patienter une minute.", budget: "Cette démo a atteint son budget quotidien de questions. Veuillez réessayer demain.",
+        demo_only: "Le mode démo ne contient que les réponses enregistrées aux questions d’exemple. Ajoutez une clé d’API Cohere pour poser les vôtres.",
+        quota: "La clé d’API Cohere a épuisé son quota mensuel.", busy: "Le service de modèles est occupé. Veuillez réessayer dans une minute.",
+        backend: "Le service de modèles a renvoyé une erreur. Veuillez réessayer.",
+      },
+      toggle: "English", toggle_aria: "Change the interface language to English",
     },
   };
 
@@ -71,11 +87,16 @@
     btn.lang = ui === "en" ? "fr" : "en";
     renderExamples();
     if (health) {
+      const demo = health.backend === "demo";
+      $("#demo-note").hidden = !demo;
+      $("#demo-note").textContent = t.demo;
+      $("#compare").disabled = demo;             // compare needs answers that were not recorded
+      $("#compare").closest("label").hidden = demo;
       $("#meta").textContent = t.meta(health);
       const L = health.licence, fr = ui === "fr";
       const lic = $("#licence");
       lic.replaceChildren(document.createTextNode((fr ? L.attribution_fr : L.attribution) + " "));
-      const a = el("a", null, fr ? "Conditions de la licence" : "Licence terms");
+      const a = el("a", null, fr ? "Conditions d’utilisation" : "Terms of use");
       a.href = fr ? L.url_fr : L.url; a.target = "_blank"; a.rel = "noopener";
       lic.append(a);
     }
@@ -85,7 +106,7 @@
   function renderExamples() {
     const box = $("#examples");
     box.replaceChildren(el("span", "sr", T[ui].examples));
-    for (const ex of (examples[ui] || []).slice(0, 4)) {
+    for (const ex of (examples[ui] || [])) {
       const b = el("button", "chip", ex.question);
       b.type = "button";
       b.addEventListener("click", () => { $("#q").value = ex.question; submit(); });
@@ -267,6 +288,7 @@
         body: JSON.stringify({ question: q, lang, compare }),
       });
       const data = await r.json().catch(() => ({}));
+      if (!r.ok && T[ui].errors[data.code]) { setStatus(T[ui].errors[data.code], "err"); return; }
       if (!r.ok) throw new Error(typeof data.detail === "string" ? data.detail : `HTTP ${r.status}`);
       last = data;
       setStatus("");

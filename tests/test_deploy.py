@@ -84,6 +84,28 @@ def test_trust_proxy_uses_forwarded_ip(chunks, app_factory):
     assert c.post("/api/ask", json=Q, headers={"X-Forwarded-For": "203.0.113.5"}).status_code == 200
     assert c.post("/api/ask", json=Q, headers={"X-Forwarded-For": "203.0.113.6"}).status_code == 200
     assert c.post("/api/ask", json=Q, headers={"X-Forwarded-For": "203.0.113.5"}).status_code == 429
+    # A client-supplied prefix must not buy a fresh allowance: the proxy appends the real IP last.
+    forged = {"X-Forwarded-For": "198.51.100.77, 203.0.113.5"}
+    assert c.post("/api/ask", json=Q, headers=forged).status_code == 429
+
+
+def test_rate_limiter_forgets_idle_addresses():
+    clk = Clock()
+    rl = RateLimiter(5, clock=clk)
+    rl.max_keys = 3
+    for ip in "abc":
+        rl.allow(ip)
+    clk.t = 120
+    rl.allow("d")
+    assert set(rl.hits) == {"d"}
+
+
+def test_compare_needs_budget_for_both_answers(chunks, app_factory):
+    b = DailyBudget(1)
+    c = TestClient(app_factory()(backend=OfflineBackend(), chunks=chunks, budget=b))
+    assert c.post("/api/ask", json={**Q, "compare": True}).status_code == 429
+    assert b.status()["used"] == 0
+    assert c.post("/api/ask", json=Q).status_code == 200
 
 
 def test_basic_auth_gate_keeps_health_open(chunks, app_factory):

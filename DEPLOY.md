@@ -10,7 +10,8 @@ image, in the repo or in the logs.
 ```bash
 python -m policypair.index            # refresh data/index/embeddings.npz after re-ingesting
 docker build -t policypair:local .
-docker run --rm -p 8080:8080 --env-file .env -e PP_TRUST_PROXY=0 policypair:local
+docker run --rm -p 8080:8080 -e PP_TRUST_PROXY=0 policypair:local                   # keyless demo
+docker run --rm -p 8080:8080 --env-file .env -e PP_TRUST_PROXY=0 policypair:local   # live
 ```
 
 Smoke test (verified 2026-11-23): `/api/health` reports `"index": "prebuilt"`. A French
@@ -28,6 +29,8 @@ gets a 429.
 | `PP_CALLS_PER_MIN` | unset | Outbound model-call pacing. Set `9` on a Cohere **trial** key. |
 | `PP_DEMO_USER` / `PP_DEMO_PASSWORD` | unset | If both are set, HTTP Basic auth on everything except `/api/health` |
 | `PP_TRUST_PROXY` | `1` | Use `X-Forwarded-For` for the client IP (behind Cloud Run / Azure ingress) |
+| `PP_TRUSTED_HOPS` | `1` | Proxies in front of the app. The client IP is read from the trusted (right) end of `X-Forwarded-For`, so a forged prefix cannot dodge the limit. |
+| `PP_BACKEND` | auto | `cohere` when a key is set, otherwise `demo`: recorded Cohere answers to the example questions, no key or spend |
 | `PP_EXPOSE_USAGE` | `0` | `1` exposes `/api/usage` (spend and budget). Keep `0` on public URLs. |
 | `PP_CACHE_DIR` | `/tmp/policypair-cache` | Answer cache (ephemeral per instance) |
 | `PORT` | `8080` | Set by the platform |
@@ -40,7 +43,8 @@ to Redis or the platform's API gateway.
 project's usage ledger, an uncached answer costs about **$0.0065** at list prices: rerank
 $0.002, plus Command A at ~1,400 input and ~90 output tokens, about $0.0045. The default
 200/day therefore caps spend near **$1.30/day**. A compare-mode question counts as two
-answers. Cached repeats and the example questions cost nothing.
+answers. Repeats are free while the instance's cache lasts; it starts empty on each new
+instance.
 
 ## Option A: Google Cloud Run (Montréal, `northamerica-northeast1`)
 
@@ -79,6 +83,7 @@ az containerapp update -n policypair -g policypair-rg --min-replicas 0 --max-rep
   confirm where Cohere processes requests for your account, or use a Cohere deployment
   offered in a Canadian region by your cloud provider. Point the client at it via the SDK's
   base URL.
+- The answer cache stores generated answers and hashed questions, not question text.
 - The app logs request metadata only (language, latency, billed or not, citation count),
   **never the question text**, because analysts may paste personal information.
 - The UI says it is an unofficial prototype and carries no Government of Canada branding.

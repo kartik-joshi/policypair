@@ -140,9 +140,10 @@ class CohereBackend:
                 return fn(**kw)
             except Exception as e:  # cohere.errors.TooManyRequestsError, without importing it
                 status = getattr(e, "status_code", None)
-                if status != 429 or attempt == self.max_retries:
-                    raise
-                if "trial" in str(getattr(e, "body", "")).lower() and self.min_interval < 6.5:
+                body = str(getattr(e, "body", "")).lower()
+                if status != 429 or attempt == self.max_retries or "/ month" in body:
+                    raise                            # a monthly quota will not clear by waiting
+                if "trial" in body and self.min_interval < 6.5:
                     self.min_interval = 6.5          # stay under 10 calls/min
                 self.sleep(min(60.0, 6.5 * 2 ** attempt))
 
@@ -322,6 +323,9 @@ class OfflineBackend:
 def get_backend(kind: str = "auto", settings: Settings | None = None):
     from .config import settings as load_settings
     s = settings or load_settings()
+    if kind == "demo":
+        from .demo import DemoBackend
+        return DemoBackend(s)
     if kind == "offline" or (kind == "auto" and not cohere_api_key()):
         return OfflineBackend()
     return CohereBackend(s)

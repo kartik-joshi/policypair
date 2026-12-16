@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PolicyPair</title>
   <meta name="description" content="Bilingual (English/French) assistant over Government of Canada policy instruments, with clause-level citations.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
@@ -23,6 +24,8 @@
 
   <main class="wrap">
     <p class="notice" data-i18n="notice">Unofficial prototype. Not a Government of Canada service. Answers are generated from public policy text and may be wrong; always confirm against the linked source.</p>
+
+    <p id="demo-note" class="notice demo" hidden></p>
 
     <form id="ask" class="ask" autocomplete="off">
       <label for="q" class="sr" data-i18n="ask_label">Your question</label>
